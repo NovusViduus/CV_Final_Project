@@ -1,0 +1,19 @@
+# Raw downloads (GB-scale, too large for GitHub). data/shared IS in the repo.
+data/abc/
+data/nasa/
+*.zip
+
+# Python environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Generated outputs
+results/
+
+# Do NOT add *.npz here: data/shared and model/ need their .npz files
+
+# System / editor
+.DS_Store
+.vscode/
+.ipynb_checkpoints/
