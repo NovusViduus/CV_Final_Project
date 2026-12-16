@@ -1,0 +1,1007 @@
+spec_id,pl_name,facility,instrument,bibcode,n_points,wl_min,wl_max,coverage
+55_Cnc_e_3.10924_3673_1.tbl,55 Cnc e,Nordic Optical Telescope,ALFOSC,2014ApJ...797L..21D,8,0.4735,0.656,0.038461538461538464
+55_Cnc_e_3.10924_3696_1.tbl,55 Cnc e,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2011A&A...533A.114D,1,4.5,4.5,0.0
+55_Cnc_e_3.10924_3724_2.tbl,55 Cnc e,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016MNRAS.455.2018D,6,4.5,4.5,0.0
+55_Cnc_e_3.10924_3750_1.tbl,55 Cnc e,Hubble Space Telescope satellite,Wide Field Camera 3,2016ApJ...820...99T,25,1.132,1.6376,0.07692307692307693
+AU_Mic_b_3.12539_6096_1.tbl,AU Mic b,Hubble Space Telescope satellite,Wide Field Camera 3,2026arXiv260631281W,42,0.80317,1.6285,0.09615384615384616
+CoRoT_1_b_3.10951_3421_1.tbl,CoRoT-1 b,Infrared Telescope Facility,SpeX and MORIS,2014ApJ...783....5S,10,0.86,2.312,0.3269230769230769
+CoRoT_1_b_3.10951_3622_1.tbl,CoRoT-1 b,Hubble Space Telescope satellite,WFC3,2014ApJ...785..148R,10,1.144,1.59,0.07692307692307693
+CoRoT_1_b_3.10951_5219_40.tbl,CoRoT-1 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,18,1.1262,1.6237,0.07692307692307693
+CoRoT_1_b_3.10951_5286_40.tbl,CoRoT-1 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+CoRoT_1_b_3.10951_5312_1.tbl,CoRoT-1 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,40,0.53,0.92,0.038461538461538464
+CoRoT_1_b_3.10951_5546_2.tbl,CoRoT-1 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164...19G,10,1.14,1.596,0.07692307692307693
+GJ_1132_b_3.11819_3971_1.tbl,GJ 1132 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2017AJ....153..191S,4,0.477,0.9134,0.057692307692307696
+GJ_1132_b_3.11819_3971_2.tbl,GJ 1132 b,Carnegie Institution for Science (CIS) 6.5m Landon Clay Telescope at Las Campanas Observatory (LCO),PISCO,2017AJ....153..191S,2,0.475,0.775,0.0
+GJ_1132_b_3.11819_4179_1.tbl,GJ 1132 b,Carnegie Institution for Science (CIS) 6.5m Landon Clay Telescope at Las Campanas Observatory (LCO),LDSS-3C,2018AJ....156...42D,17,0.71,1.03,0.019230769230769232
+GJ_1132_b_3.11819_4749_1.tbl,GJ 1132 b,Hubble Space Telescope satellite,Wide Field Camera 3,2021AJ....161..213S,94,1.13,1.637,0.07692307692307693
+GJ_1132_b_3.11819_5230_1.tbl,GJ 1132 b,Hubble Space Telescope satellite,WFC3,2022AJ....164...59L,22,1.161,1.619,0.07692307692307693
+GJ_1132_b_3.11819_5232_1.tbl,GJ 1132 b,Hubble Space Telescope satellite,Wide Field Camera 3,2021AJ....161..284M,25,1.1263,1.6295,0.07692307692307693
+GJ_1132_b_3.11819_5292_1.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2023ApJ...959L...9M,60,2.76632,5.12783,0.09615384615384616
+GJ_1132_b_3.11819_5292_2.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2023ApJ...959L...9M,60,2.76682,5.1283,0.09615384615384616
+GJ_1132_b_3.11819_5292_3.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2023ApJ...959L...9M,59,2.79355,5.1282,0.09615384615384616
+GJ_1132_b_3.11819_5292_4.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2023ApJ...959L...9M,59,2.79399,5.12792,0.11538461538461539
+GJ_1132_b_3.11819_5292_5.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2023ApJ...959L...9M,60,2.76632,5.12788,0.09615384615384616
+GJ_1132_b_3.11819_5292_6.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2023ApJ...959L...9M,60,2.76657,5.12811,0.3076923076923077
+GJ_1132_b_3.11819_5867_1.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..205B,62,2.76529,5.16127,0.36538461538461536
+GJ_1132_b_3.11819_5867_10.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..205B,62,2.76529,5.16127,0.36538461538461536
+GJ_1132_b_3.11819_5867_11.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395M,2025AJ....170..205B,64,2.76513,5.16358,0.38461538461538464
+GJ_1132_b_3.11819_5867_12.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395M,2025AJ....170..205B,64,2.76513,5.16358,0.38461538461538464
+GJ_1132_b_3.11819_5867_13.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....170..205B,64,2.76513,5.16358,0.38461538461538464
+GJ_1132_b_3.11819_5867_14.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....170..205B,58,2.93431,5.16358,0.3269230769230769
+GJ_1132_b_3.11819_5867_15.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....170..205B,64,2.76513,5.16358,0.38461538461538464
+GJ_1132_b_3.11819_5867_2.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..205B,62,2.76529,5.16127,0.36538461538461536
+GJ_1132_b_3.11819_5867_3.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395M,2025AJ....170..205B,64,2.76513,5.16358,0.38461538461538464
+GJ_1132_b_3.11819_5867_4.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395M,2025AJ....170..205B,64,2.76513,5.16358,0.38461538461538464
+GJ_1132_b_3.11819_5867_5.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..205B,54,2.93444,5.12135,0.3076923076923077
+GJ_1132_b_3.11819_5867_6.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..205B,54,2.93444,5.12135,0.3076923076923077
+GJ_1132_b_3.11819_5867_7.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395M,2025AJ....170..205B,58,2.93431,5.16358,0.3269230769230769
+GJ_1132_b_3.11819_5867_8.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395M,2025AJ....170..205B,58,2.93431,5.16358,0.3269230769230769
+GJ_1132_b_3.11819_5867_9.tbl,GJ 1132 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..205B,62,2.76529,5.16127,0.36538461538461536
+GJ_1214_b_3.10969_3419_1.tbl,GJ 1214 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2014MNRAS.438.2395W,8,0.81,0.88496,0.0
+GJ_1214_b_3.10969_3420_1.tbl,GJ 1214 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2014A&A...563A..21G,4,3.6,4.5,0.1346153846153846
+GJ_1214_b_3.10969_3420_2.tbl,GJ 1214 b,European Southern Observatory (ESO) 0.6m TRAnsiting Planets and PlanetesImals Small Telescope (TRAPPIST) at La Silla Observatory,TRAPPISTCam,2014A&A...563A..21G,1,0.838,0.838,0.0
+GJ_1214_b_3.10969_3574_1.tbl,GJ 1214 b,The Southern Astrophysical Research Telescope,OSIRIS,2014A&A...565A...7C,1,2.14,2.14,0.019230769230769232
+GJ_1214_b_3.10969_3574_2.tbl,GJ 1214 b,The Southern Astrophysical Research Telescope,SOI,2014A&A...565A...7C,1,0.8665,0.8665,0.0
+GJ_1214_b_3.10969_3608_1.tbl,GJ 1214 b,Hubble Space Telescope satellite,WFC3,2012ApJ...747...35B,24,1.123,1.656,0.07692307692307693
+GJ_1214_b_3.10969_3619_1.tbl,GJ 1214 b,Carnegie Institution for Science (CIS) 6.5m Landon Clay Telescope at Las Campanas Observatory (LCO),MMIRS,2011ApJ...743...92B,36,0.62,0.995,0.038461538461538464
+GJ_1214_b_3.10969_3620_1.tbl,GJ 1214 b,Canada-France-Hawaii Telescope,WIRCam,2011ApJ...736...78C,8,1.25,2.15,0.21153846153846154
+GJ_1214_b_3.10969_3621_1.tbl,GJ 1214 b,Hubble Space Telescope satellite,Wide Field Camera 3,2014Natur.505...69K,22,1.1465,1.6305,0.07692307692307693
+GJ_1214_b_3.10969_3643_1.tbl,GJ 1214 b,Infrared Survey Facility,SIRIUS,2013PASJ...65...27N,3,1.25,2.14,0.3076923076923077
+GJ_1214_b_3.10969_3663_1.tbl,GJ 1214 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2012A&A...538A..46D,4,0.46,0.9,0.057692307692307696
+GJ_1214_b_3.10969_3663_2.tbl,GJ 1214 b,Isaac Newton Group (ING) 4.2m William Herschel Telescope (WHT) at Observatorio del Roque de los Muchachos,LIRIS,2012A&A...538A..46D,1,2.27,2.27,0.019230769230769232
+GJ_1214_b_3.10969_3663_3.tbl,GJ 1214 b,Nordic Optical Telescope,NOTCam,2012A&A...538A..46D,1,2.15,2.15,0.019230769230769232
+GJ_1214_b_3.10969_3663_4.tbl,GJ 1214 b,Isaac Newton Group's Isaac Newton Telescope,WFC,2012A&A...538A..46D,2,0.63,0.82,0.038461538461538464
+GJ_1214_b_3.10969_3669_1.tbl,GJ 1214 b,Large Binocular Telescope Observatory,LBC,2015A&A...579A.113N,2,0.5,0.775,0.038461538461538464
+GJ_1214_b_3.10969_3697_1.tbl,GJ 1214 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2011ApJ...731L..40D,2,3.6,4.5,0.25
+GJ_1214_b_3.10969_3698_1.tbl,GJ 1214 b,Isaac Newton Group's Isaac Newton Telescope,WFC,2013ApJ...771..109D,1,0.4962,0.4962,0.0
+GJ_1214_b_3.10969_3698_2.tbl,GJ 1214 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS,2013ApJ...771..109D,1,0.4543,0.4543,0.0
+GJ_1214_b_3.10969_3698_3.tbl,GJ 1214 b,Isaac Newton Group (ING) 4.2m William Herschel Telescope (WHT) at Observatorio del Roque de los Muchachos,ACAM,2013ApJ...771..109D,1,0.4996,0.4996,0.0
+GJ_1214_b_3.10969_3699_1.tbl,GJ 1214 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2012A&A...544A..41M,3,0.6535,0.662,0.0
+GJ_1214_b_3.10969_3940_1.tbl,GJ 1214 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2017ApJ...834..151R,14,0.5078,0.9162,0.038461538461538464
+GJ_1214_b_3.10969_5145_2.tbl,GJ 1214 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2023Natur.620...67K,14,5.2817,11.747,0.11538461538461539
+GJ_1214_b_3.10969_5286_41.tbl,GJ 1214 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+GJ_1214_b_3.10969_5520_1.tbl,GJ 1214 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024ApJ...974L..33S,59,2.77381,5.12689,0.36538461538461536
+GJ_1214_b_3.10969_5520_2.tbl,GJ 1214 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024ApJ...974L..33S,59,2.77381,5.12689,0.36538461538461536
+GJ_1214_b_3.10969_5520_3.tbl,GJ 1214 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024ApJ...974L..33S,59,2.77381,5.12689,0.36538461538461536
+GJ_3090_b_3.13217_5885_1.tbl,GJ 3090 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025ApJ...985L..10A,70,0.61228,2.82695,0.5192307692307693
+GJ_3090_b_3.13217_5885_2.tbl,GJ 3090 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025ApJ...985L..10A,82,0.60686,2.82664,0.5192307692307693
+GJ_3090_b_3.13217_5885_3.tbl,GJ 3090 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025ApJ...985L..10A,56,2.91487,5.16868,0.3076923076923077
+GJ_3090_b_3.13217_5885_4.tbl,GJ 3090 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025ApJ...985L..10A,61,2.77652,5.17966,0.17307692307692307
+GJ_3090_b_3.13217_5885_5.tbl,GJ 3090 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025ApJ...985L..10A,70,0.61228,2.82695,0.5192307692307693
+GJ_3090_b_3.13217_5885_6.tbl,GJ 3090 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025ApJ...985L..10A,82,0.60686,2.82664,0.5192307692307693
+GJ_3090_b_3.13217_5885_7.tbl,GJ 3090 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025ApJ...985L..10A,56,2.91472,5.16763,0.3076923076923077
+GJ_3090_b_3.13217_5885_8.tbl,GJ 3090 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025ApJ...985L..10A,61,2.77652,5.17966,0.17307692307692307
+GJ_341_b_3.19698_5705_1.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,55,3.91,4.99,0.07692307692307693
+GJ_341_b_3.19698_5705_10.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,54,3.93531,4.97374,0.07692307692307693
+GJ_341_b_3.19698_5705_11.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,54,3.93531,4.97374,0.07692307692307693
+GJ_341_b_3.19698_5705_12.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,54,3.93531,4.97374,0.07692307692307693
+GJ_341_b_3.19698_5705_2.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,55,3.91,4.99,0.07692307692307693
+GJ_341_b_3.19698_5705_3.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,55,3.91,4.99,0.07692307692307693
+GJ_341_b_3.19698_5705_4.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,55,3.91,4.99,0.07692307692307693
+GJ_341_b_3.19698_5705_5.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,57,3.90641,5.00362,0.07692307692307693
+GJ_341_b_3.19698_5705_6.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,57,3.90641,5.00362,0.07692307692307693
+GJ_341_b_3.19698_5705_7.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,57,3.90641,5.00362,0.07692307692307693
+GJ_341_b_3.19698_5705_8.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,57,3.90641,5.00362,0.07692307692307693
+GJ_341_b_3.19698_5705_9.tbl,GJ 341 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024AJ....167...90K,54,3.93531,4.97374,0.07692307692307693
+GJ_3470_b_3.11524_3413_1.tbl,GJ 3470 b,Large Binocular Telescope Observatory,None,2014MNRAS.443.1810B,2,0.3575,0.9635,0.019230769230769232
+GJ_3470_b_3.11524_3413_10.tbl,GJ 3470 b,Lick Observatory's 1m Nickel Telescope,CCD-2 Direct Imaging Camera,2014MNRAS.443.1810B,3,0.9222,0.9222,0.0
+GJ_3470_b_3.11524_3413_11.tbl,GJ 3470 b,The Swiss Euler 1.2m Telescope,EulerCam,2014MNRAS.443.1810B,1,0.9222,0.9222,0.0
+GJ_3470_b_3.11524_3413_12.tbl,GJ 3470 b,National Astronomical Observatory of Japan's Okayama Astrophysical Observatory 1.88m Telescope,ISLE,2014MNRAS.443.1810B,1,1.215,1.215,0.0
+GJ_3470_b_3.11524_3413_2.tbl,GJ 3470 b,National Astronomical Observatory of Japan's Okayama Astrophysical Observatory 0.5m Telescope,None,2014MNRAS.443.1810B,3,0.4858,0.7886,0.038461538461538464
+GJ_3470_b_3.11524_3413_3.tbl,GJ 3470 b,European Southern Observatory (ESO) 0.6m TRAnsiting Planets and PlanetesImals Small Telescope (TRAPPIST) at La Silla Observatory,None,2014MNRAS.443.1810B,2,0.9222,0.9222,0.0
+GJ_3470_b_3.11524_3413_4.tbl,GJ 3470 b,Faulkes Telescope North,None,2014MNRAS.443.1810B,1,0.4326,0.4326,0.0
+GJ_3470_b_3.11524_3413_5.tbl,GJ 3470 b,Calar Alto observatory's 1.23m Telescope,None,2014MNRAS.443.1810B,1,0.7886,0.7886,0.0
+GJ_3470_b_3.11524_3413_6.tbl,GJ 3470 b,LCOGT 1m telescope at McDonald Observatory,SBIG imager,2014MNRAS.443.1810B,3,0.6274,0.7695,0.019230769230769232
+GJ_3470_b_3.11524_3413_7.tbl,GJ 3470 b,LCOGT 1m telescope at Cerro Tololo Inter-American Observatory,SBIG imager,2014MNRAS.443.1810B,2,0.6274,0.87,0.057692307692307696
+GJ_3470_b_3.11524_3413_8.tbl,GJ 3470 b,Steward Observatory's 1.5 meter Kuiper Telescope,Mont4K CCD Imager,2014MNRAS.443.1810B,1,0.7886,0.7886,0.0
+GJ_3470_b_3.11524_3413_9.tbl,GJ 3470 b,Lowell Observatory's 4.3-m Discovery Channel Telescope,Large Monolithic Imager,2014MNRAS.443.1810B,1,0.7886,0.7886,0.0
+GJ_3470_b_3.11524_3569_1.tbl,GJ 3470 b,Hubble Space Telescope satellite,Wide Field Camera 3,2014A&A...570A..89E,107,1.153,1.645,0.07692307692307693
+GJ_3470_b_3.11524_3570_1.tbl,GJ 3470 b,National Astronomical Observatory of Japan's Okayama Astrophysical Observatory 0.5m Telescope,None,2013ApJ...770...95F,3,0.4858,0.7886,0.038461538461538464
+GJ_3470_b_3.11524_3570_2.tbl,GJ 3470 b,National Astronomical Observatory of Japan's Okayama Astrophysical Observatory 1.88m Telescope,ISLE,2013ApJ...770...95F,1,1.215,1.215,0.0
+GJ_3470_b_3.11524_3571_1.tbl,GJ 3470 b,W. M. Keck Observatory,MOSFIRE,2013A&A...559A..33C,6,2.11,2.335,0.1346153846153846
+GJ_3470_b_3.11524_3572_1.tbl,GJ 3470 b,Large Binocular Telescope Observatory,LBC,2013A&A...559A..32N,2,0.3575,0.9635,0.07692307692307693
+GJ_3470_b_3.11524_3712_1.tbl,GJ 3470 b,LCOGT 2m telescope at Siding Springs Observatory,Fairchild CCD486 BI,2015ApJ...814..102D,2,0.49,0.49,0.0
+GJ_3470_b_3.11524_3712_2.tbl,GJ 3470 b,Steward Observatory's 1.5 meter Kuiper Telescope,Mont4k CCD,2015ApJ...814..102D,2,0.437,0.545,0.019230769230769232
+GJ_3470_b_3.11524_3712_3.tbl,GJ 3470 b,LCOGT 2m telescope at Haleakala Observatory,Fairchild CCD486 BI,2015ApJ...814..102D,1,0.49,0.49,0.0
+GJ_3470_b_3.11524_3712_4.tbl,GJ 3470 b,LCOGT 1m telescope at McDonald Observatory,SBIG imager,2015ApJ...814..102D,4,0.49,0.763,0.038461538461538464
+GJ_3470_b_3.11524_3712_5.tbl,GJ 3470 b,LCOGT 1m telescope at South African Astronomical Observatory,SBIG imager,2015ApJ...814..102D,3,0.763,0.763,0.0
+GJ_3470_b_3.11524_3890_1.tbl,GJ 3470 b,Multiple Observatories,Multiple Instruments,2016MNRAS.463.2574A,1,0.6469,0.6469,0.0
+GJ_3470_b_3.11524_3890_2.tbl,GJ 3470 b,Thai National Observatory's 2.4m Telescope,ULTRASPEC,2016MNRAS.463.2574A,4,0.4858,0.9222,0.057692307692307696
+GJ_3470_b_3.11524_4359_2.tbl,GJ 3470 b,Hubble Space Telescope satellite,Wide Field Camera 3,2019NatAs...3..813B,18,1.135,1.645,0.07692307692307693
+GJ_3470_b_3.11524_4359_3.tbl,GJ 3470 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2019NatAs...3..813B,2,3.6,4.5,0.23076923076923078
+GJ_3470_b_3.11524_4359_4.tbl,GJ 3470 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2019NatAs...3..813B,8,0.552,0.895,0.038461538461538464
+GJ_3470_b_3.11524_5286_42.tbl,GJ 3470 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+GJ_3470_b_3.11524_5498_1.tbl,GJ 3470 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024ApJ...970L..10B,100,2.458,3.942,0.4230769230769231
+GJ_3470_b_3.11524_5498_2.tbl,GJ 3470 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024ApJ...970L..10B,72,3.897,4.963,0.07692307692307693
+GJ_3470_b_3.11524_5498_3.tbl,GJ 3470 b,Hubble Space Telescope satellite,Wide Field Camera 3,2024ApJ...970L..10B,15,1.138,1.642,0.07692307692307693
+GJ_3470_b_3.11524_5498_4.tbl,GJ 3470 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024ApJ...970L..10B,1,2.096,2.096,0.09615384615384616
+GJ_3470_b_3.11524_6099_1.tbl,GJ 3470 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+GJ_357_b_3.12407_5682_1.tbl,GJ 357 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025MNRAS.540.3677T,60,0.862,2.803,0.5
+GJ_357_b_3.12407_5801_1.tbl,GJ 357 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..219A,53,2.88298,5.06276,0.3269230769230769
+GJ_357_b_3.12407_5801_2.tbl,GJ 357 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..219A,53,2.883,5.0625,0.34615384615384615
+GJ_436_b_3.10974_3422_1.tbl,GJ 436 b,Hubble Space Telescope satellite,Wide Field Camera 3,2014Natur.505...66K,28,1.136,1.645,0.07692307692307693
+GJ_436_b_3.10974_3635_1.tbl,GJ 436 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2011ApJ...735...27K,8,3.6,8.0,0.21153846153846154
+GJ_436_b_3.10974_6026_1.tbl,GJ 436 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2018AJ....155...66L,10,0.5526,0.9918,0.057692307692307696
+GJ_486_b_3.12681_5146_1.tbl,GJ 486 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2023ApJ...948L..11M,110,2.867,5.155,0.11538461538461539
+GJ_486_b_3.12681_5146_2.tbl,GJ 486 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2023ApJ...948L..11M,46,2.854,5.026,0.3269230769230769
+GJ_486_b_3.12681_5146_3.tbl,GJ 486 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2023ApJ...948L..11M,47,2.865,5.119,0.1346153846153846
+GJ_9827_d_3.12079_5263_1.tbl,GJ 9827 d,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJ...954L..52R,19,1.115,1.655,0.07692307692307693
+GJ_9827_d_3.12079_5513_1.tbl,GJ 9827 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2024ApJ...974L..10P,156,0.6035,2.8135,0.5192307692307693
+HATS_2_b_3.11618_5348_1.tbl,HATS-2 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2024A&A...685A.131B,4,0.477,0.9134,0.057692307692307696
+HATS_2_b_3.11618_5348_2.tbl,HATS-2 b,Danish 1.54m telescope at European Southern Observatory,DFOSC,2024A&A...685A.131B,2,0.6489,0.82,0.019230769230769232
+HATS_46_b_3.12159_6154_1.tbl,HATS-46 b,New Technology Telescope,EFOSC2,2023MNRAS.521.5636A,25,0.405,0.8885,0.038461538461538464
+HATS_6_b_3.11756_6158_1.tbl,HATS-6 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....172..193G,470,0.54918,5.63769,0.9230769230769231
+HATS_6_b_3.11756_6158_2.tbl,HATS-6 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....172..193G,470,0.55467,5.64887,0.9038461538461539
+HATS_6_b_3.11756_6158_3.tbl,HATS-6 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....172..193G,120,0.62,5.38,0.8846153846153846
+HATS_7_b_3.12160_6099_1.tbl,HATS-7 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+HAT_P_11_b_3.9_3640_1.tbl,HAT-P-11 b,The Kepler Mission,Kepler CCD camera,2014Natur.513..526F,1,0.642,0.642,0.038461538461538464
+HAT_P_11_b_3.9_3640_2.tbl,HAT-P-11 b,Hubble Space Telescope satellite,Wide Field Camera 3,2014Natur.513..526F,29,1.153,1.68,0.038461538461538464
+HAT_P_11_b_3.9_3640_3.tbl,HAT-P-11 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2014Natur.513..526F,6,3.521,4.471,0.15384615384615385
+HAT_P_11_b_3.9_6048_1.tbl,HAT-P-11 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018ApJ...868L..34M,12,0.8617,1.1184,0.019230769230769232
+HAT_P_11_b_3.9_6048_2.tbl,HAT-P-11 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018ApJ...868L..34M,11,1.0639,1.1126,0.0
+HAT_P_11_b_3.9_6050_1.tbl,HAT-P-11 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2019AJ....158..244C,4,0.374,0.539,0.019230769230769232
+HAT_P_11_b_3.9_6050_2.tbl,HAT-P-11 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2019AJ....158..244C,12,0.553,0.9915,0.057692307692307696
+HAT_P_11_b_3.9_6050_3.tbl,HAT-P-11 b,Hubble Space Telescope satellite,Wide Field Camera 3,2019AJ....158..244C,12,0.861,1.119,0.019230769230769232
+HAT_P_11_b_3.9_6050_4.tbl,HAT-P-11 b,Hubble Space Telescope satellite,Wide Field Camera 3,2019AJ....158..244C,19,1.135,1.675,0.07692307692307693
+HAT_P_11_b_3.9_6050_5.tbl,HAT-P-11 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2019AJ....158..244C,2,3.55,4.5,0.25
+HAT_P_11_b_3.9_6172_1.tbl,HAT-P-11 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2019A&A...622A.172M,11,0.429,0.7775,0.038461538461538464
+HAT_P_11_b_3.9_6172_2.tbl,HAT-P-11 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2019A&A...622A.172M,11,0.429,0.7775,0.038461538461538464
+HAT_P_11_b_3.9_6172_3.tbl,HAT-P-11 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2019A&A...622A.172M,11,0.429,0.7775,0.038461538461538464
+HAT_P_12_b_3.10993_3415_1.tbl,HAT-P-12 b,Hubble Space Telescope satellite,Wide Field Camera 3,2013ApJ...778..183L,23,1.108,1.627,0.07692307692307693
+HAT_P_12_b_3.10993_3675_1.tbl,HAT-P-12 b,STELLA Robotic Observatory,WiFSIP,2015A&A...583A.138M,2,0.5477,0.7698,0.038461538461538464
+HAT_P_12_b_3.10993_3675_2.tbl,HAT-P-12 b,Multiple Observatories,Multiple Instruments,2015A&A...583A.138M,2,0.4754,0.6204,0.019230769230769232
+HAT_P_12_b_3.10993_3675_3.tbl,HAT-P-12 b,Fred Lawrence Whipple Observatory's 1.2 meter Telescope,Keplercam,2015A&A...583A.138M,1,0.9222,0.9222,0.0
+HAT_P_12_b_3.10993_3675_4.tbl,HAT-P-12 b,Asiago Observatory's Copernico Telescope,AFOSC,2015A&A...583A.138M,1,0.6476,0.6476,0.0
+HAT_P_12_b_3.10993_3675_5.tbl,HAT-P-12 b,Nordic Optical Telescope,StanCam,2015A&A...583A.138M,1,0.429,0.429,0.0
+HAT_P_12_b_3.10993_3717_1.tbl,HAT-P-12 b,Hubble Space Telescope satellite,Wide Field Camera 3,2016Natur.529...59S,12,1.132,1.6424,0.019230769230769232
+HAT_P_12_b_3.10993_3717_2.tbl,HAT-P-12 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2016Natur.529...59S,17,0.38,0.965,0.038461538461538464
+HAT_P_12_b_3.10993_3717_3.tbl,HAT-P-12 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016Natur.529...59S,2,3.56,4.5,0.15384615384615385
+HAT_P_12_b_3.10993_4708_1.tbl,HAT-P-12 b,Large Binocular Telescope Observatory,MODS2,2020A&A...642A..98Y,13,0.395,0.7367,0.038461538461538464
+HAT_P_12_b_3.10993_4708_2.tbl,HAT-P-12 b,Large Binocular Telescope Observatory,MODS1,2020A&A...642A..98Y,17,0.395,0.945,0.057692307692307696
+HAT_P_12_b_3.10993_5295_1.tbl,HAT-P-12 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023A&A...677A..51P,20,1.0994,1.6616,0.07692307692307693
+HAT_P_12_b_3.10993_5314_1.tbl,HAT-P-12 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..234W,2,3.6,4.5,0.23076923076923078
+HAT_P_12_b_3.10993_5314_2.tbl,HAT-P-12 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020AJ....159..234W,4,0.374,0.54,0.019230769230769232
+HAT_P_12_b_3.10993_5314_3.tbl,HAT-P-12 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020AJ....159..234W,12,0.55,0.992,0.057692307692307696
+HAT_P_12_b_3.10993_5314_4.tbl,HAT-P-12 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....159..234W,28,1.11,1.65,0.07692307692307693
+HAT_P_12_b_3.10993_5841_1.tbl,HAT-P-12 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025A&A...703A.264C,117,2.85,5.17,0.34615384615384615
+HAT_P_12_b_3.10993_5841_2.tbl,HAT-P-12 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025A&A...703A.264C,117,2.85,5.17,0.34615384615384615
+HAT_P_12_b_3.10993_6027_1.tbl,HAT-P-12 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2018A&A...620A.142A,17,0.38,0.965,0.057692307692307696
+HAT_P_12_b_3.10993_6099_1.tbl,HAT-P-12 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+HAT_P_12_b_3.10993_6155_1.tbl,HAT-P-12 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI),2026A&A...710A.305H,39,4.7,12.3,0.1346153846153846
+HAT_P_12_b_3.10993_6155_2.tbl,HAT-P-12 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI),2026A&A...710A.305H,36,4.6931,11.88036,0.1346153846153846
+HAT_P_12_b_3.10993_6155_3.tbl,HAT-P-12 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026A&A...710A.305H,195,0.60166,2.82218,0.5192307692307693
+HAT_P_12_b_3.10993_6155_4.tbl,HAT-P-12 b,Hubble Space Telescope satellite,Wide Field Camera 3,2026A&A...710A.305H,25,1.12625,1.62945,0.07692307692307693
+HAT_P_14_b_3.10996_3790_1.tbl,HAT-P-14 b,Faulkes Telescope North,Spectral camera,2016ApJ...819...27F,1,0.87,0.87,0.0
+HAT_P_14_b_3.10996_3790_2.tbl,HAT-P-14 b,Liverpool 2 meter telesope at Observatorio del Roque de los Muchachos,RISE,2016ApJ...819...27F,1,0.616,0.616,0.0
+HAT_P_14_b_3.10996_3790_3.tbl,HAT-P-14 b,National Astronomical Observatory of Japan's Okayama Astrophysical Observatory 1.88m Telescope,MuSCAT,2016ApJ...819...27F,3,0.479,0.869,0.057692307692307696
+HAT_P_14_b_3.10996_3790_4.tbl,HAT-P-14 b,Fred Lawrence Whipple Observatory's 1.2 meter Telescope,Keplercam,2016ApJ...819...27F,1,0.773,0.773,0.0
+HAT_P_14_b_3.10996_3790_5.tbl,HAT-P-14 b,Asiago Observatory's Copernico Telescope,AFOSC,2016ApJ...819...27F,1,0.648,0.648,0.0
+HAT_P_14_b_3.10996_5886_1.tbl,HAT-P-14 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025AJ....169..335L,137,0.60352,2.75906,0.5
+HAT_P_14_b_3.10996_5886_2.tbl,HAT-P-14 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....169..335L,63,2.73737,5.13282,0.38461538461538464
+HAT_P_16_b_3.10998_3417_1.tbl,HAT-P-16 b,Steward Observatory's 1.5 meter Kuiper Telescope,Mont4k CCD,2014NewA...27..102P,1,0.36,0.36,0.0
+HAT_P_18_b_3.11001_3989_1.tbl,HAT-P-18 b,Isaac Newton Group (ING) 4.2m William Herschel Telescope (WHT) at Observatorio del Roque de los Muchachos,ACAM,2017MNRAS.468.3907K,17,0.48745,0.91245,0.038461538461538464
+HAT_P_18_b_3.11001_5041_1.tbl,HAT-P-18 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2022ApJ...940L..35F,1021,0.6078,2.8266,0.5192307692307693
+HAT_P_18_b_3.11001_5312_1.tbl,HAT-P-18 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,26,0.53,0.78,0.038461538461538464
+HAT_P_18_b_3.11001_5431_1.tbl,HAT-P-18 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2024MNRAS.528.3354F,139,0.60638,2.79958,0.46153846153846156
+HAT_P_18_b_3.11001_5431_2.tbl,HAT-P-18 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2024MNRAS.528.3354F,2472,0.60003,2.82856,0.4807692307692308
+HAT_P_18_b_3.11001_6099_1.tbl,HAT-P-18 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+HAT_P_19_b_3.11002_3935_1.tbl,HAT-P-19 b,STELLA Robotic Observatory,WiFSIP,2015A&A...580A..60M,57,0.5641,0.7642,0.038461538461538464
+HAT_P_19_b_3.11002_5293_1.tbl,HAT-P-19 b,"1.52 m Telescopio Carlos Sanchez, Teide Observatory",MuSCAT2,2024MNRAS.528.1930K,4,0.475,0.87,0.038461538461538464
+HAT_P_1_b_3.11003_3403_1.tbl,HAT-P-1 b,Hubble Space Telescope satellite,Wide Field Camera 3,2013MNRAS.435.3481W,28,1.1269,1.6453,0.07692307692307693
+HAT_P_1_b_3.11003_3598_1.tbl,HAT-P-1 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2014MNRAS.437...46N,14,0.335,0.97,0.057692307692307696
+HAT_P_1_b_3.11003_3647_1.tbl,HAT-P-1 b,Telescopio Nazionale Galileo,DOLORES,2015ApJ...811...55M,5,0.5253,0.7666,0.038461538461538464
+HAT_P_1_b_3.11003_3664_1.tbl,HAT-P-1 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2015MNRAS.450..192W,6,0.6792,0.8844,0.0
+HAT_P_1_b_3.11003_3717_1.tbl,HAT-P-1 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016Natur.529...59S,2,3.56,4.5,0.15384615384615385
+HAT_P_1_b_3.11003_3717_2.tbl,HAT-P-1 b,Hubble Space Telescope satellite,Wide Field Camera 3,2016Natur.529...59S,17,1.1347,1.6555,0.038461538461538464
+HAT_P_1_b_3.11003_3717_3.tbl,HAT-P-1 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2016Natur.529...59S,23,0.3625,0.9643,0.038461538461538464
+HAT_P_1_b_3.11003_6099_1.tbl,HAT-P-1 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+HAT_P_23_b_3.11007_3531_1.tbl,HAT-P-23 b,Calar Alto Observatory's 2.2 meter Telescope,BUSCA,2015A&A...577A..54C,4,0.3585,0.9222,0.057692307692307696
+HAT_P_23_b_3.11007_3531_2.tbl,HAT-P-23 b,Calar Alto Observatory's 1.2 meter Telescope,DLR-MKIII camera,2015A&A...577A..54C,7,0.6469,0.6469,0.0
+HAT_P_26_b_3.11010_3723_1.tbl,HAT-P-26 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016ApJ...817..141S,2,3.6,4.5,0.25
+HAT_P_26_b_3.11010_3723_2.tbl,HAT-P-26 b,Carnegie Institution for Science (CIS) 6.5m Landon Clay Telescope at Las Campanas Observatory (LCO),LDSS-3C,2016ApJ...817..141S,23,0.7188,0.9937,0.019230769230769232
+HAT_P_26_b_3.11010_4163_1.tbl,HAT-P-26 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2017Sci...356..628W,7,0.56,0.957,0.057692307692307696
+HAT_P_26_b_3.11010_4163_2.tbl,HAT-P-26 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2017Sci...356..628W,2,3.6,4.5,0.23076923076923078
+HAT_P_26_b_3.11010_4163_3.tbl,HAT-P-26 b,Hubble Space Telescope satellite,Wide Field Camera 3,2017Sci...356..628W,18,0.847,1.617,0.09615384615384616
+HAT_P_26_b_3.11010_5294_1.tbl,HAT-P-26 b,2.4 m Thai National Telescope (TNT),ULTRASPEC,2023AJ....166..223A,4,0.467,0.94,0.057692307692307696
+HAT_P_26_b_3.11010_5294_2.tbl,HAT-P-26 b,0.7 m Thai Robotic Telescope (TRT),CCD camera,2023AJ....166..223A,2,0.672,0.805,0.019230769230769232
+HAT_P_26_b_3.11010_5294_3.tbl,HAT-P-26 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2023AJ....166..223A,1,0.745,0.745,0.038461538461538464
+HAT_P_26_b_3.11010_5294_4.tbl,HAT-P-26 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023AJ....166..223A,32,0.813,1.624,0.09615384615384616
+HAT_P_26_b_3.11010_5294_5.tbl,HAT-P-26 b,2.4 m Thai National Telescope (TNT),ULTRASPEC,2023AJ....166..223A,4,0.467,0.94,0.057692307692307696
+HAT_P_26_b_3.11010_5294_6.tbl,HAT-P-26 b,0.7 m Thai Robotic Telescope (TRT),CCD camera,2023AJ....166..223A,2,0.672,0.805,0.019230769230769232
+HAT_P_26_b_3.11010_5294_7.tbl,HAT-P-26 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2023AJ....166..223A,1,0.745,0.745,0.038461538461538464
+HAT_P_26_b_3.11010_5294_8.tbl,HAT-P-26 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023AJ....166..223A,32,0.813,1.624,0.09615384615384616
+HAT_P_26_b_3.11010_5664_1.tbl,HAT-P-26 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2025AJ....169..259R,4,0.34,0.53,0.019230769230769232
+HAT_P_26_b_3.11010_5664_2.tbl,HAT-P-26 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2025AJ....169..259R,7,0.55,0.96,0.057692307692307696
+HAT_P_26_b_3.11010_5775_1.tbl,HAT-P-26 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..292G,229,2.77742,5.14741,0.36538461538461536
+HAT_P_26_b_3.11010_5775_2.tbl,HAT-P-26 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..292G,214,2.87458,5.12128,0.34615384615384615
+HAT_P_26_b_3.11010_6099_1.tbl,HAT-P-26 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+HAT_P_2_b_3.11014_5286_43.tbl,HAT-P-2 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+HAT_P_2_b_3.11014_5683_1.tbl,HAT-P-2 b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....169...96J,17,1.126,1.638,0.07692307692307693
+HAT_P_30_b_3.11015_6098_1.tbl,HAT-P-30 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.546ag143C,61,2.77652,5.17966,0.36538461538461536
+HAT_P_30_b_3.11015_6098_2.tbl,HAT-P-30 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.546ag143C,241,2.76616,5.1661,0.36538461538461536
+HAT_P_30_b_3.11015_6098_3.tbl,HAT-P-30 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.546ag143C,61,2.77652,5.17966,0.36538461538461536
+HAT_P_30_b_3.11015_6098_4.tbl,HAT-P-30 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.546ag143C,241,2.76616,5.1661,0.36538461538461536
+HAT_P_32_A_b_3.11017_6077_1.tbl,HAT-P-32 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020AJ....160...51A,30,0.31,0.985,0.057692307692307696
+HAT_P_32_A_b_3.11017_6077_2.tbl,HAT-P-32 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....160...51A,19,1.133,1.635,0.07692307692307693
+HAT_P_32_A_b_3.11017_6077_3.tbl,HAT-P-32 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....160...51A,2,3.6,4.5,0.25
+HAT_P_32_A_b_3.11017_6174_1.tbl,HAT-P-32 b,Calar Alto Observatory&apos;s 1.2 meter Telescope,DLR-MKIII camera,2018MNRAS.474.5485T,1,0.6407,0.6407,0.019230769230769232
+HAT_P_32_A_b_3.11017_6174_10.tbl,HAT-P-32 b,Calar Alto Observatory&apos;s 1.2 meter Telescope,DLR-MKIII camera,2018MNRAS.474.5485T,1,0.798,0.798,0.0
+HAT_P_32_A_b_3.11017_6174_2.tbl,HAT-P-32 b,Calar Alto Observatory&apos;s 2.2 meter Telescope,BUSCA,2018MNRAS.474.5485T,1,0.35,0.35,0.0
+HAT_P_32_A_b_3.11017_6174_3.tbl,HAT-P-32 b,Calar Alto Observatory&apos;s 2.2 meter Telescope,BUSCA,2018MNRAS.474.5485T,1,0.467,0.467,0.0
+HAT_P_32_A_b_3.11017_6174_4.tbl,HAT-P-32 b,Calar Alto Observatory&apos;s 2.2 meter Telescope,BUSCA,2018MNRAS.474.5485T,1,0.547,0.547,0.0
+HAT_P_32_A_b_3.11017_6174_5.tbl,HAT-P-32 b,Calar Alto Observatory&apos;s 1.2 meter Telescope,DLR-MKIII camera,2018MNRAS.474.5485T,1,0.6407,0.6407,0.019230769230769232
+HAT_P_32_A_b_3.11017_6174_6.tbl,HAT-P-32 b,Calar Alto Observatory&apos;s 1.2 meter Telescope,DLR-MKIII camera,2018MNRAS.474.5485T,1,0.5448,0.5448,0.019230769230769232
+HAT_P_32_A_b_3.11017_6174_7.tbl,HAT-P-32 b,National Autonomous University of Mexico (UNAM) 0.84m Telescope at El Observatorio Astronomico Nacional/Sierra San Pedro Martir (OAN/SPM),MEXMAN,2018MNRAS.474.5485T,1,0.63,0.63,0.0
+HAT_P_32_A_b_3.11017_6174_8.tbl,HAT-P-32 b,Calar Alto Observatory&apos;s 1.2 meter Telescope,DLR-MKIII camera,2018MNRAS.474.5485T,1,0.5448,0.5448,0.019230769230769232
+HAT_P_32_A_b_3.11017_6174_9.tbl,HAT-P-32 b,Cassini 1.52m Telescope,BFOSC,2018MNRAS.474.5485T,1,0.5448,0.5448,0.019230769230769232
+HAT_P_32_b_3.11017_3612_1.tbl,HAT-P-32 b,Association of Universities for Research in Astronomy (AURA) 8.1m Frederick C. Gillett Gemini North Telescope at Mauna Kea Observatory,GMOS,2013MNRAS.436.2974G,29,0.5276,0.9255,0.038461538461538464
+HAT_P_32_b_3.11017_3791_1.tbl,HAT-P-32 b,Large Binocular Telescope Observatory,MODS1,2016A&A...590A.100M,2,0.4475,0.7825,0.057692307692307696
+HAT_P_32_b_3.11017_3792_1.tbl,HAT-P-32 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2016A&A...594A..65N,20,0.528,0.908,0.038461538461538464
+HAT_P_32_b_3.11017_3937_1.tbl,HAT-P-32 b,Calar Alto Observatory's 2.2 meter Telescope,BUSCA,2016MNRAS.463..604M,1,0.7886,0.7886,0.0
+HAT_P_32_b_3.11017_3937_2.tbl,HAT-P-32 b,Fred Lawrence Whipple Observatory's 1.2 meter Telescope,KeplerCam,2016MNRAS.463..604M,1,0.9222,0.9222,0.0
+HAT_P_32_b_3.11017_3937_3.tbl,HAT-P-32 b,Multiple Observatories,Multiple Instruments,2016MNRAS.463..604M,5,0.4407,0.6469,0.019230769230769232
+HAT_P_32_b_3.11017_3937_4.tbl,HAT-P-32 b,Isaac Newton Group (ING) 4.2m William Herschel Telescope (WHT) at Observatorio del Roque de los Muchachos,ULTRACAM,2016MNRAS.463..604M,2,0.3585,0.58,0.019230769230769232
+HAT_P_32_b_3.11017_5219_41.tbl,HAT-P-32 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.1263,1.6295,0.07692307692307693
+HAT_P_32_b_3.11017_6024_1.tbl,HAT-P-32 b,Hubble Space Telescope satellite,Wide Field Camera 3,2017AJ....154...39D,20,1.1381,1.6323,0.07692307692307693
+HAT_P_32_b_3.11017_6024_2.tbl,HAT-P-32 b,Hubble Space Telescope satellite,Wide Field Camera 3,2017AJ....154...39D,20,1.1381,1.6323,0.07692307692307693
+HAT_P_32_b_3.11017_6099_1.tbl,HAT-P-32 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+HAT_P_3_b_3.11023_3991_1.tbl,HAT-P-3 b,0.51m KPNO Visitor Center Telescope (KPNO-VCT) at Kitt Peak National Observatory (KPNO),CCD camera,2017PASP..129f4401R,2,0.4407,0.9222,0.07692307692307693
+HAT_P_3_b_3.11023_3991_2.tbl,HAT-P-3 b,National Optical Astronomy Observatory (NOAO) 2.1 meter Telescope at Kitt Peak National Observatory (KPNO),FLAMINGOS,2017PASP..129f4401R,1,1.4085,1.4085,0.11538461538461539
+HAT_P_3_b_3.11023_3991_3.tbl,HAT-P-3 b,National Autonomous University of Mexico (UNAM) 0.84m Telescope at El Observatorio Astronomico Nacional/Sierra San Pedro Martir (OAN/SPM),MEXMAN,2017PASP..129f4401R,3,0.538,0.894,0.057692307692307696
+HAT_P_3_b_3.11023_3991_4.tbl,HAT-P-3 b,University of Monterrey (UDEM) 0.36m telescope at Observatorio de la Universidad de Monterrey,SBIG STL-1301E,2017PASP..129f4401R,1,0.7886,0.7886,0.0
+HAT_P_41_b_3.11534_4599_1.tbl,HAT-P-41 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....159..204W,59,0.205,0.785,0.038461538461538464
+HAT_P_41_b_3.11534_5219_42.tbl,HAT-P-41 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.1263,1.6295,0.07692307692307693
+HAT_P_41_b_3.11534_6003_1.tbl,HAT-P-41 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2021AJ....161...51S,30,0.32,0.566,0.019230769230769232
+HAT_P_41_b_3.11534_6003_2.tbl,HAT-P-41 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2021AJ....161...51S,17,0.541,0.907,0.038461538461538464
+HAT_P_41_b_3.11534_6003_3.tbl,HAT-P-41 b,Hubble Space Telescope satellite,Wide Field Camera 3,2021AJ....161...51S,29,1.132,1.652,0.07692307692307693
+HAT_P_41_b_3.11534_6003_4.tbl,HAT-P-41 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021AJ....161...51S,2,3.6,4.5,0.23076923076923078
+HAT_P_41_b_3.11534_6099_1.tbl,HAT-P-41 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+HAT_P_44_b_3.11676_6004_1.tbl,HAT-P-44 b,Isaac Newton Group (ING) 4.2m William Herschel Telescope (WHT) at Observatorio del Roque de los Muchachos,ACAM,2026MNRAS.547ag384C,20,0.505,0.864,0.038461538461538464
+HAT_P_44_b_3.11676_6004_2.tbl,HAT-P-44 b,Isaac Newton Group (ING) 4.2m William Herschel Telescope (WHT) at Observatorio del Roque de los Muchachos,ACAM,2026MNRAS.547ag384C,20,0.505,0.864,0.038461538461538464
+HAT_P_51_b_3.11821_5293_1.tbl,HAT-P-51 b,"1.52 m Telescopio Carlos Sanchez, Teide Observatory",MuSCAT2,2024MNRAS.528.1930K,4,0.475,0.87,0.038461538461538464
+HAT_P_55_b_3.11770_5293_1.tbl,HAT-P-55 b,"1.52 m Telescopio Carlos Sanchez, Teide Observatory",MuSCAT2,2024MNRAS.528.1930K,4,0.475,0.87,0.038461538461538464
+HAT_P_57_b_3.11818_5312_1.tbl,HAT-P-57 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,40,0.53,0.92,0.038461538461538464
+HAT_P_65_b_3.11935_5293_1.tbl,HAT-P-65 b,"1.52 m Telescopio Carlos Sanchez, Teide Observatory",MuSCAT2,2024MNRAS.528.1930K,4,0.475,0.87,0.038461538461538464
+HAT_P_7_b_3.8_3855_1.tbl,HAT-P-7 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016ApJ...823..122W,2,3.6,4.5,0.25
+HAT_P_7_b_3.8_5219_43.tbl,HAT-P-7 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.1263,1.6295,0.07692307692307693
+HAT_P_7_b_3.8_5286_44.tbl,HAT-P-7 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+HD_106315_c_3.11995_5360_1.tbl,HD 106315 c,Hubble Space Telescope satellite,Wide Field Camera 3,2021AJ....161...19G,25,1.1262,1.6295,0.07692307692307693
+HD_106315_c_3.11995_6000_1.tbl,HD 106315 c,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..124K,21,1.138,1.638,0.07692307692307693
+HD_106315_c_3.11995_6000_2.tbl,HD 106315 c,The Kepler Mission,Kepler CCD Array,2022AJ....164..124K,1,0.66,0.66,0.038461538461538464
+HD_106315_c_3.11995_6000_3.tbl,HD 106315 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2022AJ....164..124K,1,4.5,4.5,0.07692307692307693
+HD_149026_b_3.11121_4779_2.tbl,HD 149026 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2018AJ....155...83Z,2,3.6,4.5,0.25
+HD_15337_c_3.12351_6089_1.tbl,HD 15337 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..180W,106,2.873,5.0725,0.34615384615384615
+HD_15337_c_3.12351_6089_2.tbl,HD 15337 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..180W,106,2.873,5.0725,0.34615384615384615
+HD_15337_c_3.12351_6089_3.tbl,HD 15337 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..180W,106,2.87284,5.07262,0.34615384615384615
+HD_15337_c_3.12351_6089_4.tbl,HD 15337 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..180W,106,2.873,5.0725,0.34615384615384615
+HD_15337_c_3.12351_6089_5.tbl,HD 15337 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..180W,106,2.87284,5.07262,0.34615384615384615
+HD_15337_c_3.12351_6089_6.tbl,HD 15337 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..180W,106,2.87284,5.07262,0.34615384615384615
+HD_189733_b_3.11185_3427_1.tbl,HD 189733 b,Spitzer Space Telescope satellite,Infrared Array camera (IRAC),2011A&A...526A..12D,1,3.6,3.6,0.09615384615384616
+HD_189733_b_3.11185_3590_1.tbl,HD 189733 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2013MNRAS.432.2917P,16,0.33,0.6321,0.019230769230769232
+HD_189733_b_3.11185_3590_2.tbl,HD 189733 b,Hubble Space Telescope satellite,Wide Field Camera 3,2013MNRAS.432.2917P,4,1.105,1.607,0.019230769230769232
+HD_189733_b_3.11185_3590_3.tbl,HD 189733 b,Spitzer Space Telescope satellite,Multiband Imaging Photometer (MIPS),2013MNRAS.432.2917P,1,24.0,24.0,0.0
+HD_189733_b_3.11185_3590_4.tbl,HD 189733 b,Hubble Space Telescope satellite,Near Infrared Camera and Multi-Object Spectrometer,2013MNRAS.432.2917P,22,1.492,2.468,0.17307692307692307
+HD_189733_b_3.11185_3590_5.tbl,HD 189733 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2013MNRAS.432.2917P,7,3.6,7.85,0.19230769230769232
+HD_189733_b_3.11185_3590_6.tbl,HD 189733 b,Hubble Space Telescope satellite,Advanced Camera for Surveys,2013MNRAS.432.2917P,10,0.575,1.025,0.0
+HD_189733_b_3.11185_3592_1.tbl,HD 189733 b,Hubble Space Telescope satellite,Wide Field Camera 3,2012MNRAS.422..753G,4,1.105,1.607,0.057692307692307696
+HD_189733_b_3.11185_3593_1.tbl,HD 189733 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2011MNRAS.416.1443S,5,0.33,0.545,0.019230769230769232
+HD_189733_b_3.11185_3596_1.tbl,HD 189733 b,European Southern Observatory's 3.6 meter Telescope,HARPS Echelle Spectrograph,2015A&A...577A..62W,1,0.5893,0.5893,0.0
+HD_189733_b_3.11185_3636_1.tbl,HD 189733 b,European Southern Observatory's 3.6 meter Telescope,HARPS Echelle Spectrograph,2015A&A...580A..84D,7,0.395,0.675,0.038461538461538464
+HD_189733_b_3.11185_3642_1.tbl,HD 189733 b,Hubble Space Telescope satellite,Near Infrared Camera and Multi-Object Spectrometer,2008NATUR.452..329S,18,1.484,2.463,0.28846153846153844
+HD_189733_b_3.11185_3676_1.tbl,HD 189733 b,Stratospheric Observatory For Infrared Astronomy,HIPO,2015JATIS...1c4002A,2,0.4407,0.9222,0.07692307692307693
+HD_189733_b_3.11185_3717_1.tbl,HD 189733 b,Hubble Space Telescope satellite,Near Infrared Camera and Multi-Object Spectrometer,2016Natur.529...59S,2,1.925,2.3,0.1346153846153846
+HD_189733_b_3.11185_3717_2.tbl,HD 189733 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2016Natur.529...59S,20,0.345,1.085,0.038461538461538464
+HD_189733_b_3.11185_3717_3.tbl,HD 189733 b,Hubble Space Telescope satellite,Wide Field Camera 3,2016Natur.529...59S,29,1.1279,1.635,0.038461538461538464
+HD_189733_b_3.11185_3717_4.tbl,HD 189733 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016Natur.529...59S,2,3.55,4.5,0.1346153846153846
+HD_189733_b_3.11185_3856_1.tbl,HD 189733 b,European Southern Observatory's 3.6 meter Telescope,HARPS Echelle Spectrograph,2016A&A...590A..84B,7,0.41,0.675,0.038461538461538464
+HD_189733_b_3.11185_3936_1.tbl,HD 189733 b,European Southern Observatory's 3.6 meter Telescope,HARPS Echelle Spectrograph,2016MNRAS.462.1012B,15,0.39337,0.65628,0.09615384615384616
+HD_189733_b_3.11185_4618_1.tbl,HD 189733 b,Hubble Space Telescope satellite,Wide Field Camera 3,2014ApJ...791...55M,28,1.1279,1.635,0.07692307692307693
+HD_189733_b_3.11185_5199_1.tbl,HD 189733 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2023A&A...671A.170C,15,0.22975,0.30437,0.0
+HD_189733_b_3.11185_5199_2.tbl,HD 189733 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2023A&A...671A.170C,10,0.23094,0.30303,0.0
+HD_189733_b_3.11185_5199_3.tbl,HD 189733 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2023A&A...671A.170C,3,0.24051,0.29501,0.0
+HD_189733_b_3.11185_5219_44.tbl,HD 189733 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.1263,1.6295,0.07692307692307693
+HD_189733_b_3.11185_5249_1.tbl,HD 189733 b,ESA XMM-Newton X-Ray Multi-Mirror Mission Satellite,XMM-Newton Optical Monitor,2021MNRAS.506.2453K,2,0.212,0.291,0.0
+HD_189733_b_3.11185_5430_1.tbl,HD 189733 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024Natur.632..752F,139,2.4046,4.97374,0.5192307692307693
+HD_189733_b_3.11185_5532_1.tbl,HD 189733 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2025AJ....169...38Z,53,2.425,4.975,0.5192307692307693
+HD_189733_b_3.11185_6049_1.tbl,HD 189733 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..109M,1,8.0,8.0,0.0
+HD_189733_b_3.11185_6049_2.tbl,HD 189733 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..109M,1,8.0,8.0,0.0
+HD_189733_b_3.11185_6049_3.tbl,HD 189733 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..109M,1,8.0,8.0,0.0
+HD_189733_b_3.11185_6049_4.tbl,HD 189733 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..109M,1,8.0,8.0,0.0
+HD_189733_b_3.11185_6049_5.tbl,HD 189733 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..109M,1,8.0,8.0,0.0
+HD_189733_b_3.11185_6049_6.tbl,HD 189733 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..109M,1,8.0,8.0,0.0
+HD_189733_b_3.11185_6167_1.tbl,HD 189733 b,European Southern Observatory&apos;s 3.6 meter Telescope,HARPS Echelle Spectrograph,2020A&A...643A..64O,7,0.395,0.675,0.019230769230769232
+HD_189733_b_3.11185_6167_2.tbl,HD 189733 b,Max Planck Institute for Astronomy and Institute of Astrophysics of Andalusia (CSIC) 3.5m Telescope at Calar Alto Observatory,CARMENES-VIS,2020A&A...643A..64O,9,0.545,0.935,0.057692307692307696
+HD_189733_b_3.11185_6167_3.tbl,HD 189733 b,Max Planck Institute for Astronomy and Institute of Astrophysics of Andalusia (CSIC) 3.5m Telescope at Calar Alto Observatory,CARMENES-NIR,2020A&A...643A..64O,6,0.9975,1.65,0.09615384615384616
+HD_189733_b_3.11185_6167_4.tbl,HD 189733 b,Multiple Observatories,Multiple Instruments,2020A&A...643A..64O,18,0.395,1.65,0.1346153846153846
+HD_209458_b_3.11218_3627_5.tbl,HD 209458 b,Spitzer Space Telescope satellite,IRAC,2015MNRAS.451..680E,8,3.6,8.0,0.17307692307692307
+HD_209458_b_3.11218_3649_1.tbl,HD 209458 b,Hubble Space Telescope satellite,Wide Field Camera 3,2013ApJ...774...95D,28,1.119,1.628,0.07692307692307693
+HD_209458_b_3.11218_3651_1.tbl,HD 209458 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2015ApJ...804..116B,1,0.12065,0.12065,0.0
+HD_209458_b_3.11218_3717_1.tbl,HD 209458 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016Natur.529...59S,2,3.56,4.5,0.15384615384615385
+HD_209458_b_3.11218_3717_2.tbl,HD 209458 b,Hubble Space Telescope satellite,Wide Field Camera 3,2016Natur.529...59S,29,1.1217,1.6391,0.057692307692307696
+HD_209458_b_3.11218_3717_3.tbl,HD 209458 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2016Natur.529...59S,93,0.3072,0.9475,0.038461538461538464
+HD_209458_b_3.11218_5219_45.tbl,HD 209458 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.1263,1.6295,0.07692307692307693
+HD_209458_b_3.11218_5295_1.tbl,HD 209458 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023A&A...677A..51P,20,1.0994,1.6616,0.07692307692307693
+HD_209458_b_3.11218_5413_50.tbl,HD 209458 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024ApJ...963L...5X,69,2.38,4.98,0.5192307692307693
+HD_209458_b_3.11218_5413_51.tbl,HD 209458 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024ApJ...963L...5X,69,2.38,4.98,0.5192307692307693
+HD_209458_b_3.11218_6041_1.tbl,HD 209458 b,Hubble Space Telescope satellite,Wide Field Camera 3,2016ApJ...832..202T,25,1.127,1.6185,0.07692307692307693
+HD_209458_b_3.11218_6202_1.tbl,HD 209458 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2018AJ....156..175M,10,3.6,8.0,0.17307692307692307
+HD_219666_b_3.12304_5286_45.tbl,HD 219666 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+HD_219666_b_3.12304_5677_1.tbl,HD 219666 b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....169..286M,15,1.13,1.604,0.07692307692307693
+HD_219666_b_3.12304_5677_2.tbl,HD 219666 b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....169..286M,15,1.13,1.604,0.07692307692307693
+HD_219666_b_3.12304_5677_3.tbl,HD 219666 b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....169..286M,15,1.13,1.604,0.07692307692307693
+HD_3167_c_3.11925_5360_2.tbl,HD 3167 c,Hubble Space Telescope satellite,Wide Field Camera 3,2021AJ....161...19G,25,1.1262,1.6295,0.07692307692307693
+HD_3167_c_3.11925_5760_1.tbl,HD 3167 c,Hubble Space Telescope satellite,Wide Field Camera 3,2021AJ....161...18M,28,1.134,1.634,0.07692307692307693
+HD_3167_c_3.11925_5760_2.tbl,HD 3167 c,The Kepler Mission,Kepler CCD Array,2021AJ....161...18M,1,0.55,0.55,0.019230769230769232
+HD_3167_c_3.11925_5760_3.tbl,HD 3167 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021AJ....161...18M,1,4.5,4.5,0.07692307692307693
+HD_86226_c_3.12569_5977_1.tbl,HD 86226 c,Hubble Space Telescope satellite,Wide Field Camera 3,2025A&A...701A.184K,27,1.13,1.65,0.07692307692307693
+HD_86226_c_3.12569_5977_2.tbl,HD 86226 c,Hubble Space Telescope satellite,Wide Field Camera 3,2025A&A...701A.184K,21,1.133,1.637,0.07692307692307693
+HD_97658_b_3.11371_3424_1.tbl,HD 97658 b,Hubble Space Telescope satellite,Wide Field Camera 3,2014ApJ...794..155K,28,1.132,1.622,0.09615384615384616
+HD_97658_b_3.11371_5286_46.tbl,HD 97658 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+HD_97658_b_3.11371_5996_1.tbl,HD 97658 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....159..239G,28,1.132,1.641,0.07692307692307693
+HD_97658_b_3.11371_5996_2.tbl,HD 97658 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020AJ....159..239G,10,0.553,0.992,0.057692307692307696
+HD_97658_b_3.11371_5996_3.tbl,HD 97658 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020AJ....159..239G,10,0.553,0.992,0.057692307692307696
+HD_97658_b_3.11371_5996_4.tbl,HD 97658 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020AJ....159..239G,10,0.553,0.992,0.057692307692307696
+HD_97658_b_3.11371_5996_5.tbl,HD 97658 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..239G,11,3.6,4.5,0.1346153846153846
+HIP_41378_b_3.11908_5286_47.tbl,HIP 41378 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+HIP_41378_b_3.11908_6001_1.tbl,HIP 41378 b,Hubble Space Telescope satellite,Wide Field Camera 3,2024ApJ...961L..23B,10,1.175,1.625,0.07692307692307693
+HIP_41378_f_3.11912_5286_48.tbl,HIP 41378 f,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+HIP_41378_f_3.11912_5702_1.tbl,HIP 41378 f,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJ...927L...5A,30,1.113,1.652,0.07692307692307693
+HIP_67522_b_3.12561_5512_1.tbl,HIP 67522 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....168..297T,230,2.7501,5.1719,0.38461538461538464
+HIP_67522_b_3.12561_5512_2.tbl,HIP 67522 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....168..297T,141,2.7431,5.1596,0.38461538461538464
+HIP_67522_b_3.12561_5512_3.tbl,HIP 67522 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....168..297T,346,2.7522,5.171,0.38461538461538464
+K2_18_b_3.11793_4396_1.tbl,K2-18 b,Hubble Space Telescope satellite,Wide Field Camera 3,2019NatAs...3.1086T,17,1.156,1.606,0.07692307692307693
+K2_18_b_3.11793_4609_1.tbl,K2-18 b,Hubble Space Telescope satellite,Wide Field Camera 3,2019ApJ...887L..14B,17,1.14,1.61,0.07692307692307693
+K2_18_b_3.11793_4609_2.tbl,K2-18 b,The Kepler Mission,Kepler CCD camera,2019ApJ...887L..14B,1,0.66,0.66,0.038461538461538464
+K2_18_b_3.11793_4609_3.tbl,K2-18 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2019ApJ...887L..14B,2,3.54,4.49,0.25
+K2_18_b_3.11793_5255_1.tbl,K2-18 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2023ApJ...956L..13M,3401,2.74279,5.17429,0.36538461538461536
+K2_18_b_3.11793_5255_2.tbl,K2-18 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2023ApJ...956L..13M,1010,0.85227,2.82704,0.5
+K2_18_b_3.11793_5638_1.tbl,K2-18 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2025ApJ...983L..40M,29,5.77634,11.79137,0.07692307692307693
+K2_18_b_3.11793_5638_2.tbl,K2-18 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2025ApJ...983L..40M,29,5.77605,11.7913,0.07692307692307693
+K2_22_b_3.11807_5742_1.tbl,K2-22 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2025ApJ...987L...6T,17,4.52425,11.59879,0.15384615384615385
+K2_22_b_3.11807_5742_2.tbl,K2-22 b,CHaracterising ExOPlanet Satellite (CHEOPS),Teledyne e2v CCD detector,2025ApJ...987L...6T,1,0.715,0.715,0.038461538461538464
+K2_22_b_3.11807_5742_3.tbl,K2-22 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2025ApJ...987L...6T,230,4.39119,11.84585,0.15384615384615385
+K2_24_b_3.8918_5286_49.tbl,K2-24 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+K2_25_b_3.11841_6076_1.tbl,K2-25 b,The Kepler Mission,Kepler CCD Array,2020AJ....159...32T,1,0.66,0.66,0.038461538461538464
+K2_25_b_3.11841_6076_2.tbl,K2-25 b,The MEarth project Fred Lawrence Whipple Observatory (FLWO) and Cerro Tololo Inter-American Observatory (CTIO) 40-cm telescopes,2048 x 2048 pixel CCD,2020AJ....159...32T,1,0.85,0.85,0.038461538461538464
+K2_25_b_3.11841_6076_3.tbl,K2-25 b,Las Cumbres Observatory Global Telescope (LCOGT) 1m telescopes,Sinistro 4k x 4k CCD imagers,2020AJ....159...32T,1,0.7545,0.7545,0.019230769230769232
+K2_25_b_3.11841_6076_4.tbl,K2-25 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159...32T,2,3.6,4.5,0.23076923076923078
+K2_26_b_3.11845_3773_1.tbl,K2-26 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016ApJ...822...39B,1,4.5,4.5,0.0
+K2_26_b_3.11845_3773_2.tbl,K2-26 b,The Kepler Mission,Kepler CCD Array,2016ApJ...822...39B,1,0.6,0.6,0.0
+K2_33_b_3.8940_6034_1.tbl,K2-33 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2023AJ....165...23T,2,3.6,4.5,0.25
+K2_33_b_3.8940_6034_2.tbl,K2-33 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023AJ....165...23T,15,1.1092,1.6589,0.09615384615384616
+K2_3_b_3.11741_3773_1.tbl,K2-3 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016ApJ...822...39B,1,4.5,4.5,0.0
+K2_3_b_3.11741_3773_2.tbl,K2-3 b,The Kepler Mission,Kepler CCD Array,2016ApJ...822...39B,1,0.6,0.6,0.0
+K2_3_c_3.11742_3773_1.tbl,K2-3 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016ApJ...822...39B,1,4.5,4.5,0.0
+K2_3_c_3.11742_3773_2.tbl,K2-3 c,The Kepler Mission,Kepler CCD Array,2016ApJ...822...39B,1,0.6,0.6,0.0
+K2_3_d_3.11743_3773_1.tbl,K2-3 d,The Kepler Mission,Kepler CCD Array,2016ApJ...822...39B,1,0.6,0.6,0.0
+K2_3_d_3.11743_3773_2.tbl,K2-3 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016ApJ...822...39B,1,4.5,4.5,0.0
+KELT_11_b_3.12023_4692_1.tbl,KELT-11 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....160..280C,1,3.6,3.6,0.0
+KELT_11_b_3.12023_4692_2.tbl,KELT-11 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....160..280C,21,1.137,1.637,0.07692307692307693
+KELT_11_b_3.12023_4706_1.tbl,KELT-11 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....160..260C,25,1.1262,1.6294,0.07692307692307693
+KELT_16_b_3.11989_6052_1.tbl,KELT-16 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021MNRAS.504.3316B,1,4.5,4.5,0.0
+KELT_1_b_3.11521_5219_49.tbl,KELT-1 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.1263,1.6295,0.07692307692307693
+KELT_1_b_3.11521_5286_50.tbl,KELT-1 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+KELT_20_b_3.12080_6020_1.tbl,KELT-20 b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....170..234C,30,0.815,1.655,0.09615384615384616
+KELT_20_b_3.12080_6020_2.tbl,KELT-20 b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....170..234C,30,0.21,0.79,0.038461538461538464
+KELT_20_b_3.12080_6020_3.tbl,KELT-20 b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....170..234C,30,0.21,0.79,0.038461538461538464
+KELT_3_b_3.11599_6068_1.tbl,KELT-3 b,The Neil Gehrels Swift Observatory,UVOT,2021AJ....162..287C,1,0.2246,0.2246,0.0
+KELT_7_b_3.11769_5219_54.tbl,KELT-7 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.1263,1.6295,0.07692307692307693
+KELT_7_b_3.11769_5376_1.tbl,KELT-7 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....160..112P,25,1.12625,1.62945,0.07692307692307693
+KELT_7_b_3.11769_5376_3.tbl,KELT-7 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2020AJ....160..112P,1,0.8,0.8,0.038461538461538464
+KELT_7_b_3.11769_5410_40.tbl,KELT-7 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..137G,2,3.6,4.5,0.25
+KELT_7_b_3.11769_5759_1.tbl,KELT-7 b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....170..178G,57,0.206,0.766,0.038461538461538464
+KELT_7_b_3.11769_5798_1.tbl,KELT-7 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025MNRAS.543.2442A,61,2.77652,5.17966,0.36538461538461536
+KELT_7_b_3.11769_5798_3.tbl,KELT-7 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025MNRAS.543.2442A,241,2.76616,5.1661,0.36538461538461536
+KELT_7_b_3.11769_5798_5.tbl,KELT-7 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025MNRAS.543.2442A,61,2.77652,5.17849,0.36538461538461536
+KELT_7_b_3.11769_5798_7.tbl,KELT-7 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025MNRAS.543.2442A,241,2.75196,5.16493,0.36538461538461536
+KELT_9_b_3.12026_4597_1.tbl,KELT-9 b,LBT Consortium Large Binocular Telescope (LBT) at Mount Graham International Observatory,Potsdam Echelle Polarimetric & Spectroscopic Instrument (PEPSI),2019AJ....157...69C,19,0.48051,0.65628,0.019230769230769232
+KELT_9_b_3.12026_4614_1.tbl,KELT-9 b,Max Planck Institute for Astronomy and Institute of Astrophysics of Andalusia (CSIC) 3.5m Telescope at Calar Alto Observatory,CARMENES,2020ApJ...888L..13T,4,0.65646,0.86645,0.019230769230769232
+KELT_9_b_3.12026_5543_1.tbl,KELT-9 b,Colorado Ultraviolet Transit Experiment (CUTE) CubeSat,CUTE NUV Spectrograph,2024AJ....168..108E,8,0.2533,0.3233,0.0
+KELT_9_b_3.12026_5543_2.tbl,KELT-9 b,Colorado Ultraviolet Transit Experiment (CUTE) CubeSat,CUTE NUV Spectrograph,2024AJ....168..108E,8,0.2533,0.3233,0.0
+KELT_9_b_3.12026_5543_3.tbl,KELT-9 b,Colorado Ultraviolet Transit Experiment (CUTE) CubeSat,CUTE NUV Spectrograph,2024AJ....168..108E,33,0.2495,0.3295,0.0
+KELT_9_b_3.12026_5543_4.tbl,KELT-9 b,Colorado Ultraviolet Transit Experiment (CUTE) CubeSat,CUTE NUV Spectrograph,2024AJ....168..108E,33,0.2495,0.3295,0.0
+KELT_9_b_3.12026_6072_2.tbl,KELT-9 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020ApJ...888L..15M,1,4.5,4.5,0.0
+KOI_12_b_3.85_3665_1.tbl,KOI-12 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+KOI_12_b_3.85_3665_2.tbl,KOI-12 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+KOI_13_b_3.155_3665_1.tbl,KOI-13 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+KOI_13_b_3.155_3665_2.tbl,KOI-13 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+KOI_94_d_3.18_3665_1.tbl,KOI-94 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+KOI_94_d_3.18_3665_2.tbl,KOI-94 d,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_102_d_3.204_3665_1.tbl,Kepler-102 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_102_d_3.204_3665_2.tbl,Kepler-102 d,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_102_e_3.157_3665_1.tbl,Kepler-102 e,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_102_e_3.157_3665_2.tbl,Kepler-102 e,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_104_d_3.252_3665_1.tbl,Kepler-104 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_104_d_3.252_3665_2.tbl,Kepler-104 d,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_10_c_3.47_3665_1.tbl,Kepler-10 c,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_10_c_3.47_3665_2.tbl,Kepler-10 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_11_e_3.207_3665_1.tbl,Kepler-11 e,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_11_e_3.207_3665_2.tbl,Kepler-11 e,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_125_b_3.160_3665_1.tbl,Kepler-125 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_125_b_3.160_3665_2.tbl,Kepler-125 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_126_d_3.262_3665_1.tbl,Kepler-126 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_126_d_3.262_3665_2.tbl,Kepler-126 d,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_127_d_3.212_3665_1.tbl,Kepler-127 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_127_d_3.212_3665_2.tbl,Kepler-127 d,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_138_c_3.302_3665_1.tbl,Kepler-138 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_138_c_3.302_3665_2.tbl,Kepler-138 c,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_138_d_3.346_5063_1.tbl,Kepler-138 d,Multiple Observatories,Multiple Instruments,2023NatAs...7..206P,7,0.66,4.5,0.40384615384615385
+Kepler_14_b_3.158_3665_1.tbl,Kepler-14 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_14_b_3.158_3665_2.tbl,Kepler-14 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_158_c_3.968_3665_1.tbl,Kepler-158 c,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_158_c_3.968_3665_2.tbl,Kepler-158 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,3,4.5,4.5,0.0
+Kepler_18_c_3.132_3665_1.tbl,Kepler-18 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_18_c_3.132_3665_2.tbl,Kepler-18 c,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_18_d_3.245_3665_1.tbl,Kepler-18 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_18_d_3.245_3665_2.tbl,Kepler-18 d,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_19_b_3.52_3665_1.tbl,Kepler-19 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_19_b_3.52_3665_2.tbl,Kepler-19 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,3,4.5,4.5,0.0
+Kepler_205_c_3.978_3665_1.tbl,Kepler-205 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_205_c_3.978_3665_2.tbl,Kepler-205 c,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_20_c_3.101_3665_1.tbl,Kepler-20 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_20_c_3.101_3665_2.tbl,Kepler-20 c,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_20_d_3.20_3665_1.tbl,Kepler-20 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_20_d_3.20_3665_2.tbl,Kepler-20 d,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_22_b_3.35_3665_1.tbl,Kepler-22 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_22_b_3.35_3665_2.tbl,Kepler-22 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_236_c_3.448_3665_1.tbl,Kepler-236 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_236_c_3.448_3665_2.tbl,Kepler-236 c,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_249_d_3.1799_3665_1.tbl,Kepler-249 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,3,4.5,4.5,0.0
+Kepler_249_d_3.1799_3665_2.tbl,Kepler-249 d,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_25_b_3.213_3665_1.tbl,Kepler-25 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,3,4.5,4.5,0.0
+Kepler_25_b_3.213_3665_2.tbl,Kepler-25 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_25_c_3.209_3665_1.tbl,Kepler-25 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_25_c_3.209_3665_2.tbl,Kepler-25 c,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_26_c_3.203_3665_1.tbl,Kepler-26 c,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_26_c_3.203_3665_2.tbl,Kepler-26 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,3,4.5,4.5,0.0
+Kepler_32_d_3.1803_3665_1.tbl,Kepler-32 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_32_d_3.1803_3665_2.tbl,Kepler-32 d,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_37_d_3.211_3665_1.tbl,Kepler-37 d,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_37_d_3.211_3665_2.tbl,Kepler-37 d,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_410_A_b_3.136_3665_1.tbl,Kepler-410 A b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_410_A_b_3.136_3665_2.tbl,Kepler-410 A b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_45_b_3.222_6099_1.tbl,Kepler-45 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+Kepler_49_b_3.76_3665_1.tbl,Kepler-49 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_49_b_3.76_3665_2.tbl,Kepler-49 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_49_c_3.196_3665_1.tbl,Kepler-49 c,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_49_c_3.196_3665_2.tbl,Kepler-49 c,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,3,4.5,4.5,0.0
+Kepler_51_b_3.362_4859_1.tbl,Kepler-51 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....159...57L,20,1.164,1.613,0.07692307692307693
+Kepler_51_b_3.362_4859_2.tbl,Kepler-51 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....159...57L,20,1.164,1.613,0.07692307692307693
+Kepler_51_d_3.2966_4859_3.tbl,Kepler-51 d,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....159...57L,20,1.164,1.613,0.07692307692307693
+Kepler_51_d_3.2966_4859_4.tbl,Kepler-51 d,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....159...57L,20,1.164,1.613,0.07692307692307693
+Kepler_51_d_3.2966_5286_51.tbl,Kepler-51 d,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+Kepler_51_d_3.2966_5961_1.tbl,Kepler-51 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....171..221L,408,0.60146,5.29655,0.8846153846153846
+Kepler_61_b_3.1497_3665_1.tbl,Kepler-61 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_61_b_3.1497_3665_2.tbl,Kepler-61 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_62_e_3.1785_3665_1.tbl,Kepler-62 e,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,1,4.5,4.5,0.0
+Kepler_62_e_3.1785_3665_2.tbl,Kepler-62 e,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_68_b_3.175_3665_1.tbl,Kepler-68 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_68_b_3.175_3665_2.tbl,Kepler-68 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_79_d_3.24_6082_1.tbl,Kepler-79 d,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....160..201C,18,1.135,1.645,0.07692307692307693
+Kepler_93_b_3.216_3665_1.tbl,Kepler-93 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_93_b_3.216_3665_2.tbl,Kepler-93 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_94_b_3.159_3665_1.tbl,Kepler-94 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...804...59D,2,4.5,4.5,0.0
+Kepler_94_b_3.159_3665_2.tbl,Kepler-94 b,The Kepler Mission,Kepler CCD Array,2015ApJ...804...59D,1,0.6,0.6,0.0
+Kepler_9_b_3.388_5286_52.tbl,Kepler-9 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+Kepler_9_c_3.964_5286_53.tbl,Kepler-9 c,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+L98_59_b_3.12372_5545_1.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..225D,18,1.1262,1.6237,0.07692307692307693
+L98_59_b_3.12372_5545_2.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..225D,18,1.1262,1.6237,0.07692307692307693
+L98_59_b_3.12372_5545_3.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..225D,18,1.1262,1.6237,0.07692307692307693
+L98_59_b_3.12372_5545_4.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..225D,18,1.1262,1.6237,0.07692307692307693
+L98_59_b_3.12372_5545_5.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..225D,18,1.1262,1.6237,0.07692307692307693
+L98_59_b_3.12372_5545_6.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..225D,18,1.1262,1.6237,0.07692307692307693
+L98_59_b_3.12372_5988_1.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..203Z,25,1.1263,1.6294,0.07692307692307693
+L98_59_b_3.12372_5988_2.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..203Z,25,1.1263,1.6294,0.07692307692307693
+L98_59_b_3.12372_5988_3.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..203Z,25,1.1263,1.6294,0.07692307692307693
+L98_59_b_3.12372_5988_4.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..203Z,25,1.1263,1.6294,0.07692307692307693
+L98_59_b_3.12372_5988_5.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..203Z,25,1.1263,1.6294,0.07692307692307693
+L98_59_b_3.12372_5988_6.tbl,L 98-59 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164..203Z,25,1.1263,1.6294,0.07692307692307693
+LHS_1140_b_3.12019_5422_1.tbl,LHS 1140 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2024ApJ...970L...2C,142,0.65338,2.65147,0.09615384615384616
+LHS_1140_b_3.12019_5435_1.tbl,LHS 1140 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024ApJ...968L..22D,39,1.678,3.0522,0.46153846153846156
+LHS_1140_b_3.12019_5435_2.tbl,LHS 1140 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024ApJ...968L..22D,37,2.9021,5.1503,0.3269230769230769
+LHS_1140_b_3.12019_6081_1.tbl,LHS 1140 b,Hubble Space Telescope satellite,Wide Field Camera 3,2021AJ....161...44E,25,1.12625,1.62945,0.07692307692307693
+LHS_1140_b_3.12019_6081_2.tbl,LHS 1140 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2021AJ....161...44E,1,0.8,0.8,0.038461538461538464
+LHS_1140_c_3.12258_5422_2.tbl,LHS 1140 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2024ApJ...970L...2C,142,0.65338,2.65147,0.09615384615384616
+LHS_475_b_3.13814_5239_1.tbl,LHS 475 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2023NatAs...7.1317L,3370,2.78724,5.14971,0.34615384615384615
+LHS_475_b_3.13814_5239_2.tbl,LHS 475 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2023NatAs...7.1317L,3284,2.8843,5.17676,0.3076923076923077
+LHS_475_b_3.13814_5239_3.tbl,LHS 475 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2023NatAs...7.1317L,3382,2.809,5.17499,0.34615384615384615
+LHS_475_b_3.13814_5239_4.tbl,LHS 475 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2023NatAs...7.1317L,56,2.82871,5.14361,0.34615384615384615
+LP_791_18_c_3.12458_5963_1.tbl,LP 791-18 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026NatAs..10..371R,40,0.69255,5.12169,0.7692307692307693
+LTT_1445_A_b_3.12411_5233_1.tbl,LTT 1445 A b,Carnegie Institution for Science (CIS) 6.5m Landon Clay Telescope at Las Campanas Observatory (LCO),LDSS-3C,2023AJ....165..169D,20,0.63,1.01,0.038461538461538464
+LTT_1445_A_b_3.12411_5999_1.tbl,LTT 1445 A b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....169..111B,25,1.1355,1.6395,0.07692307692307693
+LTT_1445_A_b_3.12411_5999_2.tbl,LTT 1445 A b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....169..111B,11,0.39948,0.96479,0.057692307692307696
+LTT_9779_b_3.12596_5198_1.tbl,LTT 9779 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023AJ....166..158E,38,0.8375,1.62945,0.09615384615384616
+LTT_9779_b_3.12596_5328_1.tbl,LTT 9779 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2024ApJ...962L..20R,227,0.60644,2.72863,0.4807692307692308
+LTT_9779_b_3.12596_6019_1.tbl,LTT 9779 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020ApJ...903L...7C,2,3.6,4.5,0.25
+L_168_9_b_3.12495_5330_1.tbl,L 168-9 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2023PASP..135c8002B,48,4.86,11.86,0.1346153846153846
+L_168_9_b_3.12495_5330_2.tbl,L 168-9 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2023PASP..135c8002B,48,4.86,11.86,0.1346153846153846
+L_168_9_b_3.12495_5554_1.tbl,L 168-9 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169...15A,53,2.88298,5.06276,0.34615384615384615
+L_168_9_b_3.12495_5554_2.tbl,L 168-9 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169...15A,53,2.88298,5.06276,0.34615384615384615
+L_168_9_b_3.12495_5554_3.tbl,L 168-9 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169...15A,53,2.88298,5.06276,0.34615384615384615
+L_168_9_b_3.12495_5554_4.tbl,L 168-9 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....169...15A,53,2.88298,5.06276,0.15384615384615385
+L_168_9_b_3.12495_5554_5.tbl,L 168-9 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2025AJ....169...15A,48,4.86,11.86,0.1346153846153846
+L_168_9_b_3.12495_5554_6.tbl,L 168-9 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2025AJ....169...15A,48,4.86,11.86,0.1346153846153846
+L_98_59_b_3.12372_5578_1.tbl,L 98-59 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite,Near Infrared Spectrograph (NIRSpec),2025ApJ...980L..26B,80,2.72449,5.10039,0.38461538461538464
+L_98_59_b_3.12372_5578_2.tbl,L 98-59 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite,Near Infrared Spectrograph (NIRSpec),2025ApJ...980L..26B,218,2.875,5.165,0.34615384615384615
+L_98_59_c_3.12373_5503_1.tbl,L 98-59 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....168..276S,106,2.873,5.0725,0.34615384615384615
+L_98_59_c_3.12373_5503_2.tbl,L 98-59 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....168..276S,106,2.873,5.0725,0.34615384615384615
+L_98_59_c_3.12373_5503_3.tbl,L 98-59 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....168..276S,109,2.81223,5.07275,0.34615384615384615
+L_98_59_c_3.12373_5503_4.tbl,L 98-59 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....168..276S,109,2.81197,5.0725,0.34615384615384615
+L_98_59_c_3.12373_5571_1.tbl,L 98-59 c,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....169..241B,19,1.137,1.639,0.07692307692307693
+L_98_59_d_3.12374_5499_1.tbl,L 98-59 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024ApJ...975L..10G,55,2.8768,5.1467,0.15384615384615385
+MASCARA_1_b_3.12076_6052_1.tbl,MASCARA-1 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021MNRAS.504.3316B,1,4.5,4.5,0.0
+NGTS_2_b_3.12216_6018_1.tbl,NGTS-2 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.548ag528F,61,2.77674,5.16407,0.34615384615384615
+NGTS_2_b_3.12216_6018_2.tbl,NGTS-2 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.548ag528F,239,2.77301,5.1663,0.34615384615384615
+NGTS_2_b_3.12216_6018_3.tbl,NGTS-2 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.548ag528F,61,2.77652,5.17966,0.36538461538461536
+NGTS_2_b_3.12216_6018_4.tbl,NGTS-2 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.548ag528F,241,2.76616,5.1661,0.36538461538461536
+NGTS_5_b_3.12335_6156_1.tbl,NGTS-5 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2026A&A...707A.315W,70,0.525,0.897,0.038461538461538464
+NGTS_5_b_3.12335_6156_2.tbl,NGTS-5 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2026A&A...707A.315W,71,0.392,0.77,0.038461538461538464
+Qatar_1_b_3.11424_4004_1.tbl,Qatar-1 b,Association of Universities for Research in Astronomy (AURA) 8.1m Frederick C. Gillett Gemini North Telescope at Mauna Kea Observatory,GMOS,2017A&A...603A..20V,12,0.53,0.704,0.038461538461538464
+Qatar_1_b_3.11424_5312_1.tbl,Qatar-1 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,40,0.53,0.92,0.038461538461538464
+TOI_1130_b_3.12513_6013_1.tbl,TOI-1130 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026ApJ..1002L..32B,40,0.87286,2.76578,0.4807692307692308
+TOI_1130_b_3.12513_6013_2.tbl,TOI-1130 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026ApJ..1002L..32B,2,0.73662,0.92579,0.038461538461538464
+TOI_1130_b_3.12513_6013_3.tbl,TOI-1130 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026ApJ..1002L..32B,29,2.72026,3.68127,0.3076923076923077
+TOI_1130_b_3.12513_6013_4.tbl,TOI-1130 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026ApJ..1002L..32B,39,3.84409,5.12929,0.07692307692307693
+TOI_1268_b_3.13058_5365_1.tbl,TOI-1268 b,California Institute of Technology 5.1m (200inch) Hale Telescope at Palomar Observatory,Wide-field InfraRed Camera (WIRC),2024AJ....167..214P,1,1.083,1.083,0.0
+TOI_1268_b_3.13058_5365_2.tbl,TOI-1268 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2024AJ....167..214P,1,0.787,0.787,0.038461538461538464
+TOI_1685_b_3.12738_5741_1.tbl,TOI-1685 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170...49L,26,2.8605,3.6985,0.25
+TOI_1685_b_3.12738_5741_2.tbl,TOI-1685 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170...49L,26,2.8605,3.6985,0.25
+TOI_1685_b_3.12738_5741_3.tbl,TOI-1685 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170...49L,26,2.8605,3.6985,0.25
+TOI_1685_b_3.12738_5741_4.tbl,TOI-1685 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170...49L,40,3.84,5.155,0.07692307692307693
+TOI_1685_b_3.12738_5741_5.tbl,TOI-1685 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170...49L,40,3.84,5.155,0.07692307692307693
+TOI_1685_b_3.12738_5741_6.tbl,TOI-1685 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170...49L,40,3.84,5.155,0.07692307692307693
+TOI_1685_b_3.12738_5947_1.tbl,TOI-1685 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.545f2187F,53,2.91007,5.10491,0.3269230769230769
+TOI_1685_b_3.12738_5947_2.tbl,TOI-1685 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.545f2187F,53,2.91007,5.10491,0.3269230769230769
+TOI_1685_b_3.12738_5947_3.tbl,TOI-1685 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026MNRAS.545f2187F,53,2.91007,5.10491,0.3269230769230769
+TOI_199_b_3.13229_6051_1.tbl,TOI-199 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395M,2026AJ....171..354B,575,2.872,5.168,0.34615384615384615
+TOI_199_b_3.13229_6051_2.tbl,TOI-199 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395M,2026AJ....171..354B,25,2.89271,5.05035,0.34615384615384615
+TOI_260_b_3.20968_5975_1.tbl,TOI-260 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..274M,106,2.873,5.0725,0.34615384615384615
+TOI_260_b_3.20968_5975_2.tbl,TOI-260 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..274M,106,2.873,5.0725,0.34615384615384615
+TOI_260_b_3.20968_5975_3.tbl,TOI-260 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..274M,106,2.87284,5.07262,0.34615384615384615
+TOI_260_b_3.20968_5975_4.tbl,TOI-260 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..274M,106,2.873,5.0725,0.34615384615384615
+TOI_260_b_3.20968_5975_5.tbl,TOI-260 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..274M,106,2.87284,5.07262,0.34615384615384615
+TOI_260_b_3.20968_5975_6.tbl,TOI-260 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2026AJ....171..274M,106,2.87284,5.07262,0.34615384615384615
+TOI_270_b_3.12404_5776_1.tbl,TOI-270 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..226C,113,2.86969,5.14391,0.3269230769230769
+TOI_270_b_3.12404_5776_2.tbl,TOI-270 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..226C,113,2.86975,5.13939,0.34615384615384615
+TOI_270_b_3.12404_5776_3.tbl,TOI-270 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025AJ....170..226C,113,2.86994,5.14393,0.3269230769230769
+TOI_270_c_3.12405_5286_54.tbl,TOI-270 c,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+TOI_270_d_3.12406_5212_1.tbl,TOI-270 d,Hubble Space Telescope satellite,Wide Field Camera 3,2023AJ....165...84M,28,1.135,1.634,0.07692307692307693
+TOI_270_d_3.12406_5286_55.tbl,TOI-270 d,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+TOI_270_d_3.12406_5800_1.tbl,TOI-270 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025A&A...701A.296F,2037,0.85126,2.82661,0.5
+TOI_270_d_3.12406_5800_2.tbl,TOI-270 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025A&A...701A.296F,3474,2.74196,5.17075,0.38461538461538464
+TOI_270_d_3.12406_5949_1.tbl,TOI-270 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2024A&A...683L...2H,34,2.76706,5.12749,0.38461538461538464
+TOI_270_d_3.12406_5949_2.tbl,TOI-270 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2024A&A...683L...2H,3393,2.74196,5.174,0.36538461538461536
+TOI_270_d_3.12406_5949_3.tbl,TOI-270 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2024A&A...683L...2H,34,2.76706,5.12749,0.38461538461538464
+TOI_270_d_3.12406_5949_4.tbl,TOI-270 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2024A&A...683L...2H,3393,2.74196,5.174,0.36538461538461536
+TOI_270_d_3.12406_5949_5.tbl,TOI-270 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2024A&A...683L...2H,34,2.76706,5.12749,0.38461538461538464
+TOI_270_d_3.12406_5949_6.tbl,TOI-270 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2024A&A...683L...2H,3393,2.74196,5.174,0.36538461538461536
+TOI_3235_b_3.15961_6151_1.tbl,TOI-3235 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....172..174K,108,0.66016,5.47665,0.8846153846153846
+TOI_421_b_3.12609_5799_1.tbl,TOI-421 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025ApJ...984L..44D,39,0.89269,2.7386,0.4807692307692308
+TOI_421_b_3.12609_5799_2.tbl,TOI-421 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025ApJ...984L..44D,32,2.7519,5.0844,0.38461538461538464
+TOI_421_b_3.12609_5799_3.tbl,TOI-421 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025ApJ...984L..44D,39,0.91113,2.75856,0.4807692307692308
+TOI_4438_b_3.17143_5334_1.tbl,TOI-4438 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2024A&A...685A.147G,1,0.787,0.787,0.038461538461538464
+TOI_4438_b_3.17143_5334_2.tbl,TOI-4438 b,"1.52 m Telescopio Carlos Sanchez, Teide Observatory",MuSCAT2,2024A&A...685A.147G,4,0.475,0.87,0.038461538461538464
+TOI_4860_b_3.17486_5320_3.tbl,TOI-4860 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2024A&A...683A.166A,1,0.7698,0.7698,0.0
+TOI_4860_b_3.17486_5320_4.tbl,TOI-4860 b,"60 cm telescopes, La Silla Observatory",ExTrA,2024A&A...683A.166A,5,0.8898,1.5264,0.09615384615384616
+TOI_5205_b_3.17776_5968_1.tbl,TOI-5205 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....171..260C,470,0.52145,5.58219,0.9038461538461539
+TOI_5205_b_3.17776_5968_2.tbl,TOI-5205 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....171..260C,470,0.52241,5.58434,0.9038461538461539
+TOI_5205_b_3.17776_5968_3.tbl,TOI-5205 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....171..260C,470,0.52025,5.57927,0.9038461538461539
+TOI_5205_b_3.17776_5968_4.tbl,TOI-5205 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....171..260C,470,0.52177,5.58279,0.9038461538461539
+TOI_5205_b_3.17776_5968_5.tbl,TOI-5205 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....171..260C,470,0.52121,5.5816,0.9038461538461539
+TOI_5205_b_3.17776_5968_6.tbl,TOI-5205 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....171..260C,470,0.52273,5.58512,0.9038461538461539
+TOI_5205_b_3.17776_5968_7.tbl,TOI-5205 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....171..260C,470,0.52291,5.58571,0.9038461538461539
+TOI_5205_b_3.17776_5968_8.tbl,TOI-5205 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2026AJ....171..260C,470,0.52273,5.58512,0.9038461538461539
+TOI_674_b_3.12737_5286_56.tbl,TOI-674 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+TOI_732_c_3.12529_5941_1.tbl,LTT 3780 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI),2025ApJ...995L..70R,29,5.777,11.79324,0.07692307692307693
+TOI_732_c_3.12529_5941_2.tbl,LTT 3780 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI),2025ApJ...995L..70R,29,5.777,11.79324,0.07692307692307693
+TOI_732_c_3.12529_5941_3.tbl,LTT 3780 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025ApJ...995L..70R,1018,0.85269,2.82619,0.5
+TOI_732_c_3.12529_5941_4.tbl,LTT 3780 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025ApJ...995L..70R,695,2.7423,3.71384,0.28846153846153844
+TOI_732_c_3.12529_5941_5.tbl,LTT 3780 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025ApJ...995L..70R,980,3.82422,5.17209,0.07692307692307693
+TOI_776_b_3.12641_5649_1.tbl,TOI-776 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..142A,106,2.873,5.0725,0.34615384615384615
+TOI_776_b_3.12641_5649_2.tbl,TOI-776 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..142A,106,2.873,5.0725,0.34615384615384615
+TOI_776_b_3.12641_5649_3.tbl,TOI-776 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..142A,106,2.87282,5.07247,0.3269230769230769
+TOI_776_b_3.12641_5649_4.tbl,TOI-776 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..142A,106,2.87308,5.07269,0.3269230769230769
+TOI_776_c_3.12642_5648_1.tbl,TOI-776 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..249T,106,2.873,5.0725,0.34615384615384615
+TOI_776_c_3.12642_5648_2.tbl,TOI-776 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..249T,106,2.873,5.0725,0.34615384615384615
+TOI_776_c_3.12642_5648_3.tbl,TOI-776 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..249T,106,2.873,5.0725,0.34615384615384615
+TOI_776_c_3.12642_5648_4.tbl,TOI-776 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..249T,106,2.87284,5.07262,0.17307692307692307
+TOI_776_c_3.12642_5648_5.tbl,TOI-776 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..249T,106,2.87284,5.07262,0.17307692307692307
+TOI_776_c_3.12642_5648_6.tbl,TOI-776 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..249T,106,2.87284,5.07262,0.17307692307692307
+TOI_836_b_3.13742_5454_1.tbl,TOI-836 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....167..216A,106,2.873,5.0725,0.34615384615384615
+TOI_836_b_3.13742_5454_2.tbl,TOI-836 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....167..216A,106,2.873,5.0725,0.34615384615384615
+TOI_836_b_3.13742_5454_3.tbl,TOI-836 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....167..216A,106,2.87281,5.07247,0.3269230769230769
+TOI_836_b_3.13742_5454_4.tbl,TOI-836 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....167..216A,106,2.87298,5.07264,0.3269230769230769
+TOI_836_b_3.13742_5454_5.tbl,TOI-836 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....167..216A,106,2.873,5.0725,0.34615384615384615
+TOI_836_c_3.13741_5501_1.tbl,TOI-836 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....168...77W,106,2.873,5.073,0.34615384615384615
+TOI_836_c_3.13741_5501_2.tbl,TOI-836 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....168...77W,106,2.873,5.072,0.34615384615384615
+TOI_836_c_3.13741_5501_3.tbl,TOI-836 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024AJ....168...77W,106,2.873,5.073,0.34615384615384615
+TRAPPIST_1_b_3.11876_5704_1.tbl,TRAPPIST-1 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2025ApJ...979L..19R,362,0.8031,5.19278,0.8461538461538461
+TRAPPIST_1_b_3.11876_6044_1.tbl,TRAPPIST-1 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..178Z,12,1.1505,1.6613,0.07692307692307693
+TRAPPIST_1_c_3.11877_5693_1.tbl,TRAPPIST-1 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025ApJ...979L...5R,26,0.72,2.77,0.5
+TRAPPIST_1_c_3.11877_5693_2.tbl,TRAPPIST-1 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025ApJ...979L...5R,26,0.72,2.77,0.5
+TRAPPIST_1_c_3.11877_5704_2.tbl,TRAPPIST-1 c,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2025ApJ...979L..19R,362,0.8031,5.19278,0.8461538461538461
+TRAPPIST_1_c_3.11877_6044_1.tbl,TRAPPIST-1 c,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..178Z,12,1.1505,1.6613,0.07692307692307693
+TRAPPIST_1_d_3.11878_5840_1.tbl,TRAPPIST-1 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2025ApJ...989..181P,24,0.696,4.978,0.8653846153846154
+TRAPPIST_1_d_3.11878_5840_2.tbl,TRAPPIST-1 d,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2025ApJ...989..181P,24,0.696,4.978,0.8653846153846154
+TRAPPIST_1_d_3.11878_6044_1.tbl,TRAPPIST-1 d,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..178Z,12,1.1465,1.6572,0.07692307692307693
+TRAPPIST_1_e_3.11990_5756_1.tbl,TRAPPIST-1 e,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2025ApJ...990L..52E,67,0.6292,5.2084,0.8846153846153846
+TRAPPIST_1_e_3.11990_5756_2.tbl,TRAPPIST-1 e,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2025ApJ...990L..52E,67,0.6292,5.2084,0.8846153846153846
+TRAPPIST_1_e_3.11990_5756_3.tbl,TRAPPIST-1 e,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2025ApJ...990L..52E,67,0.6292,5.2084,0.8846153846153846
+TRAPPIST_1_e_3.11990_5756_4.tbl,TRAPPIST-1 e,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2025ApJ...990L..52E,67,0.6292,5.2084,0.8846153846153846
+TRAPPIST_1_e_3.11990_6044_1.tbl,TRAPPIST-1 e,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..178Z,12,1.1377,1.6485,0.07692307692307693
+TRAPPIST_1_e_3.11990_6044_2.tbl,TRAPPIST-1 e,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..178Z,12,1.1442,1.655,0.07692307692307693
+TRAPPIST_1_f_3.11991_6044_1.tbl,TRAPPIST-1 f,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..178Z,12,1.1408,1.6516,0.07692307692307693
+TRAPPIST_1_f_3.11991_6157_1.tbl,TRAPPIST-1 f,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026AJ....172..200L,49,0.88647,2.79539,0.4807692307692308
+TRAPPIST_1_f_3.11991_6157_2.tbl,TRAPPIST-1 f,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026AJ....172..200L,50,0.73407,2.79523,0.5
+TRAPPIST_1_f_3.11991_6157_3.tbl,TRAPPIST-1 f,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026AJ....172..200L,50,0.73424,2.79552,0.5
+TRAPPIST_1_f_3.11991_6157_4.tbl,TRAPPIST-1 f,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026AJ....172..200L,50,0.73435,2.79515,0.5
+TRAPPIST_1_f_3.11991_6157_5.tbl,TRAPPIST-1 f,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026AJ....172..200L,50,0.7341,2.79544,0.5
+TRAPPIST_1_f_3.11991_6157_6.tbl,TRAPPIST-1 f,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026AJ....172..200L,50,0.73407,2.79523,0.5
+TRAPPIST_1_g_3.11992_4232_1.tbl,TRAPPIST-1 g,Hubble Space Telescope satellite,Wide Field Camera 3,2019AJ....157...11W,12,1.1375,1.635,0.07692307692307693
+TRAPPIST_1_g_3.11992_6044_1.tbl,TRAPPIST-1 g,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..178Z,12,1.1377,1.6485,0.07692307692307693
+TRAPPIST_1_h_3.11993_5245_1.tbl,TRAPPIST-1 h,Hubble Space Telescope satellite,WFC3,2022A&A...658A.133G,18,1.1262,1.6237,0.07692307692307693
+TrES_2_b_3.237_3622_1.tbl,TrES-2 b,Hubble Space Telescope satellite,WFC3,2014ApJ...785..148R,10,1.0965,1.6535,0.07692307692307693
+TrES_2_b_3.237_5286_57.tbl,TrES-2 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+TrES_2_b_3.237_6099_1.tbl,TrES-2 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+TrES_3_b_3.11431_3991_1.tbl,TrES-3 b,National Autonomous University of Mexico (UNAM) 0.84m Telescope at El Observatorio Astronomico Nacional/Sierra San Pedro Martir (OAN/SPM),MEXMAN,2017PASP..129f4401R,1,0.894,0.894,0.019230769230769232
+TrES_3_b_3.11431_3991_2.tbl,TrES-3 b,Multiple Observatories,Multiple Instruments,2017PASP..129f4401R,2,0.63,0.9222,0.057692307692307696
+TrES_3_b_3.11431_3991_3.tbl,TrES-3 b,University of Monterrey (UDEM) 0.36m telescope at Observatorio de la Universidad de Monterrey,SBIG STL-1301E,2017PASP..129f4401R,3,0.5537,0.7886,0.038461538461538464
+TrES_4_b_3.11432_3622_1.tbl,TrES-4 b,Hubble Space Telescope satellite,WFC3,2014ApJ...785..148R,10,1.1225,1.638,0.07692307692307693
+TrES_4_b_3.11432_5286_58.tbl,TrES-4 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+TrES_4_b_3.11432_5312_1.tbl,TrES-4 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,40,0.53,0.92,0.038461538461538464
+TrES_4_b_3.11432_5676_1.tbl,TrES-4 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025MNRAS.539.1381M,61,2.77652,5.17966,0.36538461538461536
+TrES_4_b_3.11432_5676_2.tbl,TrES-4 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025MNRAS.539.1381M,61,2.77652,5.17966,0.17307692307692307
+V1298_Tau_b_3.12385_5286_59.tbl,V1298 Tau b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+V1298_Tau_b_3.12385_5455_1.tbl,V1298 Tau b,Hubble Space Telescope satellite,Wide Field Camera 3,2024NatAs...8..899B,17,1.13,1.64,0.07692307692307693
+V1298_Tau_b_3.12385_5719_1.tbl,V1298 Tau b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....170..165B,342,2.70623,5.14653,0.17307692307692307
+V1298_Tau_c_3.12450_5286_60.tbl,V1298 Tau c,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+V1298_Tau_c_3.12450_5522_1.tbl,V1298 Tau c,Hubble Space Telescope satellite,Wide Field Camera 3,2024A&A...692A.198B,17,1.13482,1.64484,0.0
+WASP_101_b_3.11672_3942_1.tbl,WASP-101 b,Hubble Space Telescope satellite,Wide Field Camera 3,2017ApJ...835L..12W,15,1.1425,1.6325,0.07692307692307693
+WASP_101_b_3.11672_5197_1.tbl,WASP-101 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2023MNRAS.522..582R,26,0.3398,0.9772,0.057692307692307696
+WASP_101_b_3.11672_6099_1.tbl,WASP-101 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_103_b_3.11649_3854_1.tbl,WASP-103 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2016MNRAS.463...37S,4,0.477,0.9134,0.057692307692307696
+WASP_103_b_3.11649_3854_2.tbl,WASP-103 b,Danish 1.54m telescope at European Southern Observatory,DFOSC,2016MNRAS.463...37S,2,0.6589,0.82,0.019230769230769232
+WASP_103_b_3.11649_4693_1.tbl,WASP-103 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2020MNRAS.497.5155W,16,0.3943,0.6043,0.019230769230769232
+WASP_103_b_3.11649_5219_55.tbl,WASP-103 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.1263,1.6295,0.07692307692307693
+WASP_103_b_3.11649_5286_61.tbl,WASP-103 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+WASP_103_b_3.11649_6200_1.tbl,WASP-103 b,Multiple Observatories,Multiple Instruments,2018MNRAS.474.2334D,7,0.48,0.9,0.038461538461538464
+WASP_104_b_3.11702_6147_1.tbl,WASP-104 b,California Institute of Technology 5.1m (200inch) Hale Telescope at Palomar Observatory,DBSP,2021MNRAS.500.5420C,20,0.353,0.96,0.057692307692307696
+WASP_107_b_3.12045_4176_1.tbl,WASP-107 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018ApJ...858L...6K,20,1.133,1.616,0.07692307692307693
+WASP_107_b_3.12045_4177_1.tbl,WASP-107 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018Natur.557...68S,49,0.8916,1.616,0.09615384615384616
+WASP_107_b_3.12045_5285_1.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2024Natur.625...51D,49,4.61,11.83,0.15384615384615385
+WASP_107_b_3.12045_5285_2.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2024Natur.625...51D,49,4.61,11.83,0.15384615384615385
+WASP_107_b_3.12045_5285_3.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2024Natur.625...51D,49,4.61,11.83,0.15384615384615385
+WASP_107_b_3.12045_5286_62.tbl,WASP-107 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+WASP_107_b_3.12045_5452_1.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024Natur.630..831S,576,2.73551,5.16369,0.36538461538461536
+WASP_107_b_3.12045_5453_1.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2024Natur.630..836W,58,5.064,13.628,0.07692307692307693
+WASP_107_b_3.12045_5453_2.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024Natur.630..836W,100,2.4575,3.9425,0.17307692307692307
+WASP_107_b_3.12045_5453_3.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024Natur.630..836W,77,3.8975,5.0375,0.019230769230769232
+WASP_107_b_3.12045_5453_4.tbl,WASP-107 b,Hubble Space Telescope satellite,Wide Field Camera 3,2024Natur.630..836W,9,0.8916,1.1264,0.0
+WASP_107_b_3.12045_5453_5.tbl,WASP-107 b,Hubble Space Telescope satellite,Wide Field Camera 3,2024Natur.630..836W,21,1.13273,1.64182,0.038461538461538464
+WASP_107_b_3.12045_5453_6.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024Natur.630..836W,100,2.4575,3.9425,0.17307692307692307
+WASP_107_b_3.12045_5453_7.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024Natur.630..836W,72,3.8975,4.9625,0.019230769230769232
+WASP_107_b_3.12045_5453_8.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024Natur.630..836W,100,2.4572,3.9421,0.19230769230769232
+WASP_107_b_3.12045_5453_9.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024Natur.630..836W,72,3.8971,4.962,0.0
+WASP_107_b_3.12045_5534_1.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024NatAs...8.1562M,30,2.475,3.925,0.21153846153846154
+WASP_107_b_3.12045_6099_1.tbl,WASP-107 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_107_b_3.12045_6189_1.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026NatAs..10..258K,33,0.6036,0.8486,0.019230769230769232
+WASP_107_b_3.12045_6189_2.tbl,WASP-107 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026NatAs..10..258K,110,0.8553,2.7872,0.4807692307692308
+WASP_10_b_3.11439_5312_1.tbl,WASP-10 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,31,0.43,0.78,0.038461538461538464
+WASP_117_b_3.11700_4695_1.tbl,WASP-117 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....160..233A,18,1.1262,1.6237,0.07692307692307693
+WASP_117_b_3.11700_5209_1.tbl,WASP-117 b,Hubble Space Telescope satellite,Wide Field Camera 3,2021A&A...646A.168C,19,1.13796,1.64206,0.07692307692307693
+WASP_117_b_3.11700_5209_2.tbl,WASP-117 b,Hubble Space Telescope satellite,Wide Field Camera 3,2021A&A...646A.168C,19,1.13796,1.64206,0.07692307692307693
+WASP_121_b_3.11900_3831_1.tbl,WASP-121 b,Hubble Space Telescope satellite,Wide Field Camera 3,2016ApJ...822L...4E,31,0.4365,1.6315,0.07692307692307693
+WASP_121_b_3.11900_4615_1.tbl,WASP-121 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2019AJ....158...91S,5,0.2387,0.2986,0.0
+WASP_121_b_3.11900_5219_56.tbl,WASP-121 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.1263,1.6295,0.07692307692307693
+WASP_121_b_3.11900_5286_63.tbl,WASP-121 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+WASP_121_b_3.11900_5313_1.tbl,WASP-121 b,Association of Universities for Research in Astronomy (AURA) 8.1m Gemini South Telescope at Cerro Pachon,GMOS,2021MNRAS.503.4787W,53,0.525,0.945,0.038461538461538464
+WASP_121_b_3.11900_5699_1.tbl,WASP-121 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..341G,349,2.72847,5.1671,0.38461538461538464
+WASP_121_b_3.11900_5699_2.tbl,WASP-121 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..341G,1747,2.72575,5.17102,0.38461538461538464
+WASP_121_b_3.11900_5699_3.tbl,WASP-121 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..341G,349,2.72847,5.1671,0.38461538461538464
+WASP_121_b_3.11900_5699_4.tbl,WASP-121 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025AJ....169..341G,1748,2.72575,5.17102,0.38461538461538464
+WASP_121_b_3.11900_6045_1.tbl,WASP-121 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..283E,30,0.3199,0.5661,0.019230769230769232
+WASP_121_b_3.11900_6045_2.tbl,WASP-121 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..283E,30,0.5407,0.9772,0.057692307692307696
+WASP_121_b_3.11900_6099_1.tbl,WASP-121 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_121_b_3.11900_6170_1.tbl,WASP-121 b,4.1m Southern Astrophysical Research (SOAR) Telescope at Cerro Pachon,Goodman High Throughput Spectrograph,2023RAA....23f5010O,19,0.512,0.886,0.038461538461538464
+WASP_121_b_3.11900_6173_1.tbl,WASP-121 b,The Neil Gehrels Swift Observatory,UVOT,2019A&A...623A..57S,1,0.235,0.235,0.0
+WASP_124_b_3.11881_5311_1.tbl,WASP-124 b,Multiple Observatories,Multiple Instruments,2023AJ....166..120M,33,0.465,0.979,0.057692307692307696
+WASP_127_b_3.11973_3990_1.tbl,WASP-127 b,Nordic Optical Telescope,ALFOSC,2017A&A...602L..15P,23,0.425,0.875,0.038461538461538464
+WASP_127_b_3.11973_4164_1.tbl,WASP-127 b,Nordic Optical Telescope,ALFOSC,2018A&A...616A.145C,27,0.405,0.935,0.038461538461538464
+WASP_127_b_3.11973_4164_2.tbl,WASP-127 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2018A&A...616A.145C,86,0.5242,1.013,0.057692307692307696
+WASP_127_b_3.11973_5124_1.tbl,WASP-127 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....160..109S,25,1.1262,1.6295,0.07692307692307693
+WASP_127_b_3.11973_5684_1.tbl,WASP-127 b,Hubble Space Telescope satellite,Wide Field Camera 3,2025AJ....169...23B,59,0.2075,0.7875,0.038461538461538464
+WASP_127_b_3.11973_5758_1.tbl,WASP-127 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2025ApJ...986....1F,57,2.72421,5.09983,0.38461538461538464
+WASP_127_b_3.11973_6012_1.tbl,WASP-127 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2021MNRAS.500.4042S,15,0.3299,0.5634,0.019230769230769232
+WASP_127_b_3.11973_6012_2.tbl,WASP-127 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2021MNRAS.500.4042S,20,0.555,0.96125,0.038461538461538464
+WASP_127_b_3.11973_6012_3.tbl,WASP-127 b,Hubble Space Telescope satellite,Wide Field Camera 3,2021MNRAS.500.4042S,28,1.1317,1.6303,0.07692307692307693
+WASP_12_b_3.11441_3402_1.tbl,WASP-12 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2013MNRAS.436.2956S,2,3.6,4.5,0.25
+WASP_12_b_3.11441_3402_2.tbl,WASP-12 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2013MNRAS.436.2956S,21,0.335,1.631,0.1346153846153846
+WASP_12_b_3.11441_3579_1.tbl,WASP-12 b,Hubble Space Telescope satellite,Wide Field Camera 3,2014AJ....147..161S,29,0.728,1.625,0.09615384615384616
+WASP_12_b_3.11441_3579_2.tbl,WASP-12 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2014AJ....147..161S,2,3.6,4.5,0.25
+WASP_12_b_3.11441_3581_1.tbl,WASP-12 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2013MNRAS.434..661C,3,0.3557,0.601,0.0
+WASP_12_b_3.11441_3583_1.tbl,WASP-12 b,Hubble Space Telescope satellite,Wide Field Camera 3,2013ApJ...779..128M,19,1.145,1.633,0.07692307692307693
+WASP_12_b_3.11441_3677_1.tbl,WASP-12 b,Hubble Space Telescope satellite,Wide Field Camera 3,2015ApJ...814...66K,13,0.867,1.6315,0.09615384615384616
+WASP_12_b_3.11441_5219_85.tbl,WASP-12 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.12625,1.62945,0.07692307692307693
+WASP_12_b_3.11441_6039_2.tbl,WASP-12 b,Hubble Space Telescope satellite,Wide Field Camera 3,2013Icar..225..432S,110,1.1306,1.636,0.07692307692307693
+WASP_131_b_3.11960_6099_1.tbl,WASP-131 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_13_b_3.11442_6099_1.tbl,WASP-13 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_14_b_3.11443_3670_1.tbl,WASP-14 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015ApJ...811..122W,2,3.6,4.5,0.25
+WASP_156_b_3.12068_5312_1.tbl,WASP-156 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,40,0.53,0.92,0.038461538461538464
+WASP_15_b_3.11444_5675_1.tbl,WASP-15 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025MNRAS.537.3027K,61,2.77652,5.17966,0.36538461538461536
+WASP_15_b_3.11444_5675_2.tbl,WASP-15 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025MNRAS.537.3027K,241,2.76616,5.1661,0.36538461538461536
+WASP_15_b_3.11444_5675_3.tbl,WASP-15 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025MNRAS.537.3027K,60,2.77652,5.12838,0.36538461538461536
+WASP_15_b_3.11444_5675_4.tbl,WASP-15 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025MNRAS.537.3027K,239,2.76616,5.15321,0.34615384615384615
+WASP_166_b_3.12399_5951_1.tbl,WASP-166 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025AJ....170...50M,119,0.85337,2.81537,0.5
+WASP_166_b_3.12399_5951_2.tbl,WASP-166 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025AJ....170...50M,110,0.85798,2.81671,0.5
+WASP_166_b_3.12399_5951_3.tbl,WASP-166 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395M,2025AJ....170...50M,62,2.80933,5.13448,0.36538461538461536
+WASP_166_b_3.12399_5951_4.tbl,WASP-166 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395M,2025AJ....170...50M,132,2.8094,5.16399,0.36538461538461536
+WASP_178_b_3.12435_5242_1.tbl,WASP-178 b,Hubble Space Telescope satellite,WFC3,2022Natur.604...49L,53,0.1963,0.7575,0.0
+WASP_178_b_3.12435_5286_64.tbl,WASP-178 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+WASP_17_b_3.11446_3416_1.tbl,WASP-17 b,New Technology Telescope,ULTRACAM,2014MNRAS.437.1511B,3,0.365,0.658,0.038461538461538464
+WASP_17_b_3.11446_3583_1.tbl,WASP-17 b,Hubble Space Telescope satellite,Wide Field Camera 3,2013ApJ...779..128M,19,1.128,1.634,0.07692307692307693
+WASP_17_b_3.11446_3584_1.tbl,WASP-17 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Kueyen (UT2) at Paranal Observatory,GIRAFFE,2011MNRAS.412.2376W,2,0.58899,0.58959,0.0
+WASP_17_b_3.11446_3717_1.tbl,WASP-17 b,Hubble Space Telescope satellite,Wide Field Camera 3,2016Natur.529...59S,12,1.1319,1.6423,0.038461538461538464
+WASP_17_b_3.11446_3717_2.tbl,WASP-17 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016Natur.529...59S,2,3.56,4.5,0.15384615384615385
+WASP_17_b_3.11446_3717_3.tbl,WASP-17 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2016Natur.529...59S,25,0.34,0.985,0.038461538461538464
+WASP_17_b_3.11446_3889_1.tbl,WASP-17 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2016A&A...596A..47S,41,0.575,0.795,0.038461538461538464
+WASP_17_b_3.11446_5262_1.tbl,WASP-17 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164....2S,39,0.813,1.629,0.09615384615384616
+WASP_17_b_3.11446_5262_2.tbl,WASP-17 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2022AJ....164....2S,2,3.56,4.5,0.15384615384615385
+WASP_17_b_3.11446_5262_3.tbl,WASP-17 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022AJ....164....2S,9,0.385,0.56,0.019230769230769232
+WASP_17_b_3.11446_5262_4.tbl,WASP-17 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022AJ....164....2S,9,0.385,0.56,0.019230769230769232
+WASP_17_b_3.11446_5262_5.tbl,WASP-17 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022AJ....164....2S,7,0.57,0.87,0.038461538461538464
+WASP_17_b_3.11446_5275_1.tbl,WASP-17 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2023ApJ...956L..29G,28,5.125,11.875,0.11538461538461539
+WASP_17_b_3.11446_5275_2.tbl,WASP-17 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2023ApJ...956L..29G,28,5.125,11.875,0.11538461538461539
+WASP_17_b_3.11446_5295_1.tbl,WASP-17 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023A&A...677A..51P,20,1.0994,1.6616,0.07692307692307693
+WASP_17_b_3.11446_5567_1.tbl,WASP-17 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025AJ....169...86L,32,0.62905,0.86222,0.019230769230769232
+WASP_17_b_3.11446_5567_2.tbl,WASP-17 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025AJ....169...86L,119,0.85442,2.81537,0.5
+WASP_17_b_3.11446_5567_3.tbl,WASP-17 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025AJ....169...86L,705,0.63031,0.94955,0.019230769230769232
+WASP_17_b_3.11446_5567_4.tbl,WASP-17 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025AJ....169...86L,2021,0.85036,2.80981,0.4807692307692308
+WASP_17_b_3.11446_5703_1.tbl,WASP-17 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022MNRAS.512.4185A,15,0.81979,1.11103,0.019230769230769232
+WASP_17_b_3.11446_5703_2.tbl,WASP-17 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022MNRAS.512.4185A,25,1.13801,1.62383,0.07692307692307693
+WASP_17_b_3.11446_5703_3.tbl,WASP-17 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022MNRAS.512.4185A,12,0.55,0.985,0.057692307692307696
+WASP_17_b_3.11446_5703_4.tbl,WASP-17 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022MNRAS.512.4185A,14,0.34,0.565,0.019230769230769232
+WASP_17_b_3.11446_5703_5.tbl,WASP-17 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022MNRAS.512.4185A,14,0.34,0.565,0.019230769230769232
+WASP_17_b_3.11446_5703_6.tbl,WASP-17 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022MNRAS.512.4185A,14,0.34,0.565,0.019230769230769232
+WASP_17_b_3.11446_6099_1.tbl,WASP-17 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_189_b_3.13084_5211_1.tbl,WASP-189 b,Colorado Ultraviolet Transit Experiment (CUTE),CUTE NUV Spectrograph,2023ApJ...954L..23S,11,0.251,0.324,0.0
+WASP_18_b_3.11447_5219_86.tbl,WASP-18 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.12625,1.62945,0.07692307692307693
+WASP_18_b_3.11447_5286_65.tbl,WASP-18 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+WASP_19_b_3.11448_3334_1.tbl,WASP-19 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2013MNRAS.436....2M,4,0.4858,0.9222,0.057692307692307696
+WASP_19_b_3.11448_3334_2.tbl,WASP-19 b,Danish 1.54m telescope at European Southern Observatory,DFOSC imager,2013MNRAS.436....2M,1,0.6469,0.6469,0.0
+WASP_19_b_3.11448_3334_3.tbl,WASP-19 b,0.3-m Perth Exoplanet Survey Telescope,None,2013MNRAS.436....2M,1,0.6469,0.6469,0.0
+WASP_19_b_3.11448_3426_2.tbl,WASP-19 b,Las Cumbres Observatory Global Telescope Network (LCOGTN) 2m Faulkes Telescope South at Siding Spring Observatory (SSO),Merope 2Kx2K,2013ApJ...774..118Z,1,0.866,0.866,0.0
+WASP_19_b_3.11448_3583_1.tbl,WASP-19 b,Hubble Space Telescope satellite,Wide Field Camera 3,2013ApJ...779..128M,19,1.118,1.624,0.07692307692307693
+WASP_19_b_3.11448_3585_1.tbl,WASP-19 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2013MNRAS.434.3252H,4,0.58,0.9295,0.057692307692307696
+WASP_19_b_3.11448_3585_2.tbl,WASP-19 b,Hubble Space Telescope satellite,Wide Field Camera 3,2013MNRAS.434.3252H,6,1.137,1.637,0.07692307692307693
+WASP_19_b_3.11448_3586_1.tbl,WASP-19 b,Carnegie Institution for Science (CIS) 6.5m Landon Clay Telescope at Las Campanas Observatory (LCO),MMIRS,2013ApJ...771..108B,9,1.29,2.3,0.25
+WASP_19_b_3.11448_3648_1.tbl,WASP-19 b,New Technology Telescope,EFOSC2,2013MNRAS.428.3671T,3,0.6814,0.6814,0.019230769230769232
+WASP_19_b_3.11448_3652_1.tbl,WASP-19 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2015A&A...576L..11S,27,0.56,0.82,0.038461538461538464
+WASP_19_b_3.11448_3662_1.tbl,WASP-19 b,The Swiss Euler 1.2m Telescope,EulerCam,2013A&A...552A...2L,3,0.664,0.9124,0.019230769230769232
+WASP_19_b_3.11448_3662_2.tbl,WASP-19 b,European Southern Observatory (ESO) 0.6m TRAnsiting Planets and PlanetesImals Small Telescope (TRAPPIST) at La Silla Observatory,TRAPPISTCam,2013A&A...552A...2L,1,0.838,0.838,0.0
+WASP_19_b_3.11448_3855_1.tbl,WASP-19 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016ApJ...823..122W,2,3.6,4.5,0.25
+WASP_19_b_3.11448_5219_87.tbl,WASP-19 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.12625,1.62945,0.07692307692307693
+WASP_19_b_3.11448_5286_66.tbl,WASP-19 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+WASP_19_b_3.11448_5574_3.tbl,WASP-19 b,Hubble Space Telescope satellite,Wide Field Camera 3,2024AJ....168..296T,6,1.1744,1.594,0.07692307692307693
+WASP_19_b_3.11448_6025_1.tbl,WASP-19 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2017Natur.549..238S,35,0.44,0.61,0.019230769230769232
+WASP_19_b_3.11448_6025_2.tbl,WASP-19 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2017Natur.549..238S,62,0.541,0.846,0.038461538461538464
+WASP_19_b_3.11448_6025_3.tbl,WASP-19 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2017Natur.549..238S,58,0.745,1.03,0.019230769230769232
+WASP_19_b_3.11448_6171_1.tbl,WASP-19 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2019MNRAS.482.2065E,28,0.42,0.9225,0.038461538461538464
+WASP_19_b_3.11448_6171_2.tbl,WASP-19 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2019MNRAS.482.2065E,28,0.42,0.9225,0.038461538461538464
+WASP_19_b_3.11448_6171_3.tbl,WASP-19 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2019MNRAS.482.2065E,28,0.42,0.9225,0.038461538461538464
+WASP_19_b_3.11448_6171_4.tbl,WASP-19 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2019MNRAS.482.2065E,26,0.46,0.9225,0.038461538461538464
+WASP_19_b_3.11448_6171_5.tbl,WASP-19 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2019MNRAS.482.2065E,26,0.46,0.9225,0.038461538461538464
+WASP_19_b_3.11448_6171_6.tbl,WASP-19 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2019MNRAS.482.2065E,8,0.42,0.5495,0.019230769230769232
+WASP_1_b_3.11449_6099_1.tbl,WASP-1 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_21_b_3.11450_4694_1.tbl,WASP-21 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2020A&A...642A..54C,37,0.529,0.903,0.038461538461538464
+WASP_21_b_3.11450_4707_1.tbl,WASP-21 b,Isaac Newton Group (ING) 4.2m William Herschel Telescope (WHT) at Observatorio del Roque de los Muchachos,ACAM,2020MNRAS.497.5182A,25,0.4635,0.9,0.038461538461538464
+WASP_21_b_3.11450_6099_1.tbl,WASP-21 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_25_b_3.11453_5311_1.tbl,WASP-25 b,Multiple Observatories,Multiple Instruments,2023AJ....166..120M,31,0.4305,0.895,0.038461538461538464
+WASP_29_b_3.11456_3641_1.tbl,WASP-29 b,Association of Universities for Research in Astronomy (AURA) 8.1m Gemini South Telescope at Cerro Pachon,GMOS,2013MNRAS.428.3680G,15,0.52111,0.71747,0.038461538461538464
+WASP_29_b_3.11456_5547_1.tbl,WASP-29 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2022AJ....164...30W,2,3.6,4.5,0.25
+WASP_29_b_3.11456_5547_2.tbl,WASP-29 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022AJ....164...30W,6,0.414,0.55,0.019230769230769232
+WASP_29_b_3.11456_5547_3.tbl,WASP-29 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022AJ....164...30W,8,0.55,0.795,0.038461538461538464
+WASP_29_b_3.11456_5547_4.tbl,WASP-29 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164...30W,17,1.145,1.625,0.07692307692307693
+WASP_29_b_3.11456_6099_1.tbl,WASP-29 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_2_b_3.11457_5312_1.tbl,WASP-2 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,40,0.53,0.92,0.038461538461538464
+WASP_31_b_3.11458_3639_1.tbl,WASP-31 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015MNRAS.446.2428S,2,3.6,4.5,0.25
+WASP_31_b_3.11458_3639_2.tbl,WASP-31 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2015MNRAS.446.2428S,36,0.33,0.96425,0.057692307692307696
+WASP_31_b_3.11458_3639_3.tbl,WASP-31 b,Hubble Space Telescope satellite,Wide Field Camera 3,2015MNRAS.446.2428S,25,1.144,1.624,0.07692307692307693
+WASP_31_b_3.11458_4705_1.tbl,WASP-31 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2020AJ....160..230M,30,0.4093,0.8983,0.057692307692307696
+WASP_31_b_3.11458_6099_1.tbl,WASP-31 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_31_b_3.11458_6206_1.tbl,WASP-31 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2017MNRAS.467.4591G,16,0.3943,0.6193,0.019230769230769232
+WASP_31_b_3.11458_6206_2.tbl,WASP-31 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2017MNRAS.467.4591G,22,0.5282,0.8416,0.038461538461538464
+WASP_31_b_3.11458_6206_3.tbl,WASP-31 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2017MNRAS.467.4591G,5,0.5833,0.5953,0.0
+WASP_31_b_3.11458_6206_4.tbl,WASP-31 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2017MNRAS.467.4591G,5,0.5833,0.5953,0.0
+WASP_31_b_3.11458_6206_5.tbl,WASP-31 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2017MNRAS.467.4591G,5,0.7532,0.7832,0.0
+WASP_31_b_3.11458_6206_6.tbl,WASP-31 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2017MNRAS.467.4591G,18,0.33,0.565,0.019230769230769232
+WASP_31_b_3.11458_6206_7.tbl,WASP-31 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2017MNRAS.467.4591G,18,0.575,0.9642,0.019230769230769232
+WASP_31_b_3.11458_6206_8.tbl,WASP-31 b,Multiple Observatories,Multiple Instruments,2017MNRAS.467.4591G,36,0.33,0.9642,0.038461538461538464
+WASP_31_b_3.11458_6206_9.tbl,WASP-31 b,Multiple Observatories,Multiple Instruments,2017MNRAS.467.4591G,2,0.5893,0.7682,0.0
+WASP_32_b_3.11459_5312_1.tbl,WASP-32 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,40,0.53,0.92,0.038461538461538464
+WASP_33_b_3.11460_4616_1.tbl,WASP-33 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2019A&A...622A..71V,32,0.4303,0.869,0.038461538461538464
+WASP_33_b_3.11460_4779_2.tbl,WASP-33 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2018AJ....155...83Z,2,3.6,4.5,0.25
+WASP_36_b_3.11463_5312_1.tbl,WASP-36 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,40,0.53,0.92,0.038461538461538464
+WASP_36_b_3.11463_6099_1.tbl,WASP-36 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_39_b_3.11466_3491_1.tbl,WASP-39 b,Observatorio Astronomico Nacional's 2.1m Telescope,Marconi CCD,2015PASP..127..143R,1,0.354,0.354,0.0
+WASP_39_b_3.11466_3491_2.tbl,WASP-39 b,Observatorio Astronomico Nacional's 0.84m Telescope,Mexman,2015PASP..127..143R,2,0.634,0.804,0.038461538461538464
+WASP_39_b_3.11466_3717_1.tbl,WASP-39 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016Natur.529...59S,2,3.56,4.5,0.15384615384615385
+WASP_39_b_3.11466_3717_2.tbl,WASP-39 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2016Natur.529...59S,33,0.33,0.965,0.038461538461538464
+WASP_39_b_3.11466_3868_1.tbl,WASP-39 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2016ApJ...827...19F,2,3.6,4.5,0.23076923076923078
+WASP_39_b_3.11466_3868_2.tbl,WASP-39 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2016ApJ...827...19F,33,0.33,0.96,0.057692307692307696
+WASP_39_b_3.11466_3939_1.tbl,WASP-39 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2016ApJ...832..191N,28,0.418,0.79,0.038461538461538464
+WASP_39_b_3.11466_4132_1.tbl,WASP-39 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....155...29W,36,0.8225,1.6435,0.09615384615384616
+WASP_39_b_3.11466_4988_1.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2022arXiv220811692T,94,3.0085,5.288,0.1346153846153846
+WASP_39_b_3.11466_4988_2.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2022arXiv220811692T,95,3.01386,5.54762,0.3269230769230769
+WASP_39_b_3.11466_4988_3.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2022arXiv220811692T,67,3.017,5.465,0.3076923076923077
+WASP_39_b_3.11466_4988_4.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2022arXiv220811692T,243,3.00067,5.3405,0.3076923076923077
+WASP_39_b_3.11466_5040_1.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2023Natur.614..653A,107,2.4275,4.0175,0.4230769230769231
+WASP_39_b_3.11466_5077_1.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - G395H,2023Natur.614..664A,344,2.76293,5.16907,0.36538461538461536
+WASP_39_b_3.11466_5078_1.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2023Natur.614..670F,331,0.63096,2.79649,0.21153846153846154
+WASP_39_b_3.11466_5087_1.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec) - PRISM,2023Natur.614..659R,207,0.53146,5.34413,0.9038461538461539
+WASP_39_b_3.11466_5295_1.tbl,WASP-39 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023A&A...677A..51P,20,1.0994,1.6616,0.07692307692307693
+WASP_39_b_3.11466_5312_1.tbl,WASP-39 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,31,0.43,0.78,0.038461538461538464
+WASP_39_b_3.11466_5352_1.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2024Natur.626..979P,28,5.125,11.875,0.11538461538461539
+WASP_39_b_3.11466_5352_2.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2024Natur.626..979P,26,5.125,11.375,0.11538461538461539
+WASP_39_b_3.11466_5352_3.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI) - LRS,2024Natur.626..979P,28,5.125,11.875,0.11538461538461539
+WASP_39_b_3.11466_5502_1.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2024NatAs...8.1008C,49,2.43278,3.98827,0.4230769230769231
+WASP_39_b_3.11466_5502_2.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2024NatAs...8.1008C,108,0.87711,2.80484,0.4807692307692308
+WASP_39_b_3.11466_5502_3.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2024NatAs...8.1008C,27,0.63298,0.84841,0.019230769230769232
+WASP_39_b_3.11466_5502_4.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024NatAs...8.1008C,30,2.73882,3.68651,0.28846153846153844
+WASP_39_b_3.11466_5502_5.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024NatAs...8.1008C,29,3.84864,5.12786,0.07692307692307693
+WASP_39_b_3.11466_5502_6.tbl,WASP-39 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2024NatAs...8.1008C,147,0.52132,5.34412,0.9038461538461539
+WASP_39_b_3.11466_6099_1.tbl,WASP-39 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_43_b_3.11469_3423_1.tbl,WASP-43 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2014A&A...563A..41M,36,0.5425,0.9175,0.057692307692307696
+WASP_43_b_3.11469_3425_2.tbl,WASP-43 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2014A&A...563A..40C,7,0.575,2.19,0.3076923076923077
+WASP_43_b_3.11469_3491_1.tbl,WASP-43 b,Observatorio Astronomico Nacional's 0.84m Telescope,Mexman,2015PASP..127..143R,3,0.575,0.804,0.038461538461538464
+WASP_43_b_3.11469_3491_2.tbl,WASP-43 b,Observatorio Astronomico Nacional's Harold Johnson Telescope,RATIR,2015PASP..127..143R,1,0.76,0.76,0.0
+WASP_43_b_3.11469_3638_2.tbl,WASP-43 b,Hubble Space Telescope satellite,Wide Field Camera 3,2014ApJ...793L..27K,22,1.1465,1.6305,0.07692307692307693
+WASP_43_b_3.11469_3830_1.tbl,WASP-43 b,Observatorio del Teide's 0.8 meter Telescope,CAMELOT,2016AJ....151..137H,1,0.6273,0.6273,0.0
+WASP_43_b_3.11469_3830_2.tbl,WASP-43 b,LCOGT 1m telescope at Cerro Tololo Inter-American Observatory,Sinistro,2016AJ....151..137H,2,0.477,0.7545,0.038461538461538464
+WASP_43_b_3.11469_5219_88.tbl,WASP-43 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.12625,1.62945,0.07692307692307693
+WASP_43_b_3.11469_5377_2.tbl,WASP-43 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI),2024NatAs...8..879B,14,5.25,11.75,0.11538461538461539
+WASP_43_b_3.11469_5377_4.tbl,WASP-43 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI),2024NatAs...8..879B,14,5.25,11.75,0.11538461538461539
+WASP_43_b_3.11469_5377_6.tbl,WASP-43 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI),2024NatAs...8..879B,14,5.25,11.75,0.11538461538461539
+WASP_43_b_3.11469_5377_8.tbl,WASP-43 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Mid-Infrared Instrument (MIRI),2024NatAs...8..879B,14,5.25,11.75,0.11538461538461539
+WASP_43_b_3.11469_6042_2.tbl,WASP-43 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2017AJ....153...68S,2,3.6,4.5,0.25
+WASP_43_b_3.11469_6094_1.tbl,WASP-43 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2020AJ....159...13W,17,0.54329,0.8879,0.038461538461538464
+WASP_45_b_3.11471_3701_1.tbl,WASP-45 b,Danish 1.54m telescope at European Southern Observatory,DFOSC,2016MNRAS.456..990C,1,0.6489,0.6489,0.019230769230769232
+WASP_45_b_3.11471_3701_2.tbl,WASP-45 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2016MNRAS.456..990C,4,0.477,0.9134,0.057692307692307696
+WASP_45_b_3.11471_3701_3.tbl,WASP-45 b,The Swiss Euler 1.2m Telescope,EulerCam,2016MNRAS.456..990C,1,0.6641,0.6641,0.0
+WASP_46_b_3.11472_3701_1.tbl,WASP-46 b,Danish 1.54m telescope at European Southern Observatory,DFOSC,2016MNRAS.456..990C,1,0.6489,0.6489,0.019230769230769232
+WASP_46_b_3.11472_3701_2.tbl,WASP-46 b,The Swiss Euler 1.2m Telescope,EulerCam,2016MNRAS.456..990C,1,0.6641,0.6641,0.0
+WASP_46_b_3.11472_3701_3.tbl,WASP-46 b,New Techology Telescope,EFOSC2,2016MNRAS.456..990C,1,0.5169,0.5169,0.019230769230769232
+WASP_46_b_3.11472_3701_4.tbl,WASP-46 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2016MNRAS.456..990C,4,0.477,0.9134,0.057692307692307696
+WASP_48_b_3.11473_3531_1.tbl,WASP-48 b,Cassini 1.52m Telescope,BFOSC,2015A&A...577A..54C,2,0.629,0.629,0.0
+WASP_48_b_3.11473_3531_2.tbl,WASP-48 b,Calar Alto Observatory's 2.2 meter Telescope,BUSCA,2015A&A...577A..54C,4,0.3585,0.7886,0.038461538461538464
+WASP_48_b_3.11473_3531_3.tbl,WASP-48 b,Calar Alto Observatory's 1.2 meter Telescope,DLR-MKIII camera,2015A&A...577A..54C,4,0.6469,0.7886,0.019230769230769232
+WASP_49_b_3.11541_5312_1.tbl,WASP-49 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2023A&A...675A..62J,40,0.53,0.92,0.038461538461538464
+WASP_4_b_3.11474_4001_1.tbl,WASP-4 b,4.1m Southern Astrophysical Research (SOAR) Telescope at Cerro Pachon,SOI,2013MNRAS.434...46H,3,0.8665,0.8665,0.0
+WASP_4_b_3.11474_4001_2.tbl,WASP-4 b,The Small and Medium Research Telescope System (SMARTS) Yale 1.0m Telescope at Cerro Tololo Inter-American Observatory (CTIO),Y4KCam,2013MNRAS.434...46H,9,0.6469,0.8665,0.019230769230769232
+WASP_4_b_3.11474_4002_1.tbl,WASP-4 b,Association of Universities for Research in Astronomy (AURA) 8.1m Gemini South Telescope at Cerro Pachon,GMOS,2017AJ....154...95H,4,0.525,0.7125,0.038461538461538464
+WASP_4_b_3.11474_6099_1.tbl,WASP-4 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_4_b_3.11474_6203_1.tbl,WASP-4 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2018AJ....156..122M,16,0.47,0.81,0.038461538461538464
+WASP_52_b_3.11565_3988_1.tbl,WASP-52 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2017A&A...600L..11C,26,0.5306,0.8945,0.038461538461538464
+WASP_52_b_3.11565_3992_1.tbl,WASP-52 b,Isaac Newton Group (ING) 4.2m William Herschel Telescope (WHT) at Observatorio del Roque de los Muchachos,ACAM,2017MNRAS.470..742L,19,0.4125,0.8625,0.038461538461538464
+WASP_52_b_3.11565_5621_1.tbl,WASP-52 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite,Near Infrared Imager and Slitless Spectrograph (NIRISS),2025MNRAS.539..422F,155,0.60431,2.8153,0.5192307692307693
+WASP_52_b_3.11565_6043_1.tbl,WASP-52 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..124B,19,1.129,1.631,0.07692307692307693
+WASP_52_b_3.11565_6043_2.tbl,WASP-52 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..124B,19,1.129,1.631,0.07692307692307693
+WASP_52_b_3.11565_6043_3.tbl,WASP-52 b,Hubble Space Telescope satellite,Wide Field Camera 3,2018AJ....156..124B,19,1.129,1.631,0.07692307692307693
+WASP_52_b_3.11565_6046_1.tbl,WASP-52 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2018AJ....156..298A,36,0.33,0.96425,0.057692307692307696
+WASP_52_b_3.11565_6046_2.tbl,WASP-52 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2018AJ....156..298A,36,0.33,0.96425,0.057692307692307696
+WASP_52_b_3.11565_6046_3.tbl,WASP-52 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2018AJ....156..298A,2,3.6,4.5,0.25
+WASP_52_b_3.11565_6203_1.tbl,WASP-52 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2018AJ....156..122M,21,0.49,0.89,0.038461538461538464
+WASP_52_b_3.11565_6203_2.tbl,WASP-52 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2018AJ....156..122M,21,0.49,0.89,0.038461538461538464
+WASP_52_b_3.11565_6203_3.tbl,WASP-52 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2018AJ....156..122M,21,0.49,0.89,0.038461538461538464
+WASP_57_b_3.11556_3659_1.tbl,WASP-57 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2015MNRAS.454.3094S,4,0.477,0.9134,0.057692307692307696
+WASP_57_b_3.11556_3659_2.tbl,WASP-57 b,Calar Alto Observatory's 2.2 meter Telescope,BUSCA,2015MNRAS.454.3094S,4,0.35,0.91,0.057692307692307696
+WASP_57_b_3.11556_3659_3.tbl,WASP-57 b,Danish 1.54m telescope at European Southern Observatory,DFOSC,2015MNRAS.454.3094S,1,0.6489,0.6489,0.0
+WASP_57_b_3.11556_3659_4.tbl,WASP-57 b,The Swiss Euler 1.2m Telescope,EulerCam,2015MNRAS.454.3094S,1,0.66,0.66,0.0
+WASP_62_b_3.11544_5124_3.tbl,WASP-62 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....160..109S,25,1.1262,1.6295,0.07692307692307693
+WASP_62_b_3.11544_5410_41.tbl,WASP-62 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..137G,2,3.6,4.5,0.25
+WASP_62_b_3.11544_5701_1.tbl,WASP-62 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2021ApJ...906L..10A,29,0.33,0.96425,0.057692307692307696
+WASP_62_b_3.11544_5701_2.tbl,WASP-62 b,Spitzer Space Telescope Satelite,Infrared Array Camera (IRAC),2021ApJ...906L..10A,2,3.6,4.5,0.25
+WASP_62_b_3.11544_6099_1.tbl,WASP-62 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_63_b_3.11545_4290_1.tbl,WASP-63 b,Hubble Space Telescope satellite,WFC3,2018AJ....156..103K,15,1.1425,1.6325,0.07692307692307693
+WASP_63_b_3.11545_4290_2.tbl,WASP-63 b,Hubble Space Telescope satellite,WFC3,2018AJ....156..103K,15,1.1425,1.6325,0.07692307692307693
+WASP_63_b_3.11545_4290_3.tbl,WASP-63 b,Hubble Space Telescope satellite,WFC3,2018AJ....156..103K,16,1.1352,1.6224,0.07692307692307693
+WASP_63_b_3.11545_6099_1.tbl,WASP-63 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_67_b_3.11547_3450_1.tbl,WASP-67 b,European Southern Observatory (ESO) 0.6m TRAnsiting Planets and PlanetesImals Small Telescope (TRAPPIST) at La Silla Observatory,TRAPPISTCam,2014A&A...568A.127M,1,0.838,0.838,0.0
+WASP_67_b_3.11547_3450_2.tbl,WASP-67 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2014A&A...568A.127M,4,0.459,0.8989,0.057692307692307696
+WASP_67_b_3.11547_3450_3.tbl,WASP-67 b,Danish 1.54m telescope at European Southern Observatory,DFOSC,2014A&A...568A.127M,1,0.6489,0.6489,0.019230769230769232
+WASP_67_b_3.11547_3450_4.tbl,WASP-67 b,The Swiss Euler 1.2m Telescope,EulerCam,2014A&A...568A.127M,1,0.6641,0.6641,0.0
+WASP_67_b_3.11547_6099_1.tbl,WASP-67 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_69_b_3.11714_4696_1.tbl,WASP-69 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2020A&A...641A.158M,30,0.525,0.895,0.038461538461538464
+WASP_69_b_3.11714_6099_1.tbl,WASP-69 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,1,4.5,4.5,0.0
+WASP_69_b_3.11714_6145_1.tbl,WASP-69 b,4.1m Southern Astrophysical Research (SOAR) Telescope at Cerro Pachon,GHTS,2023MNRAS.521.5860O,18,0.512,0.842,0.038461538461538464
+WASP_6_b_3.11477_3418_1.tbl,WASP-6 b,Magellan I Walter Baade Telescope,IMACS spectrograph,2013ApJ...778..184J,20,0.4823,0.8518,0.038461538461538464
+WASP_6_b_3.11477_5286_67.tbl,WASP-6 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023ApJS..269...31E,25,1.12625,1.62945,0.07692307692307693
+WASP_6_b_3.11477_5295_1.tbl,WASP-6 b,Hubble Space Telescope satellite,Wide Field Camera 3,2023A&A...677A..51P,20,1.0994,1.6616,0.07692307692307693
+WASP_6_b_3.11477_6097_1.tbl,WASP-6 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2020MNRAS.494.5449C,12,0.4573,0.6093,0.019230769230769232
+WASP_6_b_3.11477_6097_10.tbl,WASP-6 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020MNRAS.494.5449C,7,0.3625,0.5575,0.019230769230769232
+WASP_6_b_3.11477_6097_11.tbl,WASP-6 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020MNRAS.494.5449C,7,0.3625,0.5575,0.019230769230769232
+WASP_6_b_3.11477_6097_12.tbl,WASP-6 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020MNRAS.494.5449C,7,0.3625,0.5575,0.019230769230769232
+WASP_6_b_3.11477_6097_13.tbl,WASP-6 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020MNRAS.494.5449C,10,0.5684,0.975,0.038461538461538464
+WASP_6_b_3.11477_6097_14.tbl,WASP-6 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020MNRAS.494.5449C,10,0.5684,0.975,0.038461538461538464
+WASP_6_b_3.11477_6097_15.tbl,WASP-6 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020MNRAS.494.5449C,10,0.5684,0.975,0.038461538461538464
+WASP_6_b_3.11477_6097_16.tbl,WASP-6 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020MNRAS.494.5449C,28,1.1401,1.6396,0.07692307692307693
+WASP_6_b_3.11477_6097_17.tbl,WASP-6 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020MNRAS.494.5449C,28,1.1401,1.6396,0.07692307692307693
+WASP_6_b_3.11477_6097_18.tbl,WASP-6 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020MNRAS.494.5449C,28,1.1401,1.6396,0.07692307692307693
+WASP_6_b_3.11477_6097_2.tbl,WASP-6 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2020MNRAS.494.5449C,12,0.4573,0.6093,0.019230769230769232
+WASP_6_b_3.11477_6097_3.tbl,WASP-6 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2020MNRAS.494.5449C,12,0.4573,0.6093,0.019230769230769232
+WASP_6_b_3.11477_6097_4.tbl,WASP-6 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2020MNRAS.494.5449C,34,0.5373,0.8293,0.038461538461538464
+WASP_6_b_3.11477_6097_5.tbl,WASP-6 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2020MNRAS.494.5449C,34,0.5373,0.8293,0.038461538461538464
+WASP_6_b_3.11477_6097_6.tbl,WASP-6 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2020MNRAS.494.5449C,34,0.5373,0.8293,0.038461538461538464
+WASP_6_b_3.11477_6097_7.tbl,WASP-6 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2020MNRAS.494.5449C,1,0.8,0.8,0.038461538461538464
+WASP_6_b_3.11477_6097_8.tbl,WASP-6 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2020MNRAS.494.5449C,1,0.8,0.8,0.038461538461538464
+WASP_6_b_3.11477_6097_9.tbl,WASP-6 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2020MNRAS.494.5449C,1,0.8,0.8,0.038461538461538464
+WASP_74_b_3.11772_4289_1.tbl,WASP-74 b,Danish 1.54m telescope at European Southern Observatory,DFOSC,2019MNRAS.485.5168M,1,0.798,0.798,0.0
+WASP_74_b_3.11772_4289_2.tbl,WASP-74 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2019MNRAS.485.5168M,7,0.459,2.17,0.25
+WASP_74_b_3.11772_4289_3.tbl,WASP-74 b,Calar Alto Observatory's 1.2 meter Telescope,DLR-MKIII camera,2019MNRAS.485.5168M,1,0.787,0.787,0.0
+WASP_74_b_3.11772_4289_4.tbl,WASP-74 b,Hubble Space Telescope satellite,Wide Field Camera 3,2019MNRAS.485.5168M,18,1.126,1.625,0.07692307692307693
+WASP_74_b_3.11772_5219_89.tbl,WASP-74 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.12625,1.62945,0.07692307692307693
+WASP_74_b_3.11772_5228_1.tbl,WASP-74 b,Hubble Space Telescope satellite,Wide Field Camera 3,2021AJ....162..271F,65,0.33,4.5,0.23076923076923078
+WASP_74_b_3.11772_5410_42.tbl,WASP-74 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159..137G,2,3.6,4.5,0.25
+WASP_74_b_3.11772_6099_1.tbl,WASP-74 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_74_b_3.11772_6150_1.tbl,WASP-74 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2023MNRAS.521.2163S,25,0.4133,0.6133,0.019230769230769232
+WASP_76_b_3.11846_4623_2.tbl,WASP-76 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....160....8E,25,1.12625,1.62945,0.07692307692307693
+WASP_76_b_3.11846_5219_90.tbl,WASP-76 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.12625,1.62945,0.07692307692307693
+WASP_76_b_3.11846_5411_43.tbl,WASP-76 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2021AJ....162..108F,38,0.33,0.96425,0.038461538461538464
+WASP_76_b_3.11846_5411_44.tbl,WASP-76 b,Hubble Space Telescope satellite,Wide Field Camera 3,2021AJ....162..108F,26,1.1425,1.6075,0.019230769230769232
+WASP_76_b_3.11846_5411_45.tbl,WASP-76 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021AJ....162..108F,3,3.55,4.493,0.15384615384615385
+WASP_76_b_3.11846_5412_48.tbl,WASP-76 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020A&A...637A..76V,8,0.34833,0.55833,0.019230769230769232
+WASP_76_b_3.11846_5412_49.tbl,WASP-76 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2020A&A...637A..76V,16,0.54547,0.91725,0.057692307692307696
+WASP_79_b_3.11520_4598_1.tbl,WASP-79 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2020AJ....159....5S,2,3.56,4.5,0.23076923076923078
+WASP_79_b_3.11520_4598_2.tbl,WASP-79 b,Carnegie Institution for Science (CIS) 6.5m Landon Clay Telescope at Las Campanas Observatory (LCO),LDSS-3C,2020AJ....159....5S,8,0.647,1.0,0.038461538461538464
+WASP_79_b_3.11520_4598_3.tbl,WASP-79 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2020AJ....159....5S,1,0.808,0.808,0.038461538461538464
+WASP_79_b_3.11520_4598_4.tbl,WASP-79 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....159....5S,15,1.143,1.632,0.07692307692307693
+WASP_79_b_3.11520_5124_2.tbl,WASP-79 b,Hubble Space Telescope satellite,Wide Field Camera 3,2020AJ....160..109S,25,1.1262,1.6295,0.07692307692307693
+WASP_79_b_3.11520_5208_1.tbl,WASP-79 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2023A&A...672A..34G,6,0.2387,0.2986,0.0
+WASP_79_b_3.11520_5219_91.tbl,WASP-79 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022ApJS..260....3C,25,1.12625,1.62945,0.07692307692307693
+WASP_79_b_3.11520_5231_1.tbl,WASP-79 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2021AJ....162..138R,36,0.3397,0.97,0.057692307692307696
+WASP_79_b_3.11520_6099_1.tbl,WASP-79 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_80_b_3.11585_3542_2.tbl,WASP-80 b,Multiple Observatories,Multiple Instruments,2015MNRAS.450.2279T,2,0.62,0.9,0.057692307692307696
+WASP_80_b_3.11585_3542_3.tbl,WASP-80 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2015MNRAS.450.2279T,2,3.6,4.5,0.25
+WASP_80_b_3.11585_3542_4.tbl,WASP-80 b,Danish 1.54m telescope at European Southern Observatory,DFOSC,2015MNRAS.450.2279T,1,0.8,0.8,0.0
+WASP_80_b_3.11585_3542_5.tbl,WASP-80 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2015MNRAS.450.2279T,2,0.47,0.77,0.038461538461538464
+WASP_80_b_3.11585_3637_1.tbl,WASP-80 b,Infrared Survey Facility,SIRIUS,2014ApJ...790..108F,9,1.25,2.14,0.19230769230769232
+WASP_80_b_3.11585_3637_2.tbl,WASP-80 b,National Astronomical Observatory of Japan's Okayama Astrophysical Observatory 0.5m Telescope,None,2014ApJ...790..108F,6,0.48,0.8,0.019230769230769232
+WASP_80_b_3.11585_3637_3.tbl,WASP-80 b,National Astronomical Observatory of Japan's Okayama Astrophysical Observatory 1.88m Telescope,ISLE,2014ApJ...790..108F,2,1.215,1.215,0.0
+WASP_80_b_3.11585_4197_1.tbl,WASP-80 b,Isaac Newton Group (ING) 4.2m William Herschel Telescope (WHT) at Observatorio del Roque de los Muchachos,ACAM,2018MNRAS.474..876K,34,0.479,0.879,0.038461538461538464
+WASP_80_b_3.11585_4291_1.tbl,WASP-80 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2017MNRAS.468.3123S,23,0.753,0.973,0.019230769230769232
+WASP_80_b_3.11585_5432_1.tbl,WASP-80 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Camera (NIRCam),2023Natur.623..709B,113,2.4218,4.0555,0.4423076923076923
+WASP_80_b_3.11585_5547_1.tbl,WASP-80 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2022AJ....164...30W,2,3.6,4.5,0.25
+WASP_80_b_3.11585_5547_2.tbl,WASP-80 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022AJ....164...30W,5,0.442,0.55,0.019230769230769232
+WASP_80_b_3.11585_5547_3.tbl,WASP-80 b,Hubble Space Telescope satellite,Space Telescope Imaging Spectrograph,2022AJ....164...30W,11,0.55,0.945,0.057692307692307696
+WASP_80_b_3.11585_5547_4.tbl,WASP-80 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022AJ....164...30W,17,1.145,1.625,0.07692307692307693
+WASP_80_b_3.11585_6205_1.tbl,WASP-80 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2018A&A...609A..33P,20,0.527,0.907,0.038461538461538464
+WASP_80_b_3.11585_6205_2.tbl,WASP-80 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2018A&A...609A..33P,9,0.565,0.613,0.0
+WASP_80_b_3.11585_6205_3.tbl,WASP-80 b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2018A&A...609A..33P,9,0.74,0.792,0.0
+WASP_94_A_b_3.11708_5700_1.tbl,WASP-94 A b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025MNRAS.540.2535A,61,2.77652,5.17966,0.17307692307692307
+WASP_94_A_b_3.11708_5700_2.tbl,WASP-94 A b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025MNRAS.540.2535A,240,2.76616,5.1661,0.15384615384615385
+WASP_94_A_b_3.11708_5700_3.tbl,WASP-94 A b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025MNRAS.540.2535A,57,2.86048,5.12804,0.17307692307692307
+WASP_94_A_b_3.11708_5700_4.tbl,WASP-94 A b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Spectrograph (NIRSpec),2025MNRAS.540.2535A,224,2.87886,5.16596,0.15384615384615385
+WASP_94_A_b_3.11708_6047_1.tbl,WASP-94 A b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026Sci...392..858M,59,0.86948,2.79461,0.5
+WASP_94_A_b_3.11708_6099_1.tbl,WASP-94 A b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+WASP_94_A_b_3.11708_6168_1.tbl,WASP-94 A b,New Technology Telescope,EFOSC2,2022MNRAS.510.4857A,19,0.391,0.704,0.038461538461538464
+WASP_94_A_b_3.11708_6168_2.tbl,WASP-94 A b,New Technology Telescope,EFOSC2,2022MNRAS.510.4857A,18,0.412,0.704,0.038461538461538464
+WASP_96_b_3.11667_4178_1.tbl,WASP-96 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2,2018Natur.557..526N,49,0.3756,0.7973,0.038461538461538464
+WASP_96_b_3.11667_5310_1.tbl,WASP-96 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2023MNRAS.524..835R,2605,0.60003,2.82856,0.5192307692307693
+WASP_96_b_3.11667_5692_1.tbl,WASP-96 b,European Southern Observatory (ESO) 8.2m Very Large Telescope (VLT) Antu (UT1) at Paranal Observatory,FORS2 Spectrograph,2022MNRAS.515.3037N,49,0.37565,0.7973,0.038461538461538464
+WASP_96_b_3.11667_5692_2.tbl,WASP-96 b,Hubble Space Telescope satellite,Wide Field Camera 3,2022MNRAS.515.3037N,66,0.8246,1.63495,0.09615384615384616
+WASP_96_b_3.11667_5692_3.tbl,WASP-96 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2022MNRAS.515.3037N,2,3.6,4.5,0.21153846153846154
+WASP_96_b_3.11667_5995_1.tbl,WASP-96 b,NASA 6.5m James Webb Space Telescope (JWST) Satellite Mission,Near Infrared Imager and Slitless Spectrograph (NIRISS),2026AJ....171..147W,278,0.60599,2.82401,0.5192307692307693
+WASP_96_b_3.11667_6014_1.tbl,WASP-96 b,Hubble Space Telescope satellite,Wide Field Camera 3,2021AJ....161....4Y,38,0.8125,1.62945,0.07692307692307693
+WASP_96_b_3.11667_6014_2.tbl,WASP-96 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021AJ....161....4Y,2,3.6,4.5,0.23076923076923078
+WASP_96_b_3.11667_6014_3.tbl,WASP-96 b,Transiting Exoplanet Survey Satellite,TESS CCD Array,2021AJ....161....4Y,1,0.8,0.8,0.038461538461538464
+WASP_96_b_3.11667_6169_1.tbl,WASP-96 b,Multiple Observatories,Multiple Instruments,2022AJ....164..134M,20,0.425,0.8125,0.038461538461538464
+WASP_98_b_3.11669_3846_1.tbl,WASP-98 b,Max Planck Gesellschaft 2.2 meter Telescope at European Southern Observatory,GROND,2016MNRAS.461.1053M,8,0.459,0.8989,0.057692307692307696
+XO_1_b_3.11480_3649_1.tbl,XO-1 b,Hubble Space Telescope satellite,Wide Field Camera 3,2013ApJ...774...95D,29,1.121,1.648,0.07692307692307693
+XO_1_b_3.11480_4247_1.tbl,XO-1 b,Hubble Space Telescope satellite,Near Infrared Camera and Multi-Object Spectrometer,2012ApJ...761....7C,15,1.212,1.772,0.07692307692307693
+XO_1_b_3.11480_6099_1.tbl,XO-1 b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+XO_2_N_b_3.11481_3666_1.tbl,XO-2 N b,Steward Observatory's 1.5 meter Kuiper Telescope,Mont4k CCD,2015ApJ...810...11Z,13,0.36,0.44,0.0
+XO_2_N_b_3.11481_4246_1.tbl,XO-2 N b,Association of Universities for Research in Astronomy (AURA) 8.1m Frederick C. Gillett Gemini North Telescope at Mauna Kea Observatory,GMOS,2019AJ....157...21P,60,0.3951,0.6316,0.019230769230769232
+XO_2_N_b_3.11481_4246_2.tbl,XO-2 N b,National Optical Astronomy Observatory (NOAO) 4m Nicholas U. Mayall Telescope at Kitt Peak National Observatory (KPNO),KOSMOS,2019AJ....157...21P,86,0.384,0.6558,0.019230769230769232
+XO_2_N_b_3.11481_4247_1.tbl,XO-2 N b,Hubble Space Telescope satellite,Near Infrared Camera and Multi-Object Spectrometer,2012ApJ...761....7C,15,1.205,1.765,0.07692307692307693
+XO_2_N_b_3.11481_4248_1.tbl,XO-2 N b,Gran Telescopio CANARIAS 10.4m telescope,OSIRIS,2011A&A...527A..73S,4,0.6792,0.8839,0.0
+XO_2_b_3.11481_6099_1.tbl,XO-2 N b,Spitzer Space Telescope satellite,Infrared Array Camera (IRAC),2021A&A...648A.127B,2,3.6,4.5,0.25
+XO_3_b_3.11482_6068_1.tbl,XO-3 b,The Neil Gehrels Swift Observatory,UVOT,2021AJ....162..287C,1,0.2246,0.2246,0.0
