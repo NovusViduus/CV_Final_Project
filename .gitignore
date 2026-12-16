@@ -17,3 +17,8 @@ results/
 .DS_Store
 .vscode/
 .ipynb_checkpoints/
+
+# Stage 1 detection: trained models are rebuilt by one command
+detection/saved_model/
+venv/
+*.log

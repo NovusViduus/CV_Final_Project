@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exoplanet Transit Detector</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ───────────── Reset & Base ───────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    background: #020010;
+    color: #fffff0;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* ───────────── Star Canvas ───────────── */
+#starfield {
+    position: fixed; top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 0; pointer-events: none;
+}
+
+/* ───────────── Layout ───────────── */
+.page { position: relative; z-index: 1; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* ───────────── Landing Hero ───────────── */
+.hero {
+    text-align: center;
+    padding: 54px 20px 20px;
+}
+.hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 5px;
+    text-transform: uppercase;
+    color: rgba(255,216,102,0.4);
+    margin-bottom: 12px;
+}
+.hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800; line-height: 1.08;
+    margin: 0 auto 14px; max-width: 700;
+    background: linear-gradient(135deg, #fffff0 30%, #ffd866 70%, #ffb347);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+}
+.hero p {
+    font-size: 15px; color: rgba(255,255,240,0.5);
+    max-width: 530px; margin: 0 auto 8px; line-height: 1.6;
+}
+.hero-stats {
+    display: inline-flex; gap: 16px; margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: rgba(255,255,240,0.3);
+}
+
+/* ───────────── Example Cards Grid ───────────── */
+.cards-grid {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 16px; padding: 30px 20px 40px;
+    max-width: 1060px; margin: 0 auto;
+}
+.card {
+    width: 195px; border-radius: 16px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    cursor: pointer; overflow: hidden;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+.card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 12px 40px rgba(77,166,255,0.08);
+}
+.card-planet {
+    display: flex; justify-content: center;
+    padding: 20px 0 8px;
+}
+.card-planet canvas { width: 100px; height: 100px; }
+.card-body { padding: 4px 16px 16px; }
+.card-name {
+    font-size: 14px; font-weight: 700; color: #fffff0;
+    margin-bottom: 2px;
+}
+.card-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; margin-bottom: 8px;
+}
+.card-subtitle.planet { color: rgba(77,166,255,0.6); }
+.card-subtitle.fp     { color: rgba(255,107,107,0.6); }
+.badge {
+    display: inline-block; padding: 3px 8px; border-radius: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px; font-weight: 600;
+    letter-spacing: 0.8px; text-transform: uppercase;
+}
+.badge.planet {
+    background: rgba(77,166,255,0.12); color: #4da6ff;
+    border: 1px solid rgba(77,166,255,0.15);
+}
+.badge.fp {
+    background: rgba(255,107,107,0.12); color: #ff6b6b;
+    border: 1px solid rgba(255,107,107,0.15);
+}
+
+/* ───────────── Pipeline Info Box ───────────── */
+.pipeline-box {
+    max-width: 800px; margin: 0 auto 50px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 28px 32px;
+}
+.section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,216,102,0.35);
+    margin-bottom: 16px;
+}
+.pipeline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+}
+.pipeline-item h3 { font-size: 12px; font-weight: 700; color: rgba(255,255,240,0.8); margin-bottom: 4px; }
+.pipeline-item p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: rgba(255,255,240,0.35); line-height: 1.5;
+}
+
+/* ───────────── Result Page ───────────── */
+.result-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.btn-back {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px; padding: 6px 14px;
+    color: #fffff0; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; transition: all 0.2s;
+}
+.btn-back:hover { background: rgba(255,255,255,0.1); }
+.result-header-info { flex: 1; }
+.result-header-info h2 { font-size: 16px; font-weight: 700; }
+.result-header-info p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: rgba(255,255,240,0.4);
+}
+
+/* ───────────── Analyzing Overlay ───────────── */
+.analyzing {
+    display: flex; flex-direction: column;
+    align-items: center; padding: 70px 20px;
+}
+.analyzing-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; color: rgba(255,255,240,0.6);
+    margin-top: 28px;
+}
+.scan-bar {
+    margin-top: 16px; width: 280px; height: 3px;
+    border-radius: 2px; background: rgba(255,255,255,0.08);
+    overflow: hidden;
+}
+.scan-bar-inner {
+    height: 100%; width: 40%; border-radius: 2px;
+    animation: scanAnim 1.5s ease-in-out infinite;
+}
+@keyframes scanAnim {
+    0%   { transform: translateX(-100%); }
+    100% { transform: translateX(350%); }
+}
+.analyzing-steps {
+    margin-top: 20px; text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: rgba(255,255,240,0.3);
+    line-height: 2;
+}
+
+/* ───────────── Result Content ───────────── */
+.result-content {
+    padding: 24px 20px 60px;
+}
+.result-top {
+    display: flex; flex-wrap: wrap; gap: 24px;
+    justify-content: center; margin-bottom: 28px;
+}
+.result-planet-card, .result-detail-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 24px;
+}
+.result-planet-card {
+    display: flex; flex-direction: column;
+    align-items: center; min-width: 240px;
+}
+.result-planet-card canvas { width: 160px; height: 160px; }
+.prediction-label {
+    margin-top: 16px; font-size: 20px;
+    font-weight: 800; letter-spacing: 1px;
+}
+.prediction-model {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: rgba(255,255,240,0.4);
+    margin-top: 4px; margin-bottom: 12px;
+}
+
+/* Confidence gauge */
+.gauge { display: flex; align-items: center; gap: 12px; }
+.gauge-bar {
+    width: 200px; height: 8px; border-radius: 4px;
+    background: rgba(255,255,255,0.08); overflow: hidden;
+}
+.gauge-fill {
+    height: 100%; border-radius: 4px;
+    transition: width 1.2s cubic-bezier(0.23,1,0.32,1);
+}
+.gauge-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px; font-weight: 700; min-width: 60px;
+}
+
+/* Fun fact */
+.fun-fact {
+    margin-top: 16px; padding: 10px 14px; border-radius: 10px;
+    background: rgba(255,216,102,0.06);
+    border: 1px solid rgba(255,216,102,0.1);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: #ffd866;
+    line-height: 1.6; max-width: 280px; text-align: center;
+}
+
+/* Back to Examples button */
+.btn-back-bottom {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 20px; padding: 10px 22px;
+    background: rgba(255,216,102,0.1);
+    border: 1px solid rgba(255,216,102,0.2);
+    border-radius: 10px; color: #ffd866;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    letter-spacing: 0.5px;
+}
+.btn-back-bottom:hover {
+    background: rgba(255,216,102,0.18);
+    transform: translateY(-1px);
+}
+
+/* Detail card */
+.result-detail-card {
+    flex: 1; min-width: 320px; max-width: 540px;
+}
+
+/* Light curve canvas */
+#lightcurveCanvas {
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Tabs */
+.tabs {
+    display: flex; gap: 0; margin-top: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.tab-btn {
+    padding: 8px 16px;
+    background: none; border: none;
+    border-bottom: 2px solid transparent;
+    color: rgba(255,255,240,0.35);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 1px;
+    cursor: pointer; transition: all 0.2s;
+}
+.tab-btn.active {
+    color: #fffff0;
+}
+.tab-content { margin-top: 16px; min-height: 200px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Overview grid */
+.overview-desc {
+    font-size: 13px; color: rgba(255,255,240,0.6);
+    line-height: 1.7; margin-bottom: 16px;
+}
+.overview-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.overview-stat {
+    padding: 8px 12px; border-radius: 8px;
+    background: rgba(255,255,255,0.03);
+}
+.overview-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; color: rgba(255,255,240,0.35);
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+.overview-stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px; font-weight: 700; margin-top: 2px;
+}
+
+/* Features list */
+.feature-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.feature-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 0.3px;
+}
+.feature-name.highlight { color: #ffd866; }
+.feature-name.normal    { color: rgba(255,255,240,0.55); }
+.feature-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; font-weight: 600;
+}
+.feature-value.highlight { color: #ffd866; }
+.feature-value.normal    { color: rgba(255,255,240,0.85); }
+
+/* Model bars */
+.model-bar { margin-bottom: 6px; }
+.model-bar-header {
+    display: flex; justify-content: space-between; margin-bottom: 2px;
+}
+.model-bar-name, .model-bar-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+}
+.model-bar-name.normal    { color: rgba(255,255,240,0.55); }
+.model-bar-name.highlight { color: #ffd866; font-weight: 700; }
+.model-bar-value.normal    { color: rgba(255,255,240,0.7); font-weight: 600; }
+.model-bar-value.highlight { color: #ffd866; font-weight: 600; }
+.model-bar-track {
+    width: 100%; height: 5px; border-radius: 3px;
+    background: rgba(255,255,255,0.06);
+}
+.model-bar-fill {
+    height: 100%; border-radius: 3px;
+    transition: width 0.8s ease;
+}
+.model-bar-fill.normal    { background: linear-gradient(90deg, rgba(77,166,255,0.3), rgba(77,166,255,0.6)); }
+.model-bar-fill.highlight { background: linear-gradient(90deg, #ffd866, #ffb347); }
+
+/* ───────────── Bottom Metrics Dashboard ───────────── */
+.metrics-dashboard {
+    max-width: 860px; margin: 0 auto;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 24px 28px;
+}
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 16px;
+}
+.metric-card {
+    text-align: center; padding: 14px 8px;
+    border-radius: 12px;
+}
+.metric-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px; font-weight: 800;
+}
+.metric-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px; color: rgba(255,255,240,0.4);
+    text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;
+}
+
+/* Feature importance bars */
+.fi-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px;
+    margin-top: 12px;
+}
+.fi-row {
+    display: flex; align-items: center; gap: 8px; padding: 4px 0;
+}
+.fi-bar-track {
+    flex: 1; height: 4px; border-radius: 2px;
+    background: rgba(255,255,255,0.06);
+}
+.fi-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255,216,102,0.25), #ffd866);
+}
+.fi-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: rgba(255,255,240,0.5);
+    white-space: nowrap; min-width: 100px;
+}
+.fi-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; color: #ffd866;
+    min-width: 36px; text-align: right;
+}
+
+/* ───────────── Error Banner ───────────── */
+.error-banner {
+    max-width: 600px; margin: 20px auto;
+    padding: 16px 24px; border-radius: 12px;
+    background: rgba(255,107,107,0.1);
+    border: 1px solid rgba(255,107,107,0.2);
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: #ff6b6b;
+}
+
+/* ───────────── Hidden ───────────── */
+.hidden { display: none !important; }
+
+/* ───────────── Responsive ───────────── */
+@media (max-width: 640px) {
+    .cards-grid { gap: 12px; }
+    .card { width: calc(50% - 8px); }
+    .result-top { flex-direction: column; align-items: center; }
+    .result-detail-card { min-width: 100%; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .fi-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ Star Canvas ═══ -->
+<canvas id="starfield"></canvas>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- LANDING PAGE                                       -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div id="landingPage" class="page">
+    <div class="hero">
+        <div class="hero-tag">Stage 1: Detection</div>
+        <h1>Exoplanet Transit Detector</h1>
+        <p>ML ensemble pipeline trained on the NASA Kepler DR24 TCE table.
+           Select a transit candidate below to classify it as planet or false positive.</p>
+        <div class="hero-stats">
+            <span>8 Models</span><span>·</span>
+            <span>5 Fold CV</span><span>·</span>
+            <span id="heroAuc">Loading…</span>
+        </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid">
+        <!-- Cards injected by JS -->
+    </div>
+
+    <div class="container">
+        <div class="pipeline-box">
+            <div class="section-label">Pipeline Architecture</div>
+            <div class="pipeline-grid">
+                <div class="pipeline-item">
+                    <h3>Data Preprocessing</h3>
+                    <p>Impute → RobustScale → QuantileTransform</p>
+                </div>
+                <div class="pipeline-item">
+                    <h3>Models (6)</h3>
+                    <p>LR, RF, ET, HistGBM, MLP, SVM-RBF</p>
+                </div>
+                <div class="pipeline-item">
+                    <h3>Ensembles (2)</h3>
+                    <p>Stacking + Soft Voting Top 4</p>
+                </div>
+                <div class="pipeline-item">
+                    <h3>Evaluation</h3>
+                    <p>5 Fold Stratified CV, OOF Predictions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- RESULT PAGE                                        -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div id="resultPage" class="page hidden">
+    <!-- Header -->
+    <div class="result-header">
+        <button class="btn-back" onclick="goBack()">← Back</button>
+        <div class="result-header-info">
+            <h2 id="resultName"></h2>
+            <p id="resultSubtitle"></p>
+        </div>
+        <span class="badge" id="resultBadge"></span>
+    </div>
+
+    <!-- Analyzing -->
+    <div id="analyzingOverlay" class="analyzing hidden">
+        <canvas id="analyzingPlanet" width="200" height="200" style="width:200px;height:200px;"></canvas>
+        <div class="analyzing-text">Running ensemble pipeline…</div>
+        <div class="scan-bar"><div class="scan-bar-inner" id="scanBarInner"></div></div>
+        <div class="analyzing-steps">
+            <div style="opacity:0.4">Preprocessing features…</div>
+            <div style="opacity:0.5">Running 5 base models…</div>
+            <div style="opacity:0.7">Stacking ensemble…</div>
+            <div style="opacity:0.9">Computing confidence…</div>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div id="resultContent" class="result-content hidden">
+        <div class="result-top">
+            <!-- Planet + Prediction -->
+            <div class="result-planet-card">
+                <canvas id="resultPlanetCanvas" width="160" height="160" style="width:160px;height:160px;"></canvas>
+                <div class="prediction-label" id="predictionLabel"></div>
+                <div class="prediction-model">Stacking Ensemble Prediction</div>
+                <div class="gauge">
+                    <div class="gauge-bar"><div class="gauge-fill" id="gaugeFill"></div></div>
+                    <span class="gauge-value" id="gaugeValue"></span>
+                </div>
+                <div class="fun-fact" id="funFact"></div>
+                <button class="btn-back-bottom" onclick="goBack()">
+                    ← Back to Examples
+                </button>
+            </div>
+
+            <!-- Detail Card -->
+            <div class="result-detail-card">
+                <div class="section-label">Simulated Light Curve</div>
+                <canvas id="lightcurveCanvas" width="840" height="240" style="width:420px;height:120px;"></canvas>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">Overview</button>
+                    <button class="tab-btn" data-tab="features" onclick="switchTab('features')">Features</button>
+                    <button class="tab-btn" data-tab="models" onclick="switchTab('models')">Models</button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="tabOverview" class="tab-panel active"></div>
+                    <div id="tabFeatures" class="tab-panel"></div>
+                    <div id="tabModels"   class="tab-panel"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Metrics Dashboard -->
+        <div class="metrics-dashboard" id="metricsDashboard"></div>
+    </div>
+
+    <!-- Error -->
+    <div id="errorBanner" class="error-banner hidden"></div>
+</div>
+
+<script>
+// ═════════════════════════════════════════════════════════════════════════════
+// DATA: 5 Kepler TCE examples (real feature ranges from the dataset)
+// ═════════════════════════════════════════════════════════════════════════════
+const EXAMPLES = [
+    {
+        id: 1,
+        name: "Kepler-22b Analog",
+        subtitle: "Habitable Zone Super-Earth",
+        description: "A rocky world orbiting within the habitable zone of a Sun-like star. Strong transit signal with high SNR suggests a genuine planet candidate.",
+        expectedPrediction: "Planet",
+        planetColor: ["#4da6ff","#2d7dd2","#1a5fa1"],
+        ringColor: null,
+        planetSize: 0.22,
+        orbitSpeed: 18,
+        funFact: "Equilibrium temperature of ~262K places this firmly in the habitable zone, where liquid water could exist on the surface.",
+        features: {
+            tce_plnt_num: 1, tce_period: 289.862, tce_period_err: 0.00082,
+            tce_time0bk: 174.51, tce_time0bk_err: 0.13,
+            tce_impact: 0.452, tce_impact_err: 0.31,
+            tce_duration: 7.416, tce_duration_err: 0.089,
+            tce_depth: 492.6, tce_depth_err: 12.4,
+            tce_model_snr: 39.8,
+            tce_prad: 2.38, tce_prad_err: 0.31,
+            tce_eqt: 262, tce_eqt_err: 35,
+            tce_steff: 5518, tce_steff_err: 88,
+            tce_slogg: 4.44, tce_slogg_err: 0.06,
+            tce_sradius: 0.979, tce_sradius_err: 0.12
+        }
+    },
+    {
+        id: 2,
+        name: "Hot Jupiter TCE",
+        subtitle: "Gas Giant in Close Orbit",
+        description: "A massive gas giant in an extremely tight orbit. The deep transit depth and short orbital period create an unmistakable planetary signal.",
+        expectedPrediction: "Planet",
+        planetColor: ["#e8a838","#c47f17","#8b5e0f"],
+        ringColor: "rgba(210,180,120,0.3)",
+        planetSize: 0.34,
+        orbitSpeed: 6,
+        funFact: "Transit depth of ~14,320 ppm and SNR of 341 make this one of the strongest signals, a classic Hot Jupiter with surface temps over 1800K.",
+        features: {
+            tce_plnt_num: 1, tce_period: 3.5225, tce_period_err: 0.0000012,
+            tce_time0bk: 133.01, tce_time0bk_err: 0.001,
+            tce_impact: 0.156, tce_impact_err: 0.04,
+            tce_duration: 2.876, tce_duration_err: 0.012,
+            tce_depth: 14320.5, tce_depth_err: 42.1,
+            tce_model_snr: 341.2,
+            tce_prad: 12.45, tce_prad_err: 0.56,
+            tce_eqt: 1842, tce_eqt_err: 120,
+            tce_steff: 6120, tce_steff_err: 110,
+            tce_slogg: 4.31, tce_slogg_err: 0.08,
+            tce_sradius: 1.21, tce_sradius_err: 0.09
+        }
+    },
+    {
+        id: 3,
+        name: "Eclipsing Binary",
+        subtitle: "False Positive: Stellar Eclipse",
+        description: "This TCE mimics a planetary transit but is actually caused by an eclipsing binary star system. The extreme depth and oversized radius reveal a non-planetary origin.",
+        expectedPrediction: "Non-Planet",
+        planetColor: ["#ff6b6b","#cc4444","#992222"],
+        ringColor: null,
+        planetSize: 0.26,
+        orbitSpeed: 10,
+        funFact: "A planet radius of 34 R⊕ is far too large, this is actually a stellar companion causing the dimming, not a planet.",
+        features: {
+            tce_plnt_num: 1, tce_period: 1.7634, tce_period_err: 0.000034,
+            tce_time0bk: 131.89, tce_time0bk_err: 0.02,
+            tce_impact: 0.892, tce_impact_err: 0.34,
+            tce_duration: 1.234, tce_duration_err: 0.456,
+            tce_depth: 45230.0, tce_depth_err: 890.5,
+            tce_model_snr: 50.7,
+            tce_prad: 34.21, tce_prad_err: 8.92,
+            tce_eqt: 3420, tce_eqt_err: 680,
+            tce_steff: 5890, tce_steff_err: 207,
+            tce_slogg: 4.38, tce_slogg_err: 0.26,
+            tce_sradius: 1.05, tce_sradius_err: 0.44
+        }
+    },
+    {
+        id: 4,
+        name: "Mini-Neptune Candidate",
+        subtitle: "Sub-Neptune Atmosphere World",
+        description: "A small gaseous world between Earth and Neptune in size. Moderate transit depth with decent signal quality indicates a likely genuine planet.",
+        expectedPrediction: "Planet",
+        planetColor: ["#7ecfcf","#4fa8a8","#2d7a7a"],
+        ringColor: null,
+        planetSize: 0.18,
+        orbitSpeed: 24,
+        funFact: "At 3.12 R⊕, this sits in the 'mini-Neptune' regime, too small to be a gas giant but likely has a thick hydrogen atmosphere.",
+        features: {
+            tce_plnt_num: 1, tce_period: 42.178, tce_period_err: 0.00045,
+            tce_time0bk: 152.3, tce_time0bk_err: 0.08,
+            tce_impact: 0.312, tce_impact_err: 0.18,
+            tce_duration: 4.892, tce_duration_err: 0.156,
+            tce_depth: 186.4, tce_depth_err: 18.9,
+            tce_model_snr: 9.87,
+            tce_prad: 3.12, tce_prad_err: 0.78,
+            tce_eqt: 584, tce_eqt_err: 95,
+            tce_steff: 5240, tce_steff_err: 150,
+            tce_slogg: 4.52, tce_slogg_err: 0.12,
+            tce_sradius: 0.842, tce_sradius_err: 0.15
+        }
+    },
+    {
+        id: 5,
+        name: "Instrumental Artifact",
+        subtitle: "False Positive: Noise Pattern",
+        description: "A spurious signal generated by spacecraft systematics. Extremely low SNR and high uncertainty relative to measured values expose the non-planetary origin.",
+        expectedPrediction: "Non-Planet",
+        planetColor: ["#a0a0a0","#707070","#505050"],
+        ringColor: null,
+        planetSize: 0.15,
+        orbitSpeed: 14,
+        funFact: "SNR of 0.79 means the signal is weaker than the noise, and the depth uncertainty (15.6 ppm) exceeds the depth itself (12.3 ppm).",
+        features: {
+            tce_plnt_num: 2, tce_period: 0.5012, tce_period_err: 0.0234,
+            tce_time0bk: 131.1, tce_time0bk_err: 0.89,
+            tce_impact: 0.987, tce_impact_err: 1.45,
+            tce_duration: 0.456, tce_duration_err: 0.892,
+            tce_depth: 12.3, tce_depth_err: 15.6,
+            tce_model_snr: 0.79,
+            tce_prad: 0.42, tce_prad_err: 1.23,
+            tce_eqt: 8920, tce_eqt_err: 5200,
+            tce_steff: 4890, tce_steff_err: 350,
+            tce_slogg: 4.61, tce_slogg_err: 0.38,
+            tce_sradius: 0.712, tce_sradius_err: 0.31
+        }
+    },
+    {
+        id: 6,
+        name: "Background Binary Blend",
+        subtitle: "False Positive: Blended Source",
+        description: "A faint eclipsing binary in the background is blended with the target star due to Kepler's large pixel size. The diluted eclipse mimics a shallow transit, but the anomalous radius and temperature ratios betray its true nature.",
+        expectedPrediction: "Non-Planet",
+        planetColor: ["#d4a0ff","#9b59b6","#6c3483"],
+        ringColor: null,
+        planetSize: 0.20,
+        orbitSpeed: 12,
+        funFact: "The planet radius of 18 R⊕ is physically impossible for a planet, it's larger than Jupiter. This is a background eclipsing binary diluted by the target star's light.",
+        features: {
+            tce_plnt_num: 1, tce_period: 4.8912, tce_period_err: 0.00089,
+            tce_time0bk: 135.67, tce_time0bk_err: 0.15,
+            tce_impact: 0.734, tce_impact_err: 0.52,
+            tce_duration: 3.215, tce_duration_err: 0.678,
+            tce_depth: 8920.0, tce_depth_err: 1245.3,
+            tce_model_snr: 7.16,
+            tce_prad: 18.34, tce_prad_err: 6.12,
+            tce_eqt: 2150, tce_eqt_err: 890,
+            tce_steff: 5430, tce_steff_err: 245,
+            tce_slogg: 4.42, tce_slogg_err: 0.32,
+            tce_sradius: 0.934, tce_sradius_err: 0.38
+        }
+    }
+];
+
+// ═════════════════════════════════════════════════════════════════════════════
+// STATE
+// ═════════════════════════════════════════════════════════════════════════════
+let serverMetrics = null;
+let currentExample = null;
+let planetAnimFrames = {};
+
+// ═════════════════════════════════════════════════════════════════════════════
+// STAR FIELD (moving stars!)
+// ═════════════════════════════════════════════════════════════════════════════
+const starCanvas = document.getElementById("starfield");
+const starCtx = starCanvas.getContext("2d");
+let stars = [];
+
+function initStars() {
+    starCanvas.width  = window.innerWidth;
+    starCanvas.height = window.innerHeight;
+    stars = [];
+    for (let i = 0; i < 260; i++) {
+        stars.push({
+            x: Math.random() * starCanvas.width,
+            y: Math.random() * starCanvas.height,
+            r: Math.random() * 1.6 + 0.3,
+            vx: (Math.random() - 0.5) * 0.15,
+            vy: (Math.random() - 0.5) * 0.1,
+            phase: Math.random() * Math.PI * 2,
+            twinkleSpeed: Math.random() * 0.01 + 0.004,
+        });
+    }
+}
+initStars();
+window.addEventListener("resize", initStars);
+
+function animateStars() {
+    starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+    const t = Date.now() * 0.001;
+    for (const s of stars) {
+        // Move
+        s.x += s.vx;
+        s.y += s.vy;
+        // Wrap
+        if (s.x < 0)    s.x = starCanvas.width;
+        if (s.x > starCanvas.width)  s.x = 0;
+        if (s.y < 0)    s.y = starCanvas.height;
+        if (s.y > starCanvas.height) s.y = 0;
+        // Twinkle
+        const alpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * s.twinkleSpeed * 60 + s.phase));
+        starCtx.beginPath();
+        starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        starCtx.fillStyle = `rgba(255,255,240,${alpha * 0.85})`;
+        starCtx.fill();
+    }
+    requestAnimationFrame(animateStars);
+}
+animateStars();
+
+// ═════════════════════════════════════════════════════════════════════════════
+// PLANET RENDERER
+// ═════════════════════════════════════════════════════════════════════════════
+function drawPlanet(canvas, ex, animate) {
+    const ctx = canvas.getContext("2d");
+    const dpr = window.devicePixelRatio || 1;
+    const size = parseInt(canvas.style.width);
+    canvas.width = size * dpr;
+    canvas.height = size * dpr;
+    ctx.scale(dpr, dpr);
+
+    const cx = size / 2, cy = size / 2;
+    const pr = size * ex.planetSize;
+
+    function frame() {
+        ctx.clearRect(0, 0, size, size);
+        const t = Date.now() * 0.001;
+
+        // Glow
+        const glow = ctx.createRadialGradient(cx, cy, pr * 0.8, cx, cy, pr * 2.5);
+        glow.addColorStop(0, ex.planetColor[0] + "30");
+        glow.addColorStop(1, "transparent");
+        ctx.beginPath(); ctx.arc(cx, cy, pr * 2.5, 0, Math.PI * 2); ctx.fillStyle = glow; ctx.fill();
+
+        // Body
+        const grad = ctx.createRadialGradient(cx - pr * 0.3, cy - pr * 0.3, pr * 0.1, cx, cy, pr);
+        grad.addColorStop(0, ex.planetColor[0]);
+        grad.addColorStop(0.6, ex.planetColor[1]);
+        grad.addColorStop(1, ex.planetColor[2]);
+        ctx.beginPath(); ctx.arc(cx, cy, pr, 0, Math.PI * 2); ctx.fillStyle = grad; ctx.fill();
+
+        // Bands
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, pr, 0, Math.PI * 2); ctx.clip();
+        for (let i = 0; i < 4; i++) {
+            const by = cy - pr + (pr * 2 * (i + 1)) / 5 + Math.sin(t * 0.5 + i) * 2;
+            ctx.beginPath();
+            ctx.moveTo(cx - pr, by);
+            ctx.quadraticCurveTo(cx, by + Math.sin(t + i) * 4, cx + pr, by);
+            ctx.strokeStyle = `rgba(255,255,255,${0.06 + i * 0.02})`;
+            ctx.lineWidth = 2 + i * 0.5;
+            ctx.stroke();
+        }
+        ctx.restore();
+
+        // Ring
+        if (ex.ringColor) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, pr * 1.8, pr * 0.35, -0.2, 0, Math.PI * 2);
+            ctx.strokeStyle = ex.ringColor; ctx.lineWidth = 5; ctx.stroke();
+            ctx.strokeStyle = ex.planetColor[0] + "18"; ctx.lineWidth = 10; ctx.stroke();
+            ctx.restore();
+        }
+
+        // Moon
+        const moonAngle = t * (6.28 / ex.orbitSpeed);
+        const moonX = cx + Math.cos(moonAngle) * pr * 1.6;
+        const moonY = cy + Math.sin(moonAngle) * pr * 0.6;
+        if (Math.sin(moonAngle) < 0.2) {
+            ctx.beginPath(); ctx.arc(moonX, moonY, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255,255,240,0.8)"; ctx.fill();
+        }
+
+        if (animate) {
+            planetAnimFrames[canvas.id] = requestAnimationFrame(frame);
+        }
+    }
+    frame();
+}
+
+function stopPlanetAnim(canvasId) {
+    if (planetAnimFrames[canvasId]) {
+        cancelAnimationFrame(planetAnimFrames[canvasId]);
+        delete planetAnimFrames[canvasId];
+    }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// LIGHT CURVE RENDERER
+// ═════════════════════════════════════════════════════════════════════════════
+function drawLightCurve(ex, prediction) {
+    const canvas = document.getElementById("lightcurveCanvas");
+    const ctx = canvas.getContext("2d");
+    const w = 840, h = 240;
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.fillStyle = "rgba(10,10,30,0.6)";
+    ctx.fillRect(0, 0, w, h);
+
+    // Grid
+    ctx.strokeStyle = "rgba(255,255,255,0.05)"; ctx.lineWidth = 1;
+    for (let i = 0; i < 8; i++) {
+        ctx.beginPath(); ctx.moveTo(0, (h / 8) * i); ctx.lineTo(w, (h / 8) * i); ctx.stroke();
+    }
+
+    const isPlanet = prediction === "Planet";
+    const depth = Math.min(ex.features.tce_depth / 20000, 0.6);
+    const baseline = h * 0.3;
+    const noise = isPlanet ? 1.5 : 6;
+
+    ctx.beginPath(); ctx.moveTo(0, baseline);
+    for (let x = 0; x < w; x++) {
+        const phase = (x - w / 2) / (w * 0.12);
+        let y = baseline;
+        const n = (Math.random() - 0.5) * noise;
+        if (isPlanet && Math.abs(phase) < 1) {
+            y = baseline + depth * h * (1 - phase * phase) + n;
+        } else if (!isPlanet) {
+            y = baseline + (Math.random() - 0.5) * 16 + Math.sin(x * 0.05) * 6;
+        } else {
+            y = baseline + n;
+        }
+        ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = isPlanet ? "#4da6ff" : "#ff6b6b";
+    ctx.lineWidth = 2; ctx.stroke();
+
+    ctx.fillStyle = "rgba(255,255,240,0.5)";
+    ctx.font = "18px 'JetBrains Mono'";
+    ctx.fillText("RELATIVE FLUX", 8, 22);
+    ctx.fillText("TIME →", w - 100, h - 12);
+    if (isPlanet) {
+        ctx.fillStyle = "#4da6ff80";
+        ctx.fillText("▼ TRANSIT DIP", w / 2 - 70, h - 16);
+    }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// UI: BUILD CARDS
+// ═════════════════════════════════════════════════════════════════════════════
+function buildCards() {
+    const grid = document.getElementById("cardsGrid");
+    grid.innerHTML = "";
+    EXAMPLES.forEach((ex, idx) => {
+        const isPlanet = ex.expectedPrediction === "Planet";
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+            <div class="card-planet"><canvas id="cardPlanet${idx}" style="width:100px;height:100px;"></canvas></div>
+            <div class="card-body">
+                <div class="card-name">${ex.name}</div>
+                <div class="card-subtitle ${isPlanet ? 'planet' : 'fp'}">${ex.subtitle}</div>
+                <span class="badge ${isPlanet ? 'planet' : 'fp'}">${isPlanet ? '★ Planet' : '✕ False Positive'}</span>
+            </div>
+        `;
+        card.onclick = () => selectExample(ex);
+        grid.appendChild(card);
+
+        setTimeout(() => {
+            const c = document.getElementById(`cardPlanet${idx}`);
+            if (c) drawPlanet(c, ex, true);
+        }, 50);
+    });
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// UI: SELECT EXAMPLE → PREDICT
+// ═════════════════════════════════════════════════════════════════════════════
+async function selectExample(ex) {
+    currentExample = ex;
+    const isPlanet = ex.expectedPrediction === "Planet";
+    const color = isPlanet ? "#4da6ff" : "#ff6b6b";
+
+    // Switch pages
+    document.getElementById("landingPage").classList.add("hidden");
+    document.getElementById("resultPage").classList.remove("hidden");
+
+    // Header
+    document.getElementById("resultName").textContent = ex.name;
+    document.getElementById("resultSubtitle").textContent = ex.subtitle;
+    const badge = document.getElementById("resultBadge");
+    badge.textContent = "⏳ Analyzing…";
+    badge.className = `badge ${isPlanet ? 'planet' : 'fp'}`;
+
+    // Show analyzing overlay
+    document.getElementById("analyzingOverlay").classList.remove("hidden");
+    document.getElementById("resultContent").classList.add("hidden");
+    document.getElementById("errorBanner").classList.add("hidden");
+    document.getElementById("scanBarInner").style.background =
+        `linear-gradient(90deg, transparent, ${color}, transparent)`;
+
+    // Animate the analyzing planet
+    const ac = document.getElementById("analyzingPlanet");
+    drawPlanet(ac, ex, true);
+
+    // Call the backend
+    try {
+        const resp = await fetch("/api/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ features: ex.features })
+        });
+
+        if (!resp.ok) {
+            const err = await resp.json();
+            throw new Error(err.error || `Server error ${resp.status}`);
+        }
+
+        const result = await resp.json();
+
+        // Short delay so the animation feels real
+        await new Promise(r => setTimeout(r, 1800));
+
+        stopPlanetAnim("analyzingPlanet");
+        showResult(ex, result);
+
+    } catch (err) {
+        stopPlanetAnim("analyzingPlanet");
+        document.getElementById("analyzingOverlay").classList.add("hidden");
+        document.getElementById("errorBanner").classList.remove("hidden");
+        document.getElementById("errorBanner").textContent =
+            `⚠ Prediction failed: ${err.message}. Make sure the Flask server is running.`;
+    }
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// UI: SHOW RESULT
+// ═════════════════════════════════════════════════════════════════════════════
+function showResult(ex, result) {
+    document.getElementById("analyzingOverlay").classList.add("hidden");
+    document.getElementById("resultContent").classList.remove("hidden");
+
+    const isPlanet = result.prediction === "Planet";
+    const color = isPlanet ? "#4da6ff" : "#ff6b6b";
+    const confidence = result.confidence;
+    const pct = Math.round(confidence * 100);
+
+    // Badge
+    const badge = document.getElementById("resultBadge");
+    badge.textContent = isPlanet ? "★ Planet Confirmed" : "✕ False Positive";
+    badge.className = `badge ${isPlanet ? 'planet' : 'fp'}`;
+
+    // Planet canvas
+    const pc = document.getElementById("resultPlanetCanvas");
+    drawPlanet(pc, ex, true);
+
+    // Prediction label
+    const pl = document.getElementById("predictionLabel");
+    pl.textContent = isPlanet ? "PLANET DETECTED" : "FALSE POSITIVE";
+    pl.style.color = color;
+
+    // Gauge
+    const fill = document.getElementById("gaugeFill");
+    fill.style.width = "0%";
+    fill.style.background = `linear-gradient(90deg, ${color}80, ${color})`;
+    setTimeout(() => { fill.style.width = pct + "%"; }, 50);
+
+    const gv = document.getElementById("gaugeValue");
+    gv.textContent = pct + "%";
+    gv.style.color = color;
+
+    // Fun fact
+    document.getElementById("funFact").textContent = "💡 " + ex.funFact;
+
+    // Light curve
+    drawLightCurve(ex, result.prediction);
+
+    // Tab: Overview
+    const f = ex.features;
+    document.getElementById("tabOverview").innerHTML = `
+        <p class="overview-desc">${ex.description}</p>
+        <div class="overview-grid">
+            ${overviewStat("Orbital Period", f.tce_period.toFixed(2) + " days")}
+            ${overviewStat("Planet Radius",  f.tce_prad.toFixed(2) + " R⊕")}
+            ${overviewStat("Transit Depth",  f.tce_depth.toFixed(1) + " ppm")}
+            ${overviewStat("Signal-to-Noise", f.tce_model_snr.toFixed(1))}
+            ${overviewStat("Equil. Temp",    f.tce_eqt + " K")}
+            ${overviewStat("Stellar Temp",   f.tce_steff + " K")}
+            ${overviewStat("Prob(Planet)",    (result.prob_planet * 100).toFixed(1) + "%")}
+            ${overviewStat("Prob(Non-Planet)", (result.prob_non_planet * 100).toFixed(1) + "%")}
+        </div>
+    `;
+
+    // Tab: Features
+    const importantKeys = ["tce_depth","tce_model_snr","tce_prad","tce_eqt"];
+    document.getElementById("tabFeatures").innerHTML =
+        `<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,240,0.35);margin-bottom:10px;">All TCE input features for this candidate</div>` +
+        Object.entries(ex.features).map(([k, v]) => {
+            const hi = importantKeys.includes(k);
+            const cls = hi ? "highlight" : "normal";
+            const formatted = typeof v === "number" ? (v > 1000 ? v.toLocaleString() : (v < 1 && v > 0 ? v.toFixed(4) : v.toFixed(2))) : v;
+            return `<div class="feature-row">
+                <span class="feature-name ${cls}">${k}</span>
+                <span class="feature-value ${cls}">${formatted}</span>
+            </div>`;
+        }).join("");
+
+    // Tab: Models (from server metrics)
+    buildModelsTab();
+
+    // Metrics dashboard
+    buildMetricsDashboard(color);
+
+    // Default tab
+    switchTab("overview");
+}
+
+function overviewStat(label, value) {
+    return `<div class="overview-stat">
+        <div class="overview-stat-label">${label}</div>
+        <div class="overview-stat-value">${value}</div>
+    </div>`;
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// UI: TABS
+// ═════════════════════════════════════════════════════════════════════════════
+function switchTab(tab) {
+    document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+        // Dynamic border color
+        const color = currentExample && currentExample.expectedPrediction === "Planet" ? "#4da6ff" : "#ff6b6b";
+        b.style.borderBottomColor = b.dataset.tab === tab ? color : "transparent";
+    });
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    document.getElementById("tab" + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add("active");
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// UI: MODELS TAB (real metrics from server)
+// ═════════════════════════════════════════════════════════════════════════════
+function buildModelsTab() {
+    const panel = document.getElementById("tabModels");
+    if (!serverMetrics || !serverMetrics.model_metrics) {
+        panel.innerHTML = `<div style="color:rgba(255,255,240,0.35);font-family:'JetBrains Mono',monospace;font-size:11px;">Loading model metrics…</div>`;
+        return;
+    }
+    const mm = serverMetrics.model_metrics;
+    const sorted = Object.entries(mm).sort((a, b) => b[1]["AUC-ROC"] - a[1]["AUC-ROC"]);
+
+    panel.innerHTML =
+        `<div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,240,0.35);margin-bottom:12px;">AUC-ROC across all models (5 Fold Stratified CV)</div>` +
+        sorted.map(([name, m]) => {
+            const hi = name === "Stacking Ensemble";
+            const cls = hi ? "highlight" : "normal";
+            const pct = (m["AUC-ROC"] / 1.0) * 100;
+            return `<div class="model-bar">
+                <div class="model-bar-header">
+                    <span class="model-bar-name ${cls}">${name}</span>
+                    <span class="model-bar-value ${cls}">${m["AUC-ROC"].toFixed(4)}</span>
+                </div>
+                <div class="model-bar-track">
+                    <div class="model-bar-fill ${cls}" style="width:${pct}%"></div>
+                </div>
+            </div>`;
+        }).join("");
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// UI: METRICS DASHBOARD (real data from server)
+// ═════════════════════════════════════════════════════════════════════════════
+function buildMetricsDashboard(predColor) {
+    const dash = document.getElementById("metricsDashboard");
+    if (!serverMetrics || !serverMetrics.model_metrics) {
+        dash.innerHTML = `<div class="section-label">Loading metrics…</div>`;
+        return;
+    }
+
+    const sm = serverMetrics.model_metrics["Stacking Ensemble"] || serverMetrics.model_metrics["Soft Voting (Top-4)"];
+    if (!sm) { dash.innerHTML = ""; return; }
+
+    const metricCards = [
+        { label: "AUC-ROC",       value: sm["AUC-ROC"],       color: "#ffd866" },
+        { label: "Avg Precision",  value: sm["Avg Precision"],  color: "#4da6ff" },
+        { label: "F1 Score",       value: sm["F1"],             color: "#7ecfcf" },
+        { label: "Precision",      value: sm["Precision"],      color: "#c084fc" },
+        { label: "Recall",         value: sm["Recall"],         color: "#fb923c" },
+    ];
+
+    let html = `<div class="section-label">Stacking Ensemble · Performance Metrics (Real 5 Fold CV)</div>
+    <div class="metrics-grid">
+        ${metricCards.map(m => `
+            <div class="metric-card" style="background:linear-gradient(160deg,${m.color}08,transparent);border:1px solid ${m.color}12;border-radius:12px;">
+                <div class="metric-value" style="color:${m.color}">${m.value.toFixed(4)}</div>
+                <div class="metric-label">${m.label}</div>
+            </div>
+        `).join("")}
+    </div>`;
+
+    // Feature importance
+    if (serverMetrics.feature_importance && serverMetrics.feature_importance.length > 0) {
+        const fi = serverMetrics.feature_importance;
+        const maxMI = fi[0].MI;
+        html += `<div class="section-label" style="margin-top:24px;">Top Feature Importances (Mutual Information)</div>
+        <div class="fi-grid">
+            ${fi.map(f => `
+                <div class="fi-row">
+                    <div class="fi-bar-track"><div class="fi-bar-fill" style="width:${(f.MI / maxMI * 100)}%"></div></div>
+                    <span class="fi-name">${f.feature}</span>
+                    <span class="fi-value">${f.MI.toFixed(4)}</span>
+                </div>
+            `).join("")}
+        </div>`;
+    }
+
+    // Confusion matrix
+    if (serverMetrics.confusion_matrix) {
+        const cm = serverMetrics.confusion_matrix;
+        html += `<div class="section-label" style="margin-top:24px;">Confusion Matrix (Stacking Ensemble OOF)</div>
+        <div style="display:flex;justify-content:center;margin-top:8px;">
+            <table style="border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:13px;">
+                <tr>
+                    <td style="padding:6px 12px;"></td>
+                    <td style="padding:6px 12px;color:rgba(255,255,240,0.4);text-align:center;font-size:10px;">Pred Non-Planet</td>
+                    <td style="padding:6px 12px;color:rgba(255,255,240,0.4);text-align:center;font-size:10px;">Pred Planet</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 12px;color:rgba(255,255,240,0.4);font-size:10px;">Actual Non-Planet</td>
+                    <td style="padding:12px 20px;text-align:center;background:rgba(77,166,255,0.08);border-radius:6px 0 0 0;font-weight:700;color:#4da6ff;">${cm[0][0]}</td>
+                    <td style="padding:12px 20px;text-align:center;background:rgba(255,107,107,0.08);border-radius:0 6px 0 0;color:#ff6b6b;">${cm[0][1]}</td>
+                </tr>
+                <tr>
+                    <td style="padding:6px 12px;color:rgba(255,255,240,0.4);font-size:10px;">Actual Planet</td>
+                    <td style="padding:12px 20px;text-align:center;background:rgba(255,107,107,0.08);border-radius:0 0 0 6px;color:#ff6b6b;">${cm[1][0]}</td>
+                    <td style="padding:12px 20px;text-align:center;background:rgba(77,166,255,0.08);border-radius:0 0 6px 0;font-weight:700;color:#4da6ff;">${cm[1][1]}</td>
+                </tr>
+            </table>
+        </div>`;
+    }
+
+    dash.innerHTML = html;
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// UI: BACK BUTTON
+// ═════════════════════════════════════════════════════════════════════════════
+function goBack() {
+    // Stop planet animations on result page
+    stopPlanetAnim("resultPlanetCanvas");
+    stopPlanetAnim("analyzingPlanet");
+
+    document.getElementById("resultPage").classList.add("hidden");
+    document.getElementById("landingPage").classList.remove("hidden");
+    currentExample = null;
+
+    // Re-animate card planets
+    EXAMPLES.forEach((ex, idx) => {
+        const c = document.getElementById(`cardPlanet${idx}`);
+        if (c) drawPlanet(c, ex, true);
+    });
+}
+
+// ═════════════════════════════════════════════════════════════════════════════
+// INIT: Fetch metrics from server + build cards
+// ═════════════════════════════════════════════════════════════════════════════
+async function init() {
+    buildCards();
+
+    try {
+        const resp = await fetch("/api/metrics");
+        if (resp.ok) {
+            serverMetrics = await resp.json();
+            // Update hero stat
+            const sm = serverMetrics.model_metrics;
+            if (sm) {
+                const bestAuc = Math.max(...Object.values(sm).map(m => m["AUC-ROC"]));
+                document.getElementById("heroAuc").textContent = `Best AUC ${bestAuc.toFixed(4)}`;
+            }
+        }
+    } catch (e) {
+        console.warn("Could not fetch metrics from server:", e);
+        document.getElementById("heroAuc").textContent = "Server offline";
+    }
+}
+
+init();
+</script>
+</body>
+</html>
