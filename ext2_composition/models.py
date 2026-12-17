@@ -107,6 +107,9 @@ class ViT(nn.Module):
 
     Images such as the Gramian field repeat themselves across the diagonal. For those only the
     patches on and above the diagonal are used (91 of 169), which is much faster.
+
+    Extra 1D channels, such as the spectrum over its noise, are added as striped images: every row
+    is the same, so each column still stands for one wavelength.
     """
 
     def __init__(
@@ -114,7 +117,7 @@ class ViT(nn.Module):
     ):
         super().__init__()
         self.images = tuple(images)
-        self.patch = nn.Conv2d(n_channels(self.images), dim, patch, stride=patch)
+        self.patch = nn.Conv2d(n_channels(self.images) + in_ch - 2, dim, patch, stride=patch)
         g = n_bins // patch
         grid = torch.ones(g, g)
         grid = torch.triu(grid) if upper_only(self.images) else grid
@@ -128,6 +131,9 @@ class ViT(nn.Module):
     def embed(self, x):
         with torch.no_grad():
             im = spectrum_to_image(x, self.images)
+            if x.shape[1] > 2:
+                stripes = x[:, 2:, None, :].expand(-1, -1, im.shape[2], -1)
+                im = torch.cat([im, stripes], 1)
         tokens = self.patch(im).flatten(2).transpose(1, 2)[:, self.used]
         return torch.cat([self.cls.expand(len(tokens), -1, -1), tokens], 1) + self.pos
 

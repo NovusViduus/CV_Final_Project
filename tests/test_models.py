@@ -16,6 +16,7 @@ CONFIGS = [
     dict(model="vit"),
     dict(model="cnn", features=["snr", "bands"]),
     dict(model="vit", images=["gasf", "lineplot"]),
+    dict(model="vit", features=["snr"]),
 ]
 
 
@@ -78,3 +79,15 @@ def test_fit_learns_and_saves(fake_abc, tmp_path, monkeypatch):
         "config.json",
         "history.csv",
     }
+
+
+def test_vit_uses_the_extra_channel():
+    """The spectrum over noise must reach the ViT, not only the CNN."""
+    torch.manual_seed(0)
+    cfg = dict(model="vit", features=["snr"])
+    net = build_model(cfg).eval()
+    x, _ = fake_input(cfg, 2)
+    other = x.clone()
+    other[:, 2] += 1
+    with torch.no_grad():
+        assert not torch.allclose(net.embed(x), net.embed(other))

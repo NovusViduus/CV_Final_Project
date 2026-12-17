@@ -652,7 +652,29 @@ def fig_waiting(number):
     save(fig, f"fig_ext{number}_results")
 
 
+def fig_screens():
+    """Val loss of every input version that was tried. Lower is better."""
+    f, g = (pd.read_csv(DEEP / f"screen_{k}.csv") for k in ("features", "images"))
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.8))
+    for ax, t, base, name in (
+        (axes[0], f, "first version", "(a) Extra inputs for the CNN, two seeds"),
+        (axes[1], g, "gasf + mtf", "(b) Image versions for the ViT, half of the training data"),
+    ):
+        order = t.groupby("version")["val_nll_gases"].mean().sort_values(ascending=False).index
+        for i, version in enumerate(order):
+            v = t.loc[t.version == version, "val_nll_gases"]
+            col = SLOTS[1] if version == base else SLOTS[0]
+            ax.plot(v, [i] * len(v), "o", ms=8, color=col, mec="white")
+        at = t.loc[t.version == base, "val_nll_gases"].mean()
+        ax.axvline(at, color=SLOTS[1], lw=1.2, ls=(0, (5, 3)), zorder=0)
+        ax.set_yticks(range(len(order)), [v[0].upper() + v[1:] for v in order])
+        ax.set(xlabel="Val loss on the five gases (lower is better)", title=name)
+    title(fig, "Which inputs help? Orange marks the version we started with")
+    save(fig, "fig_ext2_screens")
+
+
 FIGURES = {
+    "screens": fig_screens,
     "truth": fig_truth,
     "models": fig_models,
     "calibration": fig_calibration,

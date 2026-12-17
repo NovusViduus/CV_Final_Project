@@ -4,6 +4,7 @@ Everything is judged on the val split. Finished runs are kept, so it can be stop
 
     python -m ext2_composition.analysis.screen features
     python -m ext2_composition.analysis.screen images
+    python -m ext2_composition.analysis.screen best        # name of the winning image version
 """
 
 import argparse
@@ -53,10 +54,21 @@ def jobs(kind):
             )
 
 
+def best_images():
+    """The image version with the lowest val loss on the five gases."""
+    done = pd.read_csv(OUT / "screen_images.csv")
+    if len(done) < len(IMAGE_SETS):
+        raise SystemExit("the image screen is not finished")
+    return done.loc[done["val_nll_gases"].idxmin(), "version"].split(" + ")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("kind", choices=["features", "images"])
+    ap.add_argument("kind", choices=["features", "images", "best"])
     kind = ap.parse_args().kind
+    if kind == "best":
+        print(" ".join(best_images()))
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"screen_{kind}.csv"
     done = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=["version", "seed"])
