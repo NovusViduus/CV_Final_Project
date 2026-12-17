@@ -375,9 +375,10 @@ def build_cnn(channels=32):
     return Net()
 
 
-def cnn_inputs(depth, err, pca, pca_sigma):
+def cnn_inputs(depth, err, pca, pca_sigma, train):
     m = pca[:, 1:].mean(1, keepdims=True)
-    unit = np.median(pca_sigma / m)
+    # A different validation or test batch must never change training features.
+    unit = np.median(pca_sigma[train] / m[train])
     edge = np.zeros_like(depth)
     edge[:, 0] = 1  # marks FGS1, which is not a neighbour of the first AIRS point
     x = np.stack([(depth / m - 1) * 20, np.log(err / m / unit), (pca / m - 1) * 20, edge], 1)
@@ -459,9 +460,12 @@ def scores(name, depth, err, truth):
 
 
 def load_curves(folder, ids):
-    files = [np.load(Path(folder) / f"{i}.npz") for i in ids]
-    return {k: np.stack([f[k] for f in files]) for k in
-            ("depth_plain", "err_plain", "depth_jitter", "err_jitter")}
+    rows = {key: [] for key in ("depth_plain", "err_plain", "depth_jitter", "err_jitter")}
+    for planet in ids:
+        with np.load(Path(folder) / f"{planet}.npz") as archive:
+            for key in rows:
+                rows[key].append(archive[key])
+    return {key: np.stack(values) for key, values in rows.items()}
 
 
 def learn(curves_folder, tables, out, seeds=5, epochs=400):
@@ -486,11 +490,13 @@ def learn(curves_folder, tables, out, seeds=5, epochs=400):
     fine = train[(ratio > 0.5) & (ratio < 2)]
     print(f"{len(ids)} planets, {len(fine)} of {len(train)} training planets have a usable fit")
 
+    if len(fine) < MIN_TRAIN:
+        raise ValueError(f"only {len(fine)} usable training planets, need {MIN_TRAIN}")
     fits = {k: SpectrumPCA(depth[fine], err[fine], truth[fine], k)
             for k in (1, 2, 3, 5, 8, 12) if k < len(fine)}
     k = min(fits, key=lambda k: miss(fits[k](depth, err)[0], val))
     pca, pca_sigma = fits[k](depth, err)
-    x = cnn_inputs(depth, err, pca, pca_sigma)
+    x = cnn_inputs(depth, err, pca, pca_sigma, fine)
     nets = train_cnn(x, pca, pca_sigma, truth, fine, val, seeds, epochs)
 
     results = {
@@ -514,7 +520,8 @@ def learn(curves_folder, tables, out, seeds=5, epochs=400):
 
     import torch
 
-    torch.save({"pca": vars(fits[k]), "cnn": [n.cpu().state_dict() for n in nets], "best": best},
+    torch.save({"input_unit": float(np.median(pca_sigma[fine] / pca[fine, 1:].mean(1, keepdims=True))),
+                "base": base, "pca": vars(fits[k]), "cnn": [n.cpu().state_dict() for n in nets], "best": best},
                out / "model.pt")
     return dict(ids=ids, truth=truth, results=results, test=test, best=best, metrics=metrics)
 
