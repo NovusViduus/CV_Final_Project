@@ -83,13 +83,25 @@ with np.load("results/sim2real/jwst_test.npz") as real:
 
 For simulations, `model.refine(abc_depth, mask, seed=5330)` returns standardized shapes with NaN gaps. Keep these separate from physical depths. Training uses the generator only in the simulation-to-JWST direction.
 
-**Extension 2 hook.** Once Shreya's model is available, wrap its own preprocessing and prediction in a function taking three NumPy arrays `predict(depth, err, mask)`. Inputs are held-out JWST transit depth fractions, one-sigma errors and observed flags. It must handle gaps explicitly. Return a zero-indexed pandas DataFrame in input order with columns `planet_temp`, `log_H2O`, `log_CO2`, `log_CO`, `log_CH4` and `log_NH3`. For a wrapper in `team_composition.py`, run the following.
+### Shreya's pipeline
+
+The root module `ext3_domain.adapt(depth, err, mask)` implements [the team interface](../pipeline/INTERFACES.md). It takes three arrays of shape (N, 52) and returns adapted depth fractions. The pipeline calls the same composition model twice, with the original errors, coverage and planet metadata. The input arrays are never modified.
+
+The forward GAN was trained to change simulated shapes. For real inputs, a separate ridge regression estimates a correction toward ABC. To fit it, `sim2real/calibrate.py` uses paired clean and GAN-styled ABC training spectra with training JWST masks. Each wavelength has a separate fit (penalty 10) on observed rows using the styled shape, coverage mask, frozen contrastive embedding and a constant. The adjustment is recentered and scaled to preserve each spectrum's mean and limit every change to one quoted bin error. Gaps stay gaps. Flat rows and rows with fewer than eight usable bins pass through unchanged.
+
+On the 13,757 ABC validation rows with validation masks, mean absolute reconstruction error across measured bins went from 97.65 to 85.39 ppm. This checks reconstruction of simulated inputs only. To reproduce the fit with the shared loader and data at the repository root, run `python -m sim2real.calibrate`. This writes a comparison copy to `results/ext3/inverse.npz`. Inference uses the fitted copy in `sim2real/reference/`.
+
+The team pipeline, composition weights and figure script come from [Shreya's work in progress](https://github.com/NovusViduus/CV_Final_Project/pull/2). With both extensions present in the same checkout, run the following from the root.
 
 ```bash
-bash sim2real/run.sh --checkpoint sim2real/reference/transfer.pt \
-  --predictor team_composition:predict --out results/composition
+python -m sim2real.team
+python -m pipeline.run
+python make_figures.py ext3
 ```
 
-This adds `jwst_predictions.csv` keyed by spectrum ID and planet name. No team composition checkpoint or real abundance claims are included.
+- `results/ext3/metrics.csv` contains top-1 percentages from the default retrieval experiment in the team's four-column format. The two tasks have different candidate sets. See the diagnostics above.
+- `results/ext3/jwst_comparison.csv` stores before/after means and model uncertainties for the 17 held-out JWST spectra meeting the pipeline's 26-bin cutoff. These are seven planets around three stars, including 15 records from TRAPPIST-1. The preliminary CNN at commit `5e6730f` produced finite outputs in both passes. These are examples of prediction changes. This archive provides no verified gas abundances for judging accuracy.
+- The four illustrative case studies include training hosts. Inspect the `composition` and `extension_3` fields in each JSON card for the two sets of estimates. The text cards display the original estimates and an adaptation status.
+- The separate `--predictor` option on the original training CLI accepts a custom function returning a DataFrame of means. Use the team commands above to capture both means and uncertainties.
 
 **Data credits.** [ABC Level 2](https://zenodo.org/records/6770103) by Changeat and Yip, CC BY 4.0, and the [NASA Exoplanet Archive Atmospheric Spectroscopy Table](https://doi.org/10.26133/NEA36), prepared by Wenqi Hao on 14 December 2026. See the team's loader for rebuild instructions.
