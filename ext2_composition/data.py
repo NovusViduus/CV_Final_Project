@@ -87,6 +87,12 @@ def hide_blocks(mask, min_keep=0.4, p=0.5):
     return out
 
 
+def ariel_mask(wl):
+    """True for the bins that a spectrum from Extension 1 fills."""
+    wl = np.asarray(wl)
+    return ((wl >= 1.95) & (wl <= 3.9)) | ((wl > 0.6) & (wl < 0.8))
+
+
 class Scaler:
     """Mean and spread of the side inputs and targets, from the train split only."""
 
@@ -192,11 +198,16 @@ class Split:
     def __len__(self):
         return len(self.depth)
 
-    def train_batch(self, idx, side_mode, features=()):
+    def train_batch(self, idx, side_mode, features=(), ariel_share=0.0):
+        """Noisy spectra with hidden bins. ariel_share of them keep only the Extension 1 bins."""
         depth, noise = self.depth[idx], self.noise[idx]
         depth = depth + noise * torch.randn_like(noise)  # fresh noise every time
         mask = hide_blocks(self.mask[idx])
         n = len(idx)
+        if ariel_share > 0:
+            ariel = torch.tensor(ariel_mask(self.scaler.stats["wl"]), device=self.device)
+            pick = torch.rand(n, 1, device=self.device) < ariel_share
+            mask = torch.where(pick, self.mask[idx] & ariel, mask)
         # sometimes hide all facts, or single facts, because real planets can lack them
         keep = (torch.rand(n, 1, device=self.device) > 0.2) & (
             torch.rand(n, len(AUX), device=self.device) > 0.1

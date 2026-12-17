@@ -35,6 +35,7 @@ DEFAULTS = dict(
     lr=1e-3,
     patience=10,
     max_minutes=28.0,
+    ariel_share=0.0,
     seed=0,
 )
 
@@ -95,7 +96,7 @@ def fit(cfg, splits, out=None, quiet=False):
         model.train()
         total = torch.zeros((), device=device)
         for idx in torch.randperm(len(tr)).to(device).split(cfg["batch"]):
-            x, side, y = tr.train_batch(idx, cfg["side"], cfg["features"])
+            x, side, y = tr.train_batch(idx, cfg["side"], cfg["features"], cfg["ariel_share"])
             loss = gaussian_nll(*model(x, side), y)
             opt.zero_grad()
             loss.backward()
@@ -156,7 +157,7 @@ def main():
     ap.add_argument("--images", nargs="+", default=["gasf", "mtf"], choices=IMAGES)
     ap.add_argument("--data", default="data/shared")
     ap.add_argument("--device", default="auto")
-    for key in ("epochs", "batch", "lr", "patience", "max_minutes", "seed"):
+    for key in ("epochs", "batch", "lr", "patience", "max_minutes", "ariel_share", "seed"):
         ap.add_argument(
             "--" + key.replace("_", "-"), type=type(DEFAULTS[key]), default=DEFAULTS[key]
         )

@@ -13,17 +13,11 @@ import pandas as pd
 
 from spectra_loader import load_abc
 
-from ..data import TARGETS
+from ..data import TARGETS, ariel_mask
 from ..evaluate import evaluate_split
 from ..predict import CompositionModel
 from ..train import RUNS, VAL_NOISE_SEED
 from . import OUT
-
-
-def ariel_mask(wl):
-    """True for the bins that a spectrum from Extension 1 fills."""
-    wl = np.asarray(wl)
-    return ((wl >= 1.95) & (wl <= 3.9)) | ((wl > 0.6) & (wl < 0.8))
 
 
 def main():

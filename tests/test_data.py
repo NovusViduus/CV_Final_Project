@@ -157,3 +157,17 @@ def test_no_star_system_in_two_splits_real_data():
     abc = load_abc("data/shared")
     assert systems_do_not_mix(abc)
     assert [(abc.split == s).sum() for s in ("train", "val", "test")] == [64481, 13769, 13142]
+
+
+def test_extension_1_bins_in_training(scaler, fake_abc):
+    """Some training spectra get exactly the Extension 1 bins, and none by default."""
+    from ext2_composition.data import Split, ariel_mask
+
+    seen = ariel_mask(fake_abc.wl)
+    assert seen.sum() == 34
+    split = Split(fake_abc, scaler, "cpu")
+    idx = torch.arange(len(split))
+    x, _, _ = split.train_batch(idx, "full", ariel_share=1.0)
+    assert (x[:, 1].bool().numpy() == seen).all()
+    x, _, _ = split.train_batch(idx, "full")
+    assert not (x[:, 1].bool().numpy() == seen).all(1).any()
