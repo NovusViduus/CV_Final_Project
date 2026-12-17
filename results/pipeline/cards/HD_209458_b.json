@@ -1,0 +1,63 @@
+{
+  "planet": "HD 209458 b",
+  "composition_model": "13b928fd2ff48f463d9a7c6519408aa4",
+  "detection": {
+    "status": "ok",
+    "probability": 0.9732,
+    "probability_detection_only": 0.8639,
+    "catalog": "tess",
+    "id": "TOI 5972.01",
+    "score_type": "held out"
+  },
+  "known_temperature_K": 1459.0,
+  "temperature_note": "inside training range",
+  "spectrum": {
+    "status": "ok",
+    "instrument": "Near Infrared Camera (NIRCam)",
+    "file": "HD_209458_b_3.11218_5413_51.tbl",
+    "coverage": 0.519,
+    "n_spectra": 12
+  },
+  "extension_1": {
+    "status": "Extension 1 (spectrum from raw frames) is not available yet for HD 209458 b: no file results/ext1/spectra/HD_209458_b.npz"
+  },
+  "composition": {
+    "status": "ok",
+    "note": "before domain adaptation",
+    "values": {
+      "planet_temp": {
+        "mean": 655.348,
+        "sigma": 116.446
+      },
+      "log_H2O": {
+        "mean": -3.029,
+        "sigma": 0.324
+      },
+      "log_CO2": {
+        "mean": -5.879,
+        "sigma": 0.468
+      },
+      "log_CO": {
+        "mean": -5.069,
+        "sigma": 0.684
+      },
+      "log_CH4": {
+        "mean": -8.171,
+        "sigma": 0.719
+      },
+      "log_NH3": {
+        "mean": -6.928,
+        "sigma": 1.072
+      }
+    }
+  },
+  "oddness": {
+    "status": "ok",
+    "score": 3.95,
+    "threshold": 5.92,
+    "flag": false
+  },
+  "extension_3": {
+    "status": "Extension 3 (simulation to reality) is not available yet: no function adapt in ext3_domain"
+  }
+}

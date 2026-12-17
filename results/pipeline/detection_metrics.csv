@@ -1,0 +1,5 @@
+catalog,version,features,n,auc_roc,avg_precision,f1,on_cards
+tess,original,65,2636,0.9938,0.9942,0.9584,yes
+tess,without follow up counts and flags,53,2636,0.9550,0.9519,0.8866,no
+tess,detection only,47,2636,0.9455,0.9415,0.8722,yes
+tess,also without the 18 medium columns,29,2636,0.9266,0.9145,0.8590,no

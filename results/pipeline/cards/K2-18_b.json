@@ -1,0 +1,63 @@
+{
+  "planet": "K2-18 b",
+  "composition_model": "13b928fd2ff48f463d9a7c6519408aa4",
+  "detection": {
+    "status": "ok",
+    "probability": 0.9319,
+    "probability_detection_only": 0.9081,
+    "catalog": "tess",
+    "id": "TOI 5555.01",
+    "score_type": "held out"
+  },
+  "known_temperature_K": 284.0,
+  "temperature_note": "inside training range, but fewer than 5 percent of training spectra are this cool",
+  "spectrum": {
+    "status": "ok",
+    "instrument": "Near Infrared Imager and Slitless Spectrograph (NIRISS)",
+    "file": "K2_18_b_3.11793_5255_2.tbl",
+    "coverage": 0.5,
+    "n_spectra": 8
+  },
+  "extension_1": {
+    "status": "Extension 1 (spectrum from raw frames) is not available yet for K2-18 b: no file results/ext1/spectra/K2-18_b.npz"
+  },
+  "composition": {
+    "status": "ok",
+    "note": "before domain adaptation",
+    "values": {
+      "planet_temp": {
+        "mean": 1235.502,
+        "sigma": 135.601
+      },
+      "log_H2O": {
+        "mean": -6.786,
+        "sigma": 0.942
+      },
+      "log_CO2": {
+        "mean": -8.383,
+        "sigma": 0.581
+      },
+      "log_CO": {
+        "mean": -5.183,
+        "sigma": 0.567
+      },
+      "log_CH4": {
+        "mean": -8.158,
+        "sigma": 0.804
+      },
+      "log_NH3": {
+        "mean": -7.038,
+        "sigma": 0.903
+      }
+    }
+  },
+  "oddness": {
+    "status": "ok",
+    "score": 5.2,
+    "threshold": 5.92,
+    "flag": false
+  },
+  "extension_3": {
+    "status": "Extension 3 (simulation to reality) is not available yet: no function adapt in ext3_domain"
+  }
+}

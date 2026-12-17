@@ -1,0 +1,63 @@
+{
+  "planet": "HD 189733 b",
+  "composition_model": "13b928fd2ff48f463d9a7c6519408aa4",
+  "detection": {
+    "status": "ok",
+    "probability": 0.9489,
+    "probability_detection_only": 0.9388,
+    "catalog": "tess",
+    "id": "TOI 4470.01",
+    "score_type": "held out"
+  },
+  "known_temperature_K": 1209.0,
+  "temperature_note": "inside training range",
+  "spectrum": {
+    "status": "ok",
+    "instrument": "Near Infrared Camera (NIRCam)",
+    "file": "HD_189733_b_3.11185_5430_1.tbl",
+    "coverage": 0.519,
+    "n_spectra": 37
+  },
+  "extension_1": {
+    "status": "Extension 1 (spectrum from raw frames) is not available yet for HD 189733 b: no file results/ext1/spectra/HD_189733_b.npz"
+  },
+  "composition": {
+    "status": "ok",
+    "note": "before domain adaptation",
+    "values": {
+      "planet_temp": {
+        "mean": 614.724,
+        "sigma": 99.371
+      },
+      "log_H2O": {
+        "mean": -2.92,
+        "sigma": 0.305
+      },
+      "log_CO2": {
+        "mean": -4.764,
+        "sigma": 0.322
+      },
+      "log_CO": {
+        "mean": -4.992,
+        "sigma": 0.675
+      },
+      "log_CH4": {
+        "mean": -8.787,
+        "sigma": 0.518
+      },
+      "log_NH3": {
+        "mean": -7.351,
+        "sigma": 0.955
+      }
+    }
+  },
+  "oddness": {
+    "status": "ok",
+    "score": 4.2,
+    "threshold": 5.92,
+    "flag": false
+  },
+  "extension_3": {
+    "status": "Extension 3 (simulation to reality) is not available yet: no function adapt in ext3_domain"
+  }
+}
