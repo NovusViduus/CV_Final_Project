@@ -14,4 +14,4 @@ Composition  Model estimates only. Gas abundances are in log10 units.
                known temperature       284        (NASA table, a check on the model)
                inside training range, but fewer than 5 percent of training spectra are this cool
 Oddness      5.2 (flag above 5.92): normal
-Raw frames   No extraction file for this planet.
+Source       NASA Exoplanet Archive

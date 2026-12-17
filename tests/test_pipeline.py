@@ -304,3 +304,33 @@ def test_case_study_shows_both_passes_and_keeps_archive_score(tmp_path):
         for estimate in values.values():
             assert f"{estimate['mean']:.2f} +/- {estimate['sigma']:.2f}" in text
     assert "after domain adaptation" in text
+
+
+@needs_data
+def test_numbered_ariel_planet_runs_without_a_nasa_match(tmp_path, monkeypatch):
+    from ext1_ariel.ext1 import export
+
+    monkeypatch.chdir(tmp_path)
+    folder = tmp_path / "results/ext1/spectra"
+    tables = {"wl": ARIEL_WL, "width": ARIEL_WIDTH}
+    d = .02 + .0004 * np.sin(8 * ARIEL_WL)
+    export(folder, 123456, tables, d, np.full_like(d, .0001))
+    pipe = Pipeline()
+    card, = run(["123456"], pipe, tmp_path)
+    assert card["extension_1"]["bins"] == 34
+    assert card["spectrum"]["status"] == "ok"
+    assert card["spectrum"]["file"] == "123456.npz"
+    depth, err, mask = ext1_spectrum("123456", pipe.real.wl, pipe.real.width)
+    args = [a[None, :] for a in (depth, err, mask)]
+    expected = pipe.compose("123456", *args)
+    for gas in ("log_CO", "log_CO2"):
+        expected.pop(gas)
+    assert card["composition"]["values"] == expected
+    assert card["oddness"]["score"] == round(float(pipe.hunter.score(*args)["combined"][0]), 2)
+    assert "Ariel" in card["extension_3"]["status"] and "values" not in card["extension_3"]
+    assert "Ariel" in show(card) and "carbon monoxide" not in show(card)
+
+    # The mask cannot borrow wavelengths from an unrelated archive spectrum.
+    export(folder, 123457, {"wl": ARIEL_WL[:3], "width": ARIEL_WIDTH[:3]}, d[:3], np.full(3, .001))
+    sparse = pipe.card("123457")
+    assert sparse["composition"]["status"] != "ok" and sparse["oddness"]["status"] != "ok"
