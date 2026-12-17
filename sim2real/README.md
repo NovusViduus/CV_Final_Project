@@ -20,9 +20,7 @@ bash sim2real/run.sh --checkpoint sim2real/reference/transfer.pt --out results/r
 bash sim2real/run.sh
 ```
 
-The commands run the tests, reproduce the plots with saved weights, then train from scratch. The script prefers `spectra_loader.py` and `data/shared/` at the root. Until Wenqi's branch lands, a full clone of [the team repo](https://github.com/NovusViduus/CV_Final_Project) can use the pinned [shared data snapshot](https://github.com/NovusViduus/CV_Final_Project/tree/5c0b022b0107717442d14536200597af325c75db). The script extracts only the loader and data to an ignored folder from local Git history. If the commit is missing, fetch it with `git fetch origin wenqi`.
-
-For a code-only ZIP, put the contents of [Wenqi's shared data download](https://drive.google.com/file/d/10g34rHGeyVKhKCJ4zbzGENvj1QTLTzPC/view?usp=sharing) in `data/shared/` next to the included root loader. The required files are `abc_train.npz`, `nasa_transmission_binned.npz` and `nasa_transmission_meta.csv`. With the loader at the root, `python -m sim2real` also works on Windows. The tests require the loader but use synthetic arrays.
+The commands run the tests, reproduce the plots with saved weights, then train from scratch. The script reads the root loader and `data/shared/`. For a code ZIP, restore the data first with `python fetch_data.py --all`. On Windows use `python -m sim2real`.
 
 ## What to show
 
@@ -91,7 +89,7 @@ The forward GAN was trained to change simulated shapes. For real inputs, a separ
 
 On the 13,757 ABC validation rows with validation masks, mean absolute reconstruction error across measured bins went from 97.65 to 85.39 ppm. This checks reconstruction of simulated inputs only. To reproduce the fit with the shared loader and data at the repository root, run `python -m sim2real.calibrate`. This writes a comparison copy to `results/ext3/inverse.npz`. Inference uses the fitted copy in `sim2real/reference/`.
 
-The team pipeline, composition weights and figure script come from [Shreya's work in progress](https://github.com/NovusViduus/CV_Final_Project/pull/2). With both extensions present in the same checkout, run the following from the root.
+With the final composition model installed, run these commands from the root.
 
 ```bash
 python -m sim2real.team
@@ -100,8 +98,8 @@ python make_figures.py ext3
 ```
 
 - `results/ext3/metrics.csv` contains top-1 percentages from the default retrieval experiment in the team's four-column format. The two tasks have different candidate sets. See the diagnostics above.
-- `results/ext3/jwst_comparison.csv` stores before/after means and model uncertainties for the 17 held-out JWST spectra meeting the pipeline's 26-bin cutoff. These are seven planets around three stars, including 15 records from TRAPPIST-1. The preliminary CNN at commit `5e6730f` produced finite outputs in both passes. These are examples of prediction changes. This archive provides no verified gas abundances for judging accuracy.
-- The four illustrative case studies include training hosts. Inspect the `composition` and `extension_3` fields in each JSON card for the two sets of estimates. The text cards display the original estimates and an adaptation status.
+- `results/ext3/jwst_comparison.csv` stores before/after means and model uncertainties for the 17 held-out JWST spectra meeting the pipeline's 26-bin cutoff. These are seven planets around three stars, including 15 records from TRAPPIST-1. The final CNN (cnn_v2) produced finite estimates and positive uncertainties on both passes. These are examples of prediction changes. This archive provides no verified gas abundances for judging accuracy.
+- The four illustrative case studies include training hosts. Inspect the `composition` and `extension_3` fields in each JSON card for the two sets of estimates. The text cards show both estimates side by side.
 - The separate `--predictor` option on the original training CLI accepts a custom function returning a DataFrame of means. Use the team commands above to capture both means and uncertainties.
 
 **Data credits.** [ABC Level 2](https://zenodo.org/records/6770103) by Changeat and Yip, CC BY 4.0, and the [NASA Exoplanet Archive Atmospheric Spectroscopy Table](https://doi.org/10.26133/NEA36), prepared by Wenqi Hao on 14 December 2026. See the team's loader for rebuild instructions.
