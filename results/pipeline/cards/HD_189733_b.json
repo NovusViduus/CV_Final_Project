@@ -1,6 +1,6 @@
 {
   "planet": "HD 189733 b",
-  "composition_model": "13b928fd2ff48f463d9a7c6519408aa4",
+  "composition_model": "6ead76c0c7991d58128abe31307805c8",
   "detection": {
     "status": "ok",
     "probability": 0.9489,
@@ -26,28 +26,28 @@
     "note": "before domain adaptation",
     "values": {
       "planet_temp": {
-        "mean": 614.724,
-        "sigma": 99.371
+        "mean": 595.638,
+        "sigma": 259.451
       },
       "log_H2O": {
-        "mean": -2.92,
-        "sigma": 0.305
+        "mean": -3.851,
+        "sigma": 0.332
       },
       "log_CO2": {
-        "mean": -4.764,
-        "sigma": 0.322
+        "mean": -5.164,
+        "sigma": 0.384
       },
       "log_CO": {
-        "mean": -4.992,
-        "sigma": 0.675
+        "mean": -4.114,
+        "sigma": 0.716
       },
       "log_CH4": {
-        "mean": -8.787,
-        "sigma": 0.518
+        "mean": -9.347,
+        "sigma": 0.825
       },
       "log_NH3": {
-        "mean": -7.351,
-        "sigma": 0.955
+        "mean": -7.812,
+        "sigma": 0.942
       }
     }
   },

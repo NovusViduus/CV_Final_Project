@@ -4,12 +4,12 @@ Detection    TOI 4470.01, held out scores
                detection only       0.939  (without follow up columns)
 Spectrum     Near Infrared Camera (NIRCam), 52% of the bins
 Composition  (before domain adaptation, gases are log10 of the amount)
-               temperature (K)      614.72 +/- 99.37
-               water                 -2.92 +/- 0.30
-               carbon dioxide        -4.76 +/- 0.32
-               carbon monoxide       -4.99 +/- 0.68
-               methane               -8.79 +/- 0.52
-               ammonia               -7.35 +/- 0.95
+               temperature (K)      595.64 +/- 259.45
+               water                 -3.85 +/- 0.33
+               carbon dioxide        -5.16 +/- 0.38
+               carbon monoxide       -4.11 +/- 0.72
+               methane               -9.35 +/- 0.82
+               ammonia               -7.81 +/- 0.94
                known temperature      1209        (NASA table, a check on the model)
                inside training range
 Oddness      4.2 (flag above 5.92): normal

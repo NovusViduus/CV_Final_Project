@@ -1,6 +1,6 @@
 {
   "planet": "K2-18 b",
-  "composition_model": "13b928fd2ff48f463d9a7c6519408aa4",
+  "composition_model": "6ead76c0c7991d58128abe31307805c8",
   "detection": {
     "status": "ok",
     "probability": 0.9319,
@@ -26,28 +26,28 @@
     "note": "before domain adaptation",
     "values": {
       "planet_temp": {
-        "mean": 1235.502,
-        "sigma": 135.601
+        "mean": 1521.673,
+        "sigma": 138.083
       },
       "log_H2O": {
-        "mean": -6.786,
-        "sigma": 0.942
+        "mean": -6.531,
+        "sigma": 0.497
       },
       "log_CO2": {
-        "mean": -8.383,
-        "sigma": 0.581
+        "mean": -7.898,
+        "sigma": 0.601
       },
       "log_CO": {
-        "mean": -5.183,
-        "sigma": 0.567
+        "mean": -5.455,
+        "sigma": 0.392
       },
       "log_CH4": {
-        "mean": -8.158,
-        "sigma": 0.804
+        "mean": -8.099,
+        "sigma": 0.63
       },
       "log_NH3": {
-        "mean": -7.038,
-        "sigma": 0.903
+        "mean": -7.677,
+        "sigma": 0.736
       }
     }
   },

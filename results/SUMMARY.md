@@ -1,0 +1,103 @@
+# Results in one place
+
+Every number here comes from a file in `results/`. The commands that make them are in `ext2_composition/README.md`.
+
+## Extension 2: five gases from a spectrum
+
+The best model is the 1D CNN. We picked it with the validation planets, by its loss on the five gases. After that we scored the 13,142 test spectra one time. `results/ext2/test_run.json` records when.
+
+R² on the test planets. 1 is perfect, 0 is no better than always guessing the mean.
+
+| Model | Water | Carbon dioxide | Carbon monoxide | Methane | Ammonia |
+|---|---|---|---|---|---|
+| **1D CNN, final** | **0.88** | **0.94** | **0.64** | **0.94** | **0.82** |
+| 1D CNN, first version | 0.88 | 0.94 | 0.62 | 0.93 | 0.81 |
+| ViT, final | 0.87 | 0.93 | 0.55 | 0.93 | 0.79 |
+| ViT, first version | 0.86 | 0.92 | 0.50 | 0.92 | 0.78 |
+| Small MLP | 0.87 | 0.93 | 0.60 | 0.93 | 0.79 |
+| Always guess the mean | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+Typical error (RMSE) of the final CNN in log10 units, where 1 means a factor of ten:
+
+| | Water | Carbon dioxide | Carbon monoxide | Methane | Ammonia |
+|---|---|---|---|---|---|
+| RMSE | 0.60 | 0.35 | 0.52 | 0.44 | 0.61 |
+| Truth inside the 68 percent bar | 70% | 71% | 68% | 71% | 70% |
+| Truth inside the 95 percent bar | 97% | 97% | 97% | 97% | 97% |
+
+So the error bars of the gases are honest on simulated planets.
+
+### Temperature
+
+The temperature in the ABC data is the equilibrium temperature, which follows from the star and the orbit, so the star and planet facts give most of it away. That is why we report it twice and do not count it as a main result.
+
+| Input of the final CNN | RMSE | R² | Truth inside the 68 percent bar |
+|---|---|---|---|
+| Spectrum plus star and planet facts | 76 K | 0.986 | 55% |
+| Spectrum only | 149 K | 0.945 | 70% |
+
+With the facts, the error bar of the temperature is too small.
+
+### What each change did
+
+Validation planets only. The loss is for the five gases, and lower is better. "Extension 1 bins" means that the model sees only the 34 bins that the Ariel frames fill.
+
+| Model | Loss | Mean R² | Mean R², Extension 1 bins |
+|---|---|---|---|
+| Small MLP | −0.657 | 0.826 | 0.549 |
+| CNN, first version | −0.763 | 0.837 | 0.599 |
+| + spectrum over noise | −0.838 | 0.841 | 0.598 |
+| + Extension 1 bins in training | −0.831 | 0.841 | 0.649 |
+| **+ longer training (final)** | **−0.870** | **0.844** | **0.654** |
+| Final, without star and planet facts | −0.796 | 0.837 | 0.646 |
+| Final, only the shape of the spectrum | −0.732 | 0.832 | 0.628 |
+| ViT, first version | −0.560 | 0.797 | 0.388 |
+| + best image version | −0.630 | 0.817 | 0.496 |
+| + spectrum over noise + Extension 1 bins (final) | −0.659 | 0.815 | 0.618 |
+
+If we also count the temperature in the loss, the CNN in the third row wins (−1.172 against −1.145). We went with the gases because they are our main result. The final CNN is better on each of the five.
+
+## Stage 1: is it a planet?
+
+The Kepler ensemble reaches an AUC of 0.9770 and an F1 of 0.8599 in 5 fold cross validation. See `detection/README.md`.
+
+The TESS table has columns that people fill in after they study a planet. So the cards show two scores.
+
+| TESS version | Features | AUC | F1 |
+|---|---|---|---|
+| Original | 65 | 0.9938 | 0.9584 |
+| Without follow up counts and flags | 53 | 0.9550 | 0.8866 |
+| **Detection only, used on the cards** | **47** | **0.9455** | **0.8722** |
+| Also without 18 more columns | 29 | 0.9266 | 0.8590 |
+
+The original score is higher because it can see how much work people already put into a target, and known planets get more work. The detection only score is made without follow up columns.
+
+### A known limit of the detection only score
+
+These 18 columns stay in the 47 features, although later data may have improved them. 83 percent of the labelled rows were updated more than 30 days after the first alert.
+
+| Columns | Why they may carry later knowledge |
+|---|---|
+| Errors on duration, depth (two columns), radius and TESS magnitude | they can shrink when more data arrives |
+| Errors on star distance, temperature, gravity, radius and mass | they can shrink when the star is studied again |
+| Planet SNR and its log | they grow with more TESS data |
+| Depth over SNR and depth times SNR | they are made from Planet SNR |
+| Depth, duration and radius over their errors | they grow when the errors shrink |
+| Planet number | it rises when more planets are found around the star |
+
+## Case studies
+
+These are examples and not a measure of accuracy. Nobody knows the true gas amounts of these planets. The known temperature is a check, and the model fails it.
+
+| Planet | Planet score | Detection only | Predicted temperature | Known temperature | Oddness (flag above 5.92) |
+|---|---|---|---|---|---|
+| WASP-39 b | 0.977 | 0.843 | 705 ± 126 K | 1166 K | 8.26, odd |
+| K2-18 b | 0.932 | 0.908 | 1522 ± 138 K | 284 K | 5.20, normal |
+| HD 189733 b | 0.949 | 0.939 | 596 ± 259 K | 1209 K | 4.20, normal |
+| HD 209458 b | 0.973 | 0.864 | 556 ± 280 K | 1459 K | 3.95, normal |
+
+Over all 27 real planets with enough data the middle temperature error is 387 K, and only 2 are inside their 68 percent bar. On simulated planets the same model is right most of the time. This gap between simulated and real spectra is what Extension 3 is for. Please do not use the gas numbers of real planets as measurements yet.
+
+## Extensions 1 and 3
+
+Not in the repo yet. The cards and figures say so. `pipeline/INTERFACES.md` lists the files we need.

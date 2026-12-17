@@ -1,6 +1,6 @@
 {
   "planet": "HD 209458 b",
-  "composition_model": "13b928fd2ff48f463d9a7c6519408aa4",
+  "composition_model": "6ead76c0c7991d58128abe31307805c8",
   "detection": {
     "status": "ok",
     "probability": 0.9732,
@@ -26,28 +26,28 @@
     "note": "before domain adaptation",
     "values": {
       "planet_temp": {
-        "mean": 655.348,
-        "sigma": 116.446
+        "mean": 555.703,
+        "sigma": 280.438
       },
       "log_H2O": {
-        "mean": -3.029,
-        "sigma": 0.324
+        "mean": -3.94,
+        "sigma": 0.327
       },
       "log_CO2": {
-        "mean": -5.879,
-        "sigma": 0.468
+        "mean": -6.101,
+        "sigma": 0.565
       },
       "log_CO": {
-        "mean": -5.069,
-        "sigma": 0.684
+        "mean": -4.436,
+        "sigma": 0.711
       },
       "log_CH4": {
-        "mean": -8.171,
-        "sigma": 0.719
+        "mean": -9.057,
+        "sigma": 1.074
       },
       "log_NH3": {
-        "mean": -6.928,
-        "sigma": 1.072
+        "mean": -7.909,
+        "sigma": 0.983
       }
     }
   },

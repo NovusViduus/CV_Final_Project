@@ -1,6 +1,6 @@
 {
   "planet": "WASP-39 b",
-  "composition_model": "13b928fd2ff48f463d9a7c6519408aa4",
+  "composition_model": "6ead76c0c7991d58128abe31307805c8",
   "detection": {
     "status": "ok",
     "probability": 0.9771,
@@ -26,28 +26,28 @@
     "note": "before domain adaptation",
     "values": {
       "planet_temp": {
-        "mean": 735.8,
-        "sigma": 85.878
+        "mean": 705.057,
+        "sigma": 126.108
       },
       "log_H2O": {
-        "mean": -3.56,
-        "sigma": 0.327
+        "mean": -4.17,
+        "sigma": 0.253
       },
       "log_CO2": {
-        "mean": -4.494,
-        "sigma": 0.382
+        "mean": -5.001,
+        "sigma": 0.291
       },
       "log_CO": {
-        "mean": -4.369,
-        "sigma": 0.836
+        "mean": -4.067,
+        "sigma": 0.555
       },
       "log_CH4": {
-        "mean": -7.448,
-        "sigma": 0.782
+        "mean": -8.752,
+        "sigma": 0.818
       },
       "log_NH3": {
-        "mean": -7.712,
-        "sigma": 0.746
+        "mean": -8.63,
+        "sigma": 0.621
       }
     }
   },

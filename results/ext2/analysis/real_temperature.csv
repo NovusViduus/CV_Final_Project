@@ -1,0 +1,28 @@
+planet,instrument,coverage,planet_temp_mean,planet_temp_sigma,known,error,inside_1_sigma
+HATS-6 b,Near Infrared Spectrograph (NIRSpec) - PRISM,0.923,597.710,74.824,712.800,-115.090,False
+TOI-5205 b,Near Infrared Spectrograph (NIRSpec) - PRISM,0.904,1281.519,631.539,737.000,544.519,True
+WASP-39 b,Near Infrared Spectrograph (NIRSpec) - PRISM,0.904,779.438,128.102,1166.000,-386.562,False
+Kepler-51 d,Near Infrared Spectrograph (NIRSpec) - PRISM,0.885,288.838,56.861,381.000,-92.162,False
+TOI-3235 b,Near Infrared Spectrograph (NIRSpec) - PRISM,0.885,747.869,29.352,604.000,143.869,False
+TRAPPIST-1 e,Near Infrared Spectrograph (NIRSpec) - PRISM,0.885,213.812,16.089,249.700,-35.888,False
+TRAPPIST-1 d,Near Infrared Spectrograph (NIRSpec) - PRISM,0.865,226.154,32.843,286.200,-60.046,False
+TRAPPIST-1 b,Near Infrared Spectrograph (NIRSpec) - PRISM,0.846,269.180,28.595,397.600,-128.420,False
+TRAPPIST-1 c,Near Infrared Spectrograph (NIRSpec) - PRISM,0.846,252.742,21.365,339.700,-86.958,False
+LP 791-18 c,Near Infrared Spectrograph (NIRSpec) - PRISM,0.769,244.440,23.736,324.400,-79.960,False
+GJ 3090 b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.519,1502.136,167.445,723.000,779.136,False
+GJ 9827 d,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.519,1361.344,141.348,675.000,686.344,False
+HAT-P-12 b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.519,406.850,32.034,963.000,-556.150,False
+HAT-P-18 b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.519,455.410,35.914,841.000,-385.590,False
+HD 189733 b,Near Infrared Camera (NIRCam),0.519,595.638,259.452,1209.000,-613.362,False
+HD 209458 b,Near Infrared Camera (NIRCam),0.519,499.924,177.691,1459.000,-959.076,False
+WASP-52 b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.519,746.915,35.980,1315.000,-568.085,False
+WASP-96 b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.519,1188.979,104.514,1285.000,-96.021,True
+GJ 357 b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.500,1063.572,146.324,518.000,545.572,False
+HAT-P-14 b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.500,7870.217,1234.578,1624.000,6246.217,False
+K2-18 b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.500,1521.673,138.083,284.000,1237.673,False
+TOI-270 d,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.500,550.343,24.574,383.000,167.343,False
+LTT 3780 c,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.500,2240.984,216.231,359.000,1881.984,False
+TRAPPIST-1 f,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.500,370.354,50.646,217.700,152.654,False
+WASP-166 b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.500,1527.356,53.840,1270.000,257.356,False
+WASP-17 b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.500,1051.677,118.161,1755.000,-703.323,False
+WASP-94 A b,Near Infrared Imager and Slitless Spectrograph (NIRISS),0.500,653.506,31.569,1604.000,-950.494,False
