@@ -4,10 +4,12 @@ Pick the best model on the val split, then score every model on the test split.
     python -m ext2_composition.evaluate
 
 The test planets get one fixed noise draw, so the numbers are the same on every run.
-Nothing is chosen with the test split.
+Nothing is chosen with the test split. It is scored once: results/ext2/test_run.json records when,
+and with which weights. After that the script stops, unless you add --again to repeat the numbers.
 """
 
 import argparse
+import datetime
 import json
 import shutil
 from itertools import pairwise
@@ -19,12 +21,14 @@ import pandas as pd
 from spectra_loader import feature_snr, load_abc, load_real
 
 from .data import TARGETS
-from .predict import CompositionModel
+from .predict import CompositionModel, file_id
 from .train import RUNS
 
 OUT = Path("results/ext2")
 TEST_NOISE_SEED = 2024
 MAIN_MODELS = ("mlp", "cnn", "vit", "cnn_v2", "vit_v2")  # ablation runs are not candidates
+# the final CNN without facts, or with only the shape, shows where the temperature comes from
+TEST_MODELS = (*MAIN_MODELS, "cnn_v2_no_facts", "cnn_v2_shape_only")
 SNR_EDGES = (0, 1, 2, 3, 5, 10, np.inf)
 
 
@@ -98,16 +102,35 @@ def choose_best():
     return best, list(runs)
 
 
+def log_test_run(path, best, runs):
+    """Add one line about this test run: when, which models and which weights."""
+    log = json.loads(path.read_text()) if path.exists() else []
+    log.append(
+        dict(
+            time=datetime.datetime.now().isoformat(timespec="seconds"),
+            best_on_val=best,
+            weights={r: file_id(RUNS / r) for r in runs},
+        )
+    )
+    path.write_text(json.dumps(log, indent=2) + "\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Score the models")
     ap.add_argument(
         "--choose-only", action="store_true", help="pick the best on val, skip the test"
     )
+    ap.add_argument("--again", action="store_true", help="repeat a test run that was already done")
     args = ap.parse_args()
+    record = OUT / "test_run.json"
+    if record.exists() and not (args.again or args.choose_only):
+        raise SystemExit("the test set was already scored, see " + str(record))
     best, runs = choose_best()
     if args.choose_only:
         return
+    runs = [r for r in TEST_MODELS if r in runs]
     OUT.mkdir(parents=True, exist_ok=True)
+    log_test_run(record, best, runs)
     test, depth = noisy_test()
     train_y = load_abc("data/shared").subset("train").targets[TARGETS].to_numpy(float)
     y = test.targets[TARGETS].to_numpy(float)

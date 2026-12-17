@@ -97,3 +97,28 @@ def test_every_screen_job_is_valid(kind):
         input_sizes(cfg.get("features", ()))
         n_channels(cfg.get("images", ["gasf"]))
     assert len(TARGETS) == 6
+
+
+def test_best_image_version_comes_from_val(tmp_path, monkeypatch):
+    from ext2_composition.analysis import screen
+
+    names = [" + ".join(k) for k in IMAGE_SETS]
+    loss = np.arange(len(names), dtype=float)
+    loss[6] = -1
+    table = pd.DataFrame(dict(version=names, val_nll_gases=loss))
+    monkeypatch.setattr(screen, "OUT", tmp_path)
+    table.to_csv(tmp_path / "screen_images.csv", index=False)
+    assert screen.best_images() == IMAGE_SETS[6]
+    table[:3].to_csv(tmp_path / "screen_images.csv", index=False)
+    with pytest.raises(SystemExit):
+        screen.best_images()
+
+
+def test_ablation_covers_every_trained_run():
+    from conftest import ROOT
+
+    from ext2_composition.analysis.ablation import STEPS
+
+    script = (ROOT / "ext2_composition" / "train_all.sh").read_text()
+    names = [line.split("--name ")[1] for line in script.splitlines() if "--name " in line]
+    assert set(names) == set(STEPS)

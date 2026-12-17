@@ -1,5 +1,6 @@
 """The API for teammates, the metrics and physics sanity checks."""
 
+import json
 import time
 
 import numpy as np
@@ -10,7 +11,8 @@ from conftest import ROOT, tiny_model
 
 from ext2_composition.data import TARGETS
 from ext2_composition.evaluate import evaluate_split, scores
-from ext2_composition.predict import CompositionModel
+from ext2_composition.predict import CompositionModel, file_id
+from ext2_composition.train import VAL_NOISE_SEED
 from spectra_loader import load_abc
 
 
@@ -154,14 +156,35 @@ def test_flat_spectrum_is_not_confident(best_model, best_config):
 # regression ----------------------------------------------------------------------------------
 @pytest.mark.slow
 def test_saved_model_still_gives_the_saved_scores(best_model, best_config):
-    from ext2_composition.evaluate import noisy_test
+    """Uses val on purpose. The test split is scored once, by evaluate.py, and never by a test."""
+    path = ROOT / "results" / "ext2" / "analysis" / "ablation.csv"
+    if not path.exists():
+        pytest.skip("run ext2_composition.analysis.ablation first")
+    val = load_abc(ROOT / "data" / "shared").subset("val")
+    depth = val.spectra + np.random.default_rng(VAL_NOISE_SEED).normal(0, val.noise)
+    new = evaluate_split("now", best_model, val, depth).query("metric == 'r2'")
+    old = pd.read_csv(path).set_index("run").loc[best_config["name"]]
+    for target, value in zip(new.target, new.value):
+        assert value == pytest.approx(old[f"r2_{target}"], abs=0.005), target
 
-    path = ROOT / "results" / "ext2" / "metrics.csv"
+
+def test_saved_test_scores_belong_to_the_best_model():
+    """The test split was scored one time, and the winner there is the model we ship."""
+    path = ROOT / "results" / "ext2" / "test_run.json"
     if not path.exists():
         pytest.skip("run ext2_composition.evaluate first")
-    test, depth = noisy_test()
-    new = evaluate_split("now", best_model, test, depth).query("metric == 'rmse'")
-    old = pd.read_csv(path).query("metric == 'rmse' and model == @best_config['name']")
-    old = old.set_index("target")["value"]
-    for gas, value in zip(new.target, new.value):
-        assert value == pytest.approx(old[gas], rel=0.01), gas
+    runs = json.loads(path.read_text())
+    assert len(runs) == 1
+    assert runs[0]["weights"][runs[0]["best_on_val"]] == file_id(
+        ROOT / "ext2_composition/runs/best"
+    )
+
+
+def test_second_test_run_is_refused(tmp_path, monkeypatch):
+    from ext2_composition import evaluate
+
+    (tmp_path / "test_run.json").write_text("[]")
+    monkeypatch.setattr(evaluate, "OUT", tmp_path)
+    monkeypatch.setattr("sys.argv", ["evaluate"])
+    with pytest.raises(SystemExit, match="already scored"):
+        evaluate.main()

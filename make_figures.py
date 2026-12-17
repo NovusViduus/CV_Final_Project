@@ -541,7 +541,8 @@ def fig_flow():
     save(fig, "fig_pipeline_flow")
 
 
-def fig_card(name):
+def fig_card(name, keep=None):
+    """One planet from detection score to gases to oddness. `keep` can replace save()."""
     from pipeline.extensions import slug
     from spectra_loader import load_real
 
@@ -611,7 +612,7 @@ def fig_card(name):
         xlabel="log10 of the gas amount", title="Gases, before domain adaptation", ylim=(-0.6, 4.6)
     )
     title(fig, f"Case study: {name}")
-    save(fig, f"fig_pipeline_card_{slug(name)}")
+    (keep or save)(fig, f"fig_pipeline_card_{slug(name)}")
 
 
 def fig_cards():

@@ -91,7 +91,8 @@ def fit(cfg, splits, out=None, quiet=False):
     sched = torch.optim.lr_scheduler.LambdaLR(
         opt, lambda i: min((i + 1) / 500, 0.5 * (1 + np.cos(np.pi * min(i / steps, 1))))
     )
-    best, bad, history, chosen, t0 = np.inf, 0, [], {}, time.time()
+    # monotonic time stands still while a laptop sleeps, so sleep does not use up the time limit
+    best, bad, history, chosen, t0 = np.inf, 0, [], {}, time.monotonic()
     for epoch in range(1, cfg["epochs"] + 1):
         model.train()
         total = torch.zeros((), device=device)
@@ -106,7 +107,7 @@ def fit(cfg, splits, out=None, quiet=False):
             total += loss.detach() * len(idx)
         full, part = (split_loss(model, splits[k], cfg) for k in ("val", "val_partial"))
         score = float(full.mean() + part.mean()) / 2  # full and partial spectra count equally
-        minutes = (time.time() - t0) / 60
+        minutes = (time.monotonic() - t0) / 60
         history.append(
             dict(
                 epoch=epoch,
