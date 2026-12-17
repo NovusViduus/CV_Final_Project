@@ -4,7 +4,7 @@
 
 Graeme Huntley, Shreya Sundaram, Jayasimha Shivanna and Wenqi Hao
 
-Our earlier project used Kepler and TESS data to ask whether a dip in starlight came from a planet. This time we wanted to see what we could learn about the planet’s atmosphere. We compared a model that reads a transit spectrum in wavelength order with one that reads it as an image. We also tested whether a correction learned on simulations helps with real telescope observations and whether we can flag unusual spectra.
+Our earlier project used Kepler and TESS data to ask whether a dip in starlight came from a planet. This time we wanted to see what we could learn about the planet’s atmosphere. We extracted spectra from simulated detector frames. We compared a model that reads a transit spectrum in wavelength order with one that reads it as an image. We also tested whether a correction learned on simulations helps with real telescope observations and whether we can flag unusual spectra.
 
 ## Run the four examples
 
@@ -23,6 +23,14 @@ A GitHub clone already has the inputs. In the code ZIP, `fetch_data.py` download
 To run one planet, use `python -m pipeline.run --planet "WASP-39 b"`. Open the text or JSON files in [results/pipeline/cards](results/pipeline/cards). The cards use saved catalog scores and trained models. You don’t need to train anything to see the results.
 
 For WASP-39 b the model estimates 705 K before correction and 716 K after it. The catalog gives 1,166 K. We can check temperature against the catalog, but the archive doesn’t give us the true gas abundances. Treat those predictions as examples.
+
+## Run the detector experiment
+
+Run `python -m ext1_ariel.demo` to make 40 simulated planets locally. This takes a few minutes on a CPU. The program generates the detector frames one planet at a time, fits transit depths at 283 wavelengths and saves six test spectra. Each one fills 34 of the 52 bins that the composition model and the anomaly detector read. The files go in `results/ariel_simulation/`.
+
+In a GitHub clone you can skip the simulation and run `python -m ext1_ariel.demo --cards-only` to see the six saved examples. The Gradescope ZIP leaves out the spectra, so run the full demo there first. The synthetic frames have known depths but no gas labels. The estimates on those cards only check that the models can read the spectra.
+
+Jayasimha’s [Kaggle notebook and instructions](ext1_ariel/README.md) use the separate [Ariel Data Challenge 2025](https://www.kaggle.com/competitions/ariel-data-challenge-2025) data. We haven’t scored that dataset. If you have an exported file such as `results/ext1/spectra/123456.npz`, run `python -m pipeline.run --planet 123456` with its actual ID.
 
 ## Reproduce the results
 
@@ -47,5 +55,3 @@ See [the results](results/SUMMARY.md), [detection](detection/README.md), [atmosp
 - [Kepler and TESS catalogs](https://github.com/NovusViduus/CV_Final_Project/tree/cbb6cdce7d06620d1688f778e0a1f3b2fe662576/detection/data)
 - [ABC Level 2](https://zenodo.org/records/6770103), Changeat and Yip, CC BY 4.0, and the [NASA Exoplanet Archive Atmospheric Spectroscopy Table](https://doi.org/10.26133/NEA36)
 - [Demo examples](https://github.com/NovusViduus/CV_Final_Project/tree/main/presentation/samples) and [project code](https://github.com/NovusViduus/CV_Final_Project)
-
-The demo uses published spectra from the NASA archive. [Raw detector data](pipeline/INTERFACES.md) are a separate input. The repository has the reader for those files. It doesn’t include the extraction program or its results. The 34-bin experiment hides wavelengths in simulated spectra.

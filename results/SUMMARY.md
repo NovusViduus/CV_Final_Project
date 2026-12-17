@@ -114,4 +114,15 @@ We added one of four changes to 3,848 of 7,695 test spectra with feature signal-
 
 ## Raw detector frames
 
-The reader accepts [extracted spectra](../pipeline/INTERFACES.md). No raw frame extraction results were supplied. The 34-bin validation scores above use masked simulations.
+We ran the full extraction code on 40 locally generated planets with the same file structure as the Ariel challenge. We used 28 for training, six for validation and six for testing. The [scores](ariel_simulation/metrics.csv) measure recovery of the known synthetic depths. They do not measure accuracy on the Kaggle dataset.
+
+| Fit | Median absolute error, AIRS (ppm) | Median absolute error, FGS1 (ppm) |
+|---|---:|---:|
+| Plain transit fit | 1500.7 | 497.3 |
+| Fit with jitter correction | 1651.6 | 465.0 |
+| PCA on the plain fit | 86.1 | 177.7 |
+| PCA with CNN correction | 87.8 | 176.5 |
+
+Validation selected the plain fit as the input for three principal components and the CNN as the final estimator. PCA alone had slightly lower AIRS error on the test set. The nominal 68% interval of the CNN covered only 45.7% of the test AIRS depths. The simulation uses the same transit function as the fit, so this is a controlled check of the implementation. No gas abundance labels were simulated.
+
+The six exported spectra all filled 34 bins. The composition and anomaly models ran on each. The main bands of CO and CO2 fall outside this wavelength range, so the cards omit those estimates. The JWST correction is only for archive spectra.
