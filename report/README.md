@@ -1,14 +1,45 @@
-# Assembling the CS 5330 report
+# CS 5330 report files
 
-`main.tex` is a blank IEEE conference template. Each author writes their own text and captions.
+Write the paper in `main.tex`. This folder works on its own in Overleaf. Select `main.tex` as the main document and use pdfLaTeX. The plots, editable tables and bibliography are included. `results.tex` builds a separate one-page reference sheet for the team.
 
-1. Replace the title and confirm author order. Fill the shared sections once. For each extension, paste the author's methods and results beneath the matching headings or save the fragments beside `main.tex` and uncomment their `\input` lines. Fragments should omit the document preamble and subsection heading.
-2. Read, discuss and cite at least three relevant peer-reviewed papers. Use `\cite{abc}` or another matching key and uncomment both bibliography lines. Add any other sources to `references.bib`. The starter entries link to [the ABC database paper](https://academic.oup.com/rasti/article/2/1/45/6998590), [SimGAN](https://openaccess.thecvf.com/content_cvpr_2017/papers/Shrivastava_Learning_From_Simulated_CVPR_2017_paper.pdf) and [SimCLR](https://proceedings.mlr.press/v119/chen20j.html).
-3. To include the transfer plot, uncomment the figure block, replace its caption and refer to it with `Fig.~\ref{fig:transfer}`. For a two-column plot use `figure*` in both environment tags.
-4. From this directory, run `latexmk -pdf -halt-on-error -outdir=../results/report main.tex` with IEEEtran and BibTeX installed. Inspect `../results/report/main.pdf` for missing citations, unreadable labels and empty sections. Keep the abstract at most 200 words and the entire report at most eight pages, including figures and references.
+For a local build with TeX Live and IEEEtran, run these commands in this folder.
 
-## Before submitting to Gradescope
+```bash
+latexmk -pdf -halt-on-error -outdir=build main.tex
+latexmk -pdf -halt-on-error -outdir=build results.tex
+```
 
-- Build the final PDF from the team-authored text. Check the title, names, abstract length, references, axis labels, captions and page count.
-- Use the original December check-in description in the team README. Add the four names, dataset and demo links and commands for all four extensions. The [Extension 3 guide](../sim2real/README.md) describes only Graeme's implementation.
-- Upload the report, source and README. Leave datasets, video, virtual environments, caches and the old project archive out. Add all four group members to the submission.
+## What to write
+
+- Keep the abstract within 200 words and the whole paper within eight pages, including figures and references.
+- Introduce the transit task and explain how spectra become images. Each person writes the methods and results for their part. Describe the split by star system only once.
+- Give the data source, units, masks and comparison groups for each experiment. Raw detector extraction needs its own evidence. The 34-bin validation check only tests what happens when we hide wavelengths.
+- Explain what the results support and what remains uncertain. The four planet examples use the smallest median error to break coverage ties. The 27-planet temperature comparison uses the first observation in archive order. The 17 held-out JWST observations are a third group.
+- Check every caption, number and name. Use your own prose throughout. Replace the preview command `\nocite` with citations to papers you actually discuss.
+
+## Papers to read
+
+| BibTeX key | Published paper | What to compare with our work |
+|---|---|---|
+| `abc` | [Changeat and Yip, RAS Techniques and Instruments, 2023](https://doi.org/10.1093/rasti/rzad001) | The ABC generation process, simulated labels and quoted uncertainties. |
+| `yip2021` | [Yip et al., The Astronomical Journal, 2021](https://doi.org/10.3847/1538-3881/ac1744) | Their wavelength sensitivity analysis and our bin permutation experiment. |
+| `simgan` | [Shrivastava et al., CVPR, 2017](https://openaccess.thecvf.com/content_cvpr_2017/papers/Shrivastava_Learning_From_Simulated_CVPR_2017_paper.pdf) | How the refiner stays close to its input. Our generator works on one-dimensional spectra. The reverse correction is a separate regression. |
+| `simclr` | [Chen et al., ICML, 2020](https://proceedings.mlr.press/v119/chen20j.html) | How to construct positive pairs for contrastive learning. Which changes to a spectrum should preserve its identity? |
+| `roman2026` | [Roman et al., The Astrophysical Journal, 2026](https://doi.org/10.3847/1538-4357/ae8f49) | Their carbon dioxide criterion differs from our four artificial perturbations. The tasks have different definitions of an anomaly. |
+
+Cite and discuss at least three peer-reviewed papers. The numerical results in the tables come from the team project. A performance comparison with another study needs compatible data, splits and metrics.
+
+## Table and figure sources
+
+| Item | Source in the project |
+|---|---|
+| Gas estimates | `results/checks/gas_r2.csv` and `results/ext2/metrics.csv` |
+| Simulated coverage | `results/ext2/analysis/ariel_mask_cnn_v2.csv` |
+| Matching | `sim2real/reference/metrics-5330.json` through `metrics-5332.json` |
+| Correction | `python -m sim2real.calibrate` and `results/checks/temperatures.csv` |
+| JWST predictions | `results/ext3/jwst_comparison.csv` |
+| Anomalies | `results/checks/injections.csv` |
+| Spectrum and temperature plots | `python -m presentation.poster_figures` |
+| Detection | `detection/metrics/kepler_cv_metrics.csv` and `results/pipeline/detection_metrics.csv` |
+
+Before submission, use the December check-in paragraph in the project README. Add any demo video URL. Submit the team’s final paper, code and README and select all four authors in Gradescope. Exclude datasets, videos and the old project archive.

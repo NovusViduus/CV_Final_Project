@@ -1,58 +1,68 @@
-% CS 5330 assembly template. See README.md before compiling the final paper.
+% The team writes each section here. See README.md for sources and build commands.
 \documentclass[conference]{IEEEtran}
-\usepackage{amsmath,graphicx,cite}
-
-\title{[Team project title]}
-\author{\IEEEauthorblockN{Graeme Huntley, Shreya Sundaram, Jayasimha Shivanna, and Wenqi Hao}}
-
+\usepackage{amsmath,graphicx,cite,booktabs}
+\input{tables}
+\title{Reading Exoplanet Atmospheres\\from Transit Spectra}
+\author{\IEEEauthorblockN{Graeme Huntley, Shreya Sundaram, Jayasimha Shivanna, and Wenqi Hao}
+\IEEEauthorblockA{Northeastern University}}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-% In 200 words or fewer, what was the task, method, main result and limitation?
+% Write this last. Limit the abstract to 200 words.
 \end{abstract}
 
 \section{Introduction}
-% What problem connects the four extensions? Explain the inputs and outputs.
+% What did the Kepler and TESS detection project leave unanswered?
+% Which quantities are known on the ABC simulations and on the archive data?
 
 \section{Related Work}
-% Describe at least three peer-reviewed papers and how each relates to this work.
-% Example citation keys in references.bib: abc, simgan, simclr.
+% Discuss at least three papers. Use \cite{abc}, \cite{yip2021}, \cite{simgan},
+% \cite{simclr} or \cite{roman2026} where relevant. Check the papers first.
 
 \section{Methods}
-% Explain the shared data, split, preprocessing and pipeline connections once.
-% Each author should include settings, losses and citations needed for replication.
+% State the 52-bin grid, noise model, masks, star splits and target units.
 \subsection{Spectrum Extraction}
-% \input{jayasimha-methods}
+% Jayasimha. Describe frame calibration and extraction only after confirming the run.
 \subsection{Atmospheric Composition}
-% \input{shreya-methods}
+% Shreya. Inputs to the CNN and ViT, MLP baseline and validation selection rule.
 \subsection{Simulation to Reality}
-% \input{graeme-methods}
+% Graeme. Distinguish the forward GAN, contrastive encoder and reverse ridge fit.
 \subsection{Oddball Detection}
-% \input{wenqi-methods}
+% Wenqi. State the signal cut, injected changes and validation threshold.
 
 \section{Experiments and Results}
-% Give test counts, metrics with units and baselines. Compare to prior work where possible.
+% Refer to tables and figures with \ref. Remove unused figures before submission.
 \subsection{Spectrum Extraction}
-% \input{jayasimha-results}
+% Use extraction metrics from Jayasimha here. The masked ABC test belongs below.
 \subsection{Atmospheric Composition}
-% \input{shreya-results}
+% Compare models on the 13,142 held-out spectra and discuss the 34-bin validation check.
+\begin{table}[!ht]
+\caption{Test $R^2$ for log abundance on 13,142 simulations and CNN root mean square error in dex.}
+\label{tab:gases}
+\centering\footnotesize\gasdata
+\end{table}
 \subsection{Simulation to Reality}
-% Distinguish tests with known simulated labels from evidence on real observations.
-% \input{graeme-results}
-% \begin{figure}[t]
-%   \centering
-%   \includegraphics[width=\linewidth]{../sim2real/figures/before_after.pdf}
-%   \caption{[Identify the spectra, axes, units and meaning of each curve.]}
-%   \label{fig:transfer}
-% \end{figure}
+% Separate reconstruction, matching, and the archive temperature check.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/diagnostics.pdf}
+\caption{Spectral roughness and first-choice matches for seed 5330. The two matching tasks have different candidate pools.}
+\label{fig:matches}
+\end{figure}
+\begin{table}[!ht]
+\caption{Correction on 13,757 validation simulations and a separate catalog check on 27 planets.}
+\label{tab:transfer}
+\centering\footnotesize\transferdata
+\end{table}
 \subsection{Oddball Detection}
-% \input{wenqi-results}
+% Report AUC and recall at the same validation threshold. Explain false alarms.
 
 \section{Discussion and Summary}
-% What worked, where did it fail and which conclusions do the experiments support?
+% Which conclusions depend on simulated labels? What evidence would test the real gas estimates?
 
-% Enable these two lines after inserting the first \cite{...} in the paper.
-% \bibliographystyle{IEEEtran}
-% \bibliography{references}
+% Remove this preview line after adding your own in-text citations.
+\nocite{abc,yip2021,simgan,simclr,roman2026}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
 \end{document}
