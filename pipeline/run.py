@@ -193,11 +193,17 @@ def show(card):
     )
     c, o = card["composition"], card["oddness"]
     if c["status"] == "ok":
-        lines.append(f"Composition  ({c['note']}, gases are log10 of the amount)")
-        lines += [
-            f"               {LABELS[t]:18s} {v['mean']:8.2f} +/- {v['sigma']:.2f}"
-            for t, v in c["values"].items()
-        ]
+        lines.append("Composition  Model estimates only. Gas abundances are in log10 units.")
+        # Use the same order in both columns even if a saved card was sorted by key.
+        adapted = card["extension_3"]
+        passes = [c, adapted] if adapted["status"] == "ok" else [c]
+        lines.append(" " * 33 + "".join(f"{p['note']:>27}" for p in passes))
+        for t in TARGETS:
+            estimates = []
+            for p in passes:
+                v = p["values"][t]
+                estimates.append(f"{v['mean']:.2f} +/- {v['sigma']:.2f}")
+            lines.append(f"               {LABELS[t]:18s}" + "".join(f"{v:>27}" for v in estimates))
         if card["known_temperature_K"]:
             lines.append(
                 f"               known temperature {card['known_temperature_K']:9.0f}"
@@ -210,10 +216,13 @@ def show(card):
         )
     else:
         lines.append(f"Composition  {c['status']}")
-    lines += [
-        f"Extension 1  {card['extension_1']['status']}",
-        f"Extension 3  {card['extension_3']['status']}",
-    ]
+    extraction = card["extension_1"]
+    if extraction["status"] == "ok":
+        lines.append(f"Raw frames   {extraction['bins']} bins, shown separately from NASA data")
+    else:
+        lines.append("Raw frames   No extraction file for this planet.")
+    if c["status"] == "ok" and card["extension_3"]["status"] != "ok":
+        lines.append(f"Adaptation   {card['extension_3']['status']}")
     return "\n".join(lines)
 
 

@@ -3,15 +3,15 @@ Detection    TOI 5972.01, held out scores
                original score       0.973
                detection only       0.864  (without follow up columns)
 Spectrum     Near Infrared Camera (NIRCam), 52% of the bins
-Composition  (before domain adaptation, gases are log10 of the amount)
-               temperature (K)      555.70 +/- 280.44
-               water                 -3.94 +/- 0.33
-               carbon dioxide        -6.10 +/- 0.56
-               carbon monoxide       -4.44 +/- 0.71
-               methane               -9.06 +/- 1.07
-               ammonia               -7.91 +/- 0.98
+Composition  Model estimates only. Gas abundances are in log10 units.
+                                    before domain adaptation    after domain adaptation
+               temperature (K)             555.70 +/- 280.44          563.14 +/- 285.89
+               water                          -3.94 +/- 0.33             -3.95 +/- 0.32
+               carbon dioxide                 -6.10 +/- 0.56             -6.15 +/- 0.56
+               carbon monoxide                -4.44 +/- 0.71             -4.38 +/- 0.70
+               methane                        -9.06 +/- 1.07             -9.07 +/- 1.07
+               ammonia                        -7.91 +/- 0.98             -7.94 +/- 0.97
                known temperature      1459        (NASA table, a check on the model)
                inside training range
 Oddness      3.95 (flag above 5.92): normal
-Extension 1  Extension 1 (spectrum from raw frames) is not available yet for HD 209458 b: no file results/ext1/spectra/HD_209458_b.npz
-Extension 3  Extension 3 (simulation to reality) is not available yet: no function adapt in ext3_domain
+Raw frames   No extraction file for this planet.

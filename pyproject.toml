@@ -1,6 +1,6 @@
 [tool.pytest.ini_options]
 pythonpath = [".", "tests"]
-testpaths = ["tests"]
+testpaths = ["tests", "sim2real/tests"]
 markers = ["slow: needs the real data or a long run"]
 
 [tool.black]
