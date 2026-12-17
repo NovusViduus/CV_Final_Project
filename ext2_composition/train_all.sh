@@ -25,10 +25,10 @@ train --model cnn --epochs 40 --features snr --name cnn_snr
 train --model cnn --epochs 40 --features snr --ariel-share 0.2 --name cnn_snr_ext1
 train --model vit --epochs 18 --lr 5e-4 --images $IMAGES --name vit_image
 
-# final models
-train --model cnn --epochs 80 --features snr --ariel-share 0.2 --name cnn_v2
+# final models. The long runs use their full schedule: stopping early made the CNN worse on val
+train --model cnn --epochs 80 --patience 80 --features snr --ariel-share 0.2 --name cnn_v2
 train --model vit --epochs 18 --lr 5e-4 --images $IMAGES --features snr --ariel-share 0.2 --name vit_v2
 
 # the final CNN with less to look at
-train --model cnn --epochs 80 --features snr --ariel-share 0.2 --side scale --name cnn_v2_no_facts
-train --model cnn --epochs 80 --features snr --ariel-share 0.2 --side none --name cnn_v2_shape_only
+train --model cnn --epochs 80 --patience 80 --features snr --ariel-share 0.2 --side scale --name cnn_v2_no_facts
+train --model cnn --epochs 80 --patience 80 --features snr --ariel-share 0.2 --side none --name cnn_v2_shape_only

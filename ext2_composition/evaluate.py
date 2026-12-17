@@ -22,11 +22,13 @@ from spectra_loader import feature_snr, load_abc, load_real
 
 from .data import TARGETS
 from .predict import CompositionModel, file_id
-from .train import RUNS
+from .train import RUNS, load_splits, split_loss
 
 OUT = Path("results/ext2")
+VAL_LOSSES = OUT / "analysis" / "val_losses.csv"
 TEST_NOISE_SEED = 2024
-MAIN_MODELS = ("mlp", "cnn", "vit", "cnn_v2", "vit_v2")  # ablation runs are not candidates
+MAIN_MODELS = ("mlp", "cnn", "vit", "cnn_v2", "vit_v2")  # the models in the report
+CANDIDATES = (*MAIN_MODELS, "cnn_snr", "cnn_snr_ext1", "vit_image")  # all with the full inputs
 # the final CNN without facts, or with only the shape, shows where the temperature comes from
 TEST_MODELS = (*MAIN_MODELS, "cnn_v2_no_facts", "cnn_v2_shape_only")
 SNR_EDGES = (0, 1, 2, 3, 5, 10, np.inf)
@@ -86,20 +88,35 @@ def predict_real(best):
     print(f"\n{len(out)} real spectra of {out.planet.nunique()} planets scored")
 
 
+def val_losses(runs, splits=None):
+    """Loss of each run on val: all six targets, and the five gases only."""
+    splits = splits or load_splits()
+    rows = {}
+    for name in runs:
+        model = CompositionModel.load(RUNS / name, splits["device"])
+        cfg = {"features": [], **model.config}
+        full, part = (split_loss(model.net, splits[k], cfg) for k in ("val", "val_partial"))
+        each = (full + part) / 2
+        rows[name] = dict(val_nll=each.mean(), val_nll_gases=each[1:].mean())
+    return pd.DataFrame(rows).T.rename_axis("run")
+
+
 def choose_best():
-    """Copy the run with the lowest val loss to runs/best. The test split plays no part."""
-    runs = {
-        p.parent.name: json.loads(p.read_text())
-        for p in sorted(RUNS.glob("*/config.json"))
-        if p.parent.name != "best"
-    }
-    val = pd.Series({k: c["val_nll"] for k, c in runs.items()}).sort_values()
+    """Copy the run with the lowest val loss on the five gases to runs/best.
+
+    The gases are our main result. Temperature is left out because the star and planet facts give
+    most of it away. The same loss was used to pick the inputs. The test split plays no part.
+    """
+    runs = [p.parent.name for p in sorted(RUNS.glob("*/config.json")) if p.parent.name != "best"]
+    val = val_losses(runs).sort_values("val_nll_gases")
+    (OUT / "analysis").mkdir(parents=True, exist_ok=True)
+    val.to_csv(VAL_LOSSES, float_format="%.5f")
     print("Val loss (lower is better):\n", val.round(4).to_string())
-    best = val[[m for m in MAIN_MODELS if m in val]].idxmin()
+    best = val.loc[[m for m in CANDIDATES if m in val.index], "val_nll_gases"].idxmin()
     shutil.rmtree(RUNS / "best", ignore_errors=True)
     shutil.copytree(RUNS / best, RUNS / "best")
     print("Best model on val:", best)
-    return best, list(runs)
+    return best, runs
 
 
 def log_test_run(path, best, runs):
@@ -128,7 +145,7 @@ def main():
     best, runs = choose_best()
     if args.choose_only:
         return
-    runs = [r for r in TEST_MODELS if r in runs]
+    runs = [r for r in dict.fromkeys((*TEST_MODELS, best)) if r in runs]
     OUT.mkdir(parents=True, exist_ok=True)
     log_test_run(record, best, runs)
     test, depth = noisy_test()

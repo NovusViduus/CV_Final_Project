@@ -10,7 +10,7 @@ import pandas as pd
 from spectra_loader import load_abc
 
 from ..data import TARGETS, ariel_mask
-from ..evaluate import evaluate_split
+from ..evaluate import evaluate_split, val_losses
 from ..predict import CompositionModel
 from ..train import RUNS, VAL_NOISE_SEED
 from . import OUT
@@ -34,7 +34,7 @@ def main():
     val = load_abc("data/shared").subset("val")
     depth = val.spectra + np.random.default_rng(VAL_NOISE_SEED).normal(0, val.noise)
     ext1 = np.repeat(ariel_mask(val.wl)[None], len(val), 0)
-    rows = []
+    rows, loss = [], val_losses([r for r in STEPS if (RUNS / r / "config.json").exists()])
     for run, step in STEPS.items():
         if not (RUNS / run / "config.json").exists():
             print("skipped, not trained:", run)
@@ -48,7 +48,7 @@ def main():
             {
                 "run": run,
                 "step": step,
-                "val_nll": c["val_nll"],
+                **loss.loc[run],
                 **{f"r2_{t}": full[t] for t in TARGETS},
                 "r2_gases_mean": full[TARGETS[1:]].mean(),
                 "r2_gases_mean_ext1_bins": part[TARGETS[1:]].mean(),

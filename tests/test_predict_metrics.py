@@ -130,26 +130,43 @@ def test_co2_band_raises_co2(best_model):
     assert co2["log_CO2"] > flat["log_CO2"] + 0.5
 
 
-def test_flat_spectrum_is_not_confident(best_model, best_config):
+@pytest.fixture(scope="module")
+def flat_planets(best_model):
+    """Error and sigma on the val planets with the flattest spectra, without star facts."""
+    val = load_abc(ROOT / "data" / "shared").subset("val")
+    k = val.spectra.std(1) / np.median(val.noise, 1) < 1.5
+    val = val.subset(np.flatnonzero(k))
+    assert len(val) > 100
+    depth = val.spectra + np.random.default_rng(VAL_NOISE_SEED).normal(0, val.noise)
+    out = best_model.predict(depth, val.noise)
+    return val.targets[TARGETS].reset_index(drop=True) - out["mean"], out["sigma"]
+
+
+def test_error_bars_are_honest_on_flat_spectra(flat_planets):
+    """About 68 and 95 percent of the true values must be inside the 1 and 1.96 sigma bars."""
+    error, sigma = flat_planets
+    for gas in TARGETS[1:]:
+        assert 0.58 < (error[gas].abs() <= sigma[gas]).mean() < 0.80, gas
+        assert (error[gas].abs() <= 1.96 * sigma[gas]).mean() > 0.88, gas
+
+
+def test_flat_spectrum_is_not_confident(best_model, best_config, flat_planets):
     """
-    A flat noisy spectrum must give low gases and a sigma that is honest about what is left.
+    A perfectly flat noisy spectrum must give low gases and a sigma that is not too small.
 
     The limit on sigma has a physical reason. A planet with a lot of a gas shows its bands, above
-    all carbon dioxide at 4.31 micron. So a flat spectrum does rule out high values, and the true
-    spread that is left is smaller than the full spread. We measure that spread on the flattest
-    training spectra, and the model may not be clearly more certain than that.
+    all carbon dioxide at 4.31 micron. So a flat spectrum does rule out high values, and the
+    flatter it is, the fewer amounts still fit. In the training data the true spread of carbon
+    dioxide falls from 0.76 to 0.46 dex as the limit on signal over noise goes from 1.5 to 1.3. A
+    fixed share of the full spread is therefore the wrong limit. Instead, sigma may not be clearly
+    smaller than the real error of the model on the flattest planets.
     """
     rng = np.random.default_rng(0)
     depth = 0.01 + rng.normal(0, NOISE, (200, 52))
     out = best_model.predict(depth, np.full_like(depth, NOISE))
-    train = load_abc(ROOT / "data" / "shared").subset("train")
-    flat = train.spectra.std(1) / np.median(train.noise, 1) < 1.5
-    assert flat.sum() > 500
-    stats = best_config["scaler"]
+    stats, error = best_config["scaler"], flat_planets[0]
     for gas, average, spread in zip(TARGETS[1:], stats["y_mean"][1:], stats["y_std"][1:]):
-        left = train.targets[gas][flat]
-        assert left.mean() < average and left.std() < spread, f"{gas}: the reason does not hold"
-        assert out["sigma"][gas].median() > 0.8 * left.std(), gas
+        assert out["sigma"][gas].median() > 0.8 * np.sqrt((error[gas] ** 2).mean()), gas
         assert out["mean"][gas].median() < average + 0.25 * spread, gas
 
 
@@ -188,3 +205,13 @@ def test_second_test_run_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr("sys.argv", ["evaluate"])
     with pytest.raises(SystemExit, match="already scored"):
         evaluate.main()
+
+
+def test_best_model_has_the_lowest_gas_loss_on_val(best_config):
+    from ext2_composition.evaluate import CANDIDATES
+
+    path = ROOT / "results" / "ext2" / "analysis" / "val_losses.csv"
+    if not path.exists():
+        pytest.skip("run ext2_composition.evaluate first")
+    loss = pd.read_csv(path).set_index("run")["val_nll_gases"]
+    assert loss[[r for r in CANDIDATES if r in loss]].idxmin() == best_config["name"]
