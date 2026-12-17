@@ -1,0 +1,9 @@
+duration_over_period,Depth (ppm),Planet Radius (R_Earth),Planet SNR,TIC ID,TOI,TFOPWG Disposition,Comments,prob_planet,prob_detection_only,kind,group_size
+0.015559636815866211,1280.5898264574,7.1843682691348,7.3322496,27534138,5993.01,KP,Kepler-450 b,0.9035,0.4376,"Planet, low score",1277
+0.0323035811473015,1576.0776119462,2.95390567350463,34.290123,193641523,824.01,CP,TOI-824b (Burt et al 2020),0.9899,0.8995,"Planet, middle score",1277
+0.018101972236912255,274.0,1.17405,15.0,198390247,1453.02,CP,potential multi,0.9899,0.9579,"Planet, high score",1277
+0.016189371105313297,8350.0,43.1068,137.0,385624852,1041.01,FP,TFOP FP; retired as EB,0.0471,0.0707,Eclipsing binary,74
+0.10884818671085715,2730.0,11.8932,113.0,316402246,1498.01,FP,TFOP FP/NEB,0.041,0.0531,"Blend with a
+nearby binary",302
+0.006492432682228384,2534.0,0.705818,8.0,259962054,203.01,FA,M dwarf; first transit is on/near momentum dump; the transit duration is a bit long for the reported period;,0.0653,0.3365,"Likely instrument
+noise",8
