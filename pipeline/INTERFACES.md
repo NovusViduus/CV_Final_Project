@@ -29,10 +29,10 @@ The width is needed. The single point near 0.7 micron stands alone, so a guessed
 
 **What Extension 2 can and cannot say about these spectra.** They fill about 34 of the 52 bins: 1.95 to 3.9 micron plus one bin near 0.7 micron. The main bands of carbon dioxide (4.31 micron) and carbon monoxide (4.60 micron) are outside that range. We tested this on the validation planets by hiding the same bins.
 
-* Carbon monoxide cannot be measured. Please do not report it from these spectra.
-* Carbon dioxide is only a weak hint. The model can still use the smaller band near 2.7 micron, but the typical error is about 0.9 in log10. Please do not report it as a measurement.
+* Carbon monoxide cannot be measured (R² 0.17). Please do not report it from these spectra.
+* Carbon dioxide is only a weak hint. The model can still use the smaller band near 2.7 micron, but the typical error is about 0.86 in log10 (R² 0.65, against 0.94 with all bins). Please do not report it as a measurement.
 
-These numbers are from the first version of the model. I will update them after the final training.
+The final model saw these same bins during training, which helped: methane (R² 0.93), water (0.77) and ammonia (0.75) work well.
 
 Please also save your scores in `results/ext1/metrics.csv` with the columns `model, target, metric, value`. The report figure then appears by itself.
 

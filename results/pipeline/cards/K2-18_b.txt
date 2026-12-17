@@ -1,0 +1,17 @@
+=== K2-18 b ===
+Detection    TOI 5555.01, held out scores
+               original score       0.932
+               detection only       0.908  (without follow up columns)
+Spectrum     Near Infrared Imager and Slitless Spectrograph (NIRISS), 50% of the bins
+Composition  (before domain adaptation, gases are log10 of the amount)
+               temperature (K)     1521.67 +/- 138.08
+               water                 -6.53 +/- 0.50
+               carbon dioxide        -7.90 +/- 0.60
+               carbon monoxide       -5.46 +/- 0.39
+               methane               -8.10 +/- 0.63
+               ammonia               -7.68 +/- 0.74
+               known temperature       284        (NASA table, a check on the model)
+               inside training range, but fewer than 5 percent of training spectra are this cool
+Oddness      5.2 (flag above 5.92): normal
+Extension 1  Extension 1 (spectrum from raw frames) is not available yet for K2-18 b: no file results/ext1/spectra/K2-18_b.npz
+Extension 3  Extension 3 (simulation to reality) is not available yet: no function adapt in ext3_domain

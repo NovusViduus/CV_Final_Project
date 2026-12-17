@@ -1,0 +1,63 @@
+{
+  "planet": "WASP-39 b",
+  "composition_model": "6ead76c0c7991d58128abe31307805c8",
+  "detection": {
+    "status": "ok",
+    "probability": 0.9771,
+    "probability_detection_only": 0.8429,
+    "catalog": "tess",
+    "id": "TOI 5675.01",
+    "score_type": "held out"
+  },
+  "known_temperature_K": 1166.0,
+  "temperature_note": "inside training range",
+  "spectrum": {
+    "status": "ok",
+    "instrument": "Near Infrared Spectrograph (NIRSpec)",
+    "file": "WASP_39_b_3.11466_5502_6.tbl",
+    "coverage": 0.904,
+    "n_spectra": 28
+  },
+  "extension_1": {
+    "status": "Extension 1 (spectrum from raw frames) is not available yet for WASP-39 b: no file results/ext1/spectra/WASP-39_b.npz"
+  },
+  "composition": {
+    "status": "ok",
+    "note": "before domain adaptation",
+    "values": {
+      "planet_temp": {
+        "mean": 705.057,
+        "sigma": 126.108
+      },
+      "log_H2O": {
+        "mean": -4.17,
+        "sigma": 0.253
+      },
+      "log_CO2": {
+        "mean": -5.001,
+        "sigma": 0.291
+      },
+      "log_CO": {
+        "mean": -4.067,
+        "sigma": 0.555
+      },
+      "log_CH4": {
+        "mean": -8.752,
+        "sigma": 0.818
+      },
+      "log_NH3": {
+        "mean": -8.63,
+        "sigma": 0.621
+      }
+    }
+  },
+  "oddness": {
+    "status": "ok",
+    "score": 8.26,
+    "threshold": 5.92,
+    "flag": true
+  },
+  "extension_3": {
+    "status": "Extension 3 (simulation to reality) is not available yet: no function adapt in ext3_domain"
+  }
+}

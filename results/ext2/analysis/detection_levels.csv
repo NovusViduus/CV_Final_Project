@@ -1,0 +1,16 @@
+target,group,n,seen_above,measured_above
+log_H2O,all planets,13769,-7.0,-5.0
+log_H2O,hardest third of planets,4575,-7.0,-5.0
+log_H2O,easiest third of planets,4590,-7.0,-5.5
+log_CO2,all planets,13769,-8.0,-8.0
+log_CO2,hardest third of planets,4575,-8.0,-8.0
+log_CO2,easiest third of planets,4590,-8.0,-8.0
+log_CO,all planets,13769,-5.0,
+log_CO,hardest third of planets,4575,-5.0,-4.0
+log_CO,easiest third of planets,4590,-5.0,-4.5
+log_CH4,all planets,13769,-7.5,-7.0
+log_CH4,hardest third of planets,4575,-7.5,-7.0
+log_CH4,easiest third of planets,4590,-7.5,-6.5
+log_NH3,all planets,13769,-7.0,-5.5
+log_NH3,hardest third of planets,4575,-7.0,-5.5
+log_NH3,easiest third of planets,4590,-7.0,-6.0

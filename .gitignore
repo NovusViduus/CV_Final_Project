@@ -22,3 +22,11 @@ results/
 detection/saved_model/
 venv/
 *.log
+
+# Extension 2 and pipeline
+data/raw/
+ext2_composition/runs/*
+!ext2_composition/runs/best/
+.coverage
+.pytest_cache/
+.ruff_cache/

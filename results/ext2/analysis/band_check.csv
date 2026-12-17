@@ -1,0 +1,26 @@
+method,target,inside_over_outside,top_bins_micron,top5_in_bands
+correlation,log_H2O,1.706,1.41 2.60 2.18 2.55 2.22,3
+correlation,log_CO2,2.591,4.31 2.71 2.76 2.82 4.60,3
+correlation,log_CO,5.739,4.91 4.60 5.24 2.40 2.36,4
+correlation,log_CH4,1.287,3.30 3.37 3.51 3.44 3.58,4
+correlation,log_NH3,1.991,1.55 0.70 0.95 2.99 0.55,2
+mutual_information,log_H2O,2.307,1.41 2.18 2.60 2.55 2.22,3
+mutual_information,log_CO2,6.150,4.31 2.71 2.82 2.76 4.60,3
+mutual_information,log_CO,9.509,4.91 4.60 2.40 2.87 3.37,3
+mutual_information,log_CH4,1.568,3.37 3.30 3.51 3.44 3.58,4
+mutual_information,log_NH3,2.165,1.55 0.70 0.55 0.95 2.99,2
+permutation_cnn,log_H2O,5.989,1.41 1.71 1.55 1.88 0.70,2
+permutation_cnn,log_CO2,58.359,4.31 0.70 4.60 4.91 0.55,1
+permutation_cnn,log_CO,23.235,4.60 4.91 4.31 0.70 2.40,3
+permutation_cnn,log_CH4,3.678,0.70 3.37 3.30 3.44 1.55,3
+permutation_cnn,log_NH3,2.670,1.55 1.41 0.70 0.95 1.97,2
+integrated_gradients_cnn,log_H2O,2.189,1.41 1.27 0.70 0.95 1.71,1
+integrated_gradients_cnn,log_CO2,4.914,4.31 0.55 0.95 1.27 0.70,1
+integrated_gradients_cnn,log_CO,4.091,4.60 4.91 0.55 0.95 1.55,2
+integrated_gradients_cnn,log_CH4,1.562,0.55 0.70 1.71 0.95 3.30,2
+integrated_gradients_cnn,log_NH3,1.870,1.55 0.95 1.27 0.55 0.70,1
+grad_cam_vit,log_H2O,1.338,2.76 2.82 2.71 2.65 5.60,4
+grad_cam_vit,log_CO2,1.553,5.60 5.24 4.91 4.60 4.03,0
+grad_cam_vit,log_CO,1.712,5.60 5.24 4.91 4.60 3.65,2
+grad_cam_vit,log_CH4,0.493,5.60 5.24 4.91 4.60 0.55,0
+grad_cam_vit,log_NH3,0.599,0.55 0.95 1.16 0.70 5.60,0

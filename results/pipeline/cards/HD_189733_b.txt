@@ -1,0 +1,17 @@
+=== HD 189733 b ===
+Detection    TOI 4470.01, held out scores
+               original score       0.949
+               detection only       0.939  (without follow up columns)
+Spectrum     Near Infrared Camera (NIRCam), 52% of the bins
+Composition  (before domain adaptation, gases are log10 of the amount)
+               temperature (K)      595.64 +/- 259.45
+               water                 -3.85 +/- 0.33
+               carbon dioxide        -5.16 +/- 0.38
+               carbon monoxide       -4.11 +/- 0.72
+               methane               -9.35 +/- 0.82
+               ammonia               -7.81 +/- 0.94
+               known temperature      1209        (NASA table, a check on the model)
+               inside training range
+Oddness      4.2 (flag above 5.92): normal
+Extension 1  Extension 1 (spectrum from raw frames) is not available yet for HD 189733 b: no file results/ext1/spectra/HD_189733_b.npz
+Extension 3  Extension 3 (simulation to reality) is not available yet: no function adapt in ext3_domain

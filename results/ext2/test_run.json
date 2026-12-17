@@ -1,0 +1,15 @@
+[
+  {
+    "time": "2026-12-17T00:45:38",
+    "best_on_val": "cnn_v2",
+    "weights": {
+      "mlp": "55d30566080f5b22493d3781c5db6fe3",
+      "cnn": "13b928fd2ff48f463d9a7c6519408aa4",
+      "vit": "2227024c4b437273df39908ab0077e6e",
+      "cnn_v2": "6ead76c0c7991d58128abe31307805c8",
+      "vit_v2": "4c053746a939a6f7b2a6d7302bc18193",
+      "cnn_v2_no_facts": "7ac392fd5e05795ec78212763655bcbf",
+      "cnn_v2_shape_only": "ec344344aefb0755f7e607a04b3373a2"
+    }
+  }
+]
