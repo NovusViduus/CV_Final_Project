@@ -1,0 +1,115 @@
+{
+  "seed": 5332,
+  "eval_seed": 5330,
+  "steps": 1000,
+  "splits": {
+    "train": {
+      "abc": 64433,
+      "jwst": 147,
+      "hosts": 37
+    },
+    "val": {
+      "abc": 13757,
+      "jwst": 28,
+      "hosts": 6
+    },
+    "test": {
+      "abc": 13126,
+      "jwst": 42,
+      "hosts": 10
+    }
+  },
+  "val": {
+    "roughness_mean": {
+      "clean": 0.689219057559967,
+      "noisy": 0.9027182459831238,
+      "gan": 0.7328740358352661,
+      "jwst": 1.0633790493011475
+    },
+    "roughness_w1": {
+      "clean": 0.3741600491006726,
+      "noisy": 0.16281668303002206,
+      "gan": 0.3305050996132195
+    },
+    "cosine_to_clean": {
+      "noisy": 0.8899437785148621,
+      "gan": 0.8876630663871765
+    },
+    "abc_match_32": {
+      "queries": 896,
+      "chance": 0.03125,
+      "raw": 0.4229910671710968,
+      "encoder": 0.5915178656578064,
+      "combined": 0.5904017686843872
+    },
+    "jwst_archive": {
+      "queries": 22,
+      "planets": 5,
+      "hosts": 4,
+      "chance": 0.18181818181818177,
+      "candidates": [
+        23,
+        23
+      ],
+      "queries_with_other_paper": 13,
+      "raw": 21,
+      "raw_same_paper_hits": 20,
+      "encoder": 19,
+      "encoder_same_paper_hits": 18,
+      "combined": 20,
+      "combined_same_paper_hits": 19
+    },
+    "example": {
+      "abc": "20825",
+      "spec_id": "HAT_P_12_b_3.10993_6155_3.tbl",
+      "planet": "HAT-P-12 b"
+    }
+  },
+  "test": {
+    "roughness_mean": {
+      "clean": 0.6328253149986267,
+      "noisy": 0.8342695832252502,
+      "gan": 0.7252066135406494,
+      "jwst": 0.9467939734458923
+    },
+    "roughness_w1": {
+      "clean": 0.31396862707472234,
+      "noisy": 0.1134537271337606,
+      "gan": 0.22158735447252792
+    },
+    "cosine_to_clean": {
+      "noisy": 0.898732602596283,
+      "gan": 0.8851507306098938
+    },
+    "abc_match_32": {
+      "queries": 1344,
+      "chance": 0.03125,
+      "raw": 0.453125,
+      "encoder": 0.633184552192688,
+      "combined": 0.6316964030265808
+    },
+    "jwst_archive": {
+      "queries": 33,
+      "planets": 9,
+      "hosts": 5,
+      "chance": 0.1337215360203866,
+      "candidates": [
+        17,
+        39
+      ],
+      "queries_with_other_paper": 3,
+      "raw": 25,
+      "raw_same_paper_hits": 25,
+      "encoder": 24,
+      "encoder_same_paper_hits": 24,
+      "combined": 24,
+      "combined_same_paper_hits": 24
+    },
+    "example": {
+      "abc": "30208",
+      "spec_id": "TRAPPIST_1_e_3.11990_5756_1.tbl",
+      "planet": "TRAPPIST-1 e"
+    }
+  },
+  "composition_predictor": null
+}
