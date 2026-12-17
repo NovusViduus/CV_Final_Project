@@ -1,0 +1,73 @@
+run,input,target,metric,value
+cnn,all 52 bins,planet_temp,rmse,59.0008
+cnn,all 52 bins,planet_temp,r2,0.9932
+cnn,all 52 bins,planet_temp,coverage68,0.5653
+cnn,all 52 bins,planet_temp,coverage95,0.8787
+cnn,all 52 bins,log_H2O,rmse,0.6046
+cnn,all 52 bins,log_H2O,r2,0.8784
+cnn,all 52 bins,log_H2O,coverage68,0.7075
+cnn,all 52 bins,log_H2O,coverage95,0.9740
+cnn,all 52 bins,log_CO2,rmse,0.3677
+cnn,all 52 bins,log_CO2,r2,0.9360
+cnn,all 52 bins,log_CO2,coverage68,0.6972
+cnn,all 52 bins,log_CO2,coverage95,0.9691
+cnn,all 52 bins,log_CO,rmse,0.5275
+cnn,all 52 bins,log_CO,r2,0.6318
+cnn,all 52 bins,log_CO,coverage68,0.6799
+cnn,all 52 bins,log_CO,coverage95,0.9641
+cnn,all 52 bins,log_CH4,rmse,0.4571
+cnn,all 52 bins,log_CH4,r2,0.9305
+cnn,all 52 bins,log_CH4,coverage68,0.7037
+cnn,all 52 bins,log_CH4,coverage95,0.9675
+cnn,all 52 bins,log_NH3,rmse,0.6309
+cnn,all 52 bins,log_NH3,r2,0.8097
+cnn,all 52 bins,log_NH3,coverage68,0.6945
+cnn,all 52 bins,log_NH3,coverage95,0.9736
+cnn,Extension 1 bins (34),planet_temp,rmse,90.3208
+cnn,Extension 1 bins (34),planet_temp,r2,0.9840
+cnn,Extension 1 bins (34),planet_temp,coverage68,0.6906
+cnn,Extension 1 bins (34),planet_temp,coverage95,0.9327
+cnn,Extension 1 bins (34),log_H2O,rmse,0.9177
+cnn,Extension 1 bins (34),log_H2O,r2,0.7199
+cnn,Extension 1 bins (34),log_H2O,coverage68,0.6606
+cnn,Extension 1 bins (34),log_H2O,coverage95,0.9516
+cnn,Extension 1 bins (34),log_CO2,rmse,0.9109
+cnn,Extension 1 bins (34),log_CO2,r2,0.6071
+cnn,Extension 1 bins (34),log_CO2,coverage68,0.6611
+cnn,Extension 1 bins (34),log_CO2,coverage95,0.9641
+cnn,Extension 1 bins (34),log_CO,rmse,0.8265
+cnn,Extension 1 bins (34),log_CO,r2,0.0961
+cnn,Extension 1 bins (34),log_CO,coverage68,0.6235
+cnn,Extension 1 bins (34),log_CO,coverage95,0.9874
+cnn,Extension 1 bins (34),log_CH4,rmse,0.5280
+cnn,Extension 1 bins (34),log_CH4,r2,0.9073
+cnn,Extension 1 bins (34),log_CH4,coverage68,0.6393
+cnn,Extension 1 bins (34),log_CH4,coverage95,0.9516
+cnn,Extension 1 bins (34),log_NH3,rmse,0.8396
+cnn,Extension 1 bins (34),log_NH3,r2,0.6631
+cnn,Extension 1 bins (34),log_NH3,coverage68,0.6487
+cnn,Extension 1 bins (34),log_NH3,coverage95,0.9358
+cnn,"Extension 1 bins, no planet facts",planet_temp,rmse,339.7942
+cnn,"Extension 1 bins, no planet facts",planet_temp,r2,0.7738
+cnn,"Extension 1 bins, no planet facts",planet_temp,coverage68,0.6913
+cnn,"Extension 1 bins, no planet facts",planet_temp,coverage95,0.9349
+cnn,"Extension 1 bins, no planet facts",log_H2O,rmse,0.9702
+cnn,"Extension 1 bins, no planet facts",log_H2O,r2,0.6869
+cnn,"Extension 1 bins, no planet facts",log_H2O,coverage68,0.6343
+cnn,"Extension 1 bins, no planet facts",log_H2O,coverage95,0.9417
+cnn,"Extension 1 bins, no planet facts",log_CO2,rmse,0.9156
+cnn,"Extension 1 bins, no planet facts",log_CO2,r2,0.6030
+cnn,"Extension 1 bins, no planet facts",log_CO2,coverage68,0.6566
+cnn,"Extension 1 bins, no planet facts",log_CO2,coverage95,0.9686
+cnn,"Extension 1 bins, no planet facts",log_CO,rmse,0.8247
+cnn,"Extension 1 bins, no planet facts",log_CO,r2,0.1000
+cnn,"Extension 1 bins, no planet facts",log_CO,coverage68,0.6316
+cnn,"Extension 1 bins, no planet facts",log_CO,coverage95,0.9885
+cnn,"Extension 1 bins, no planet facts",log_CH4,rmse,0.5749
+cnn,"Extension 1 bins, no planet facts",log_CH4,r2,0.8901
+cnn,"Extension 1 bins, no planet facts",log_CH4,coverage68,0.6336
+cnn,"Extension 1 bins, no planet facts",log_CH4,coverage95,0.9492
+cnn,"Extension 1 bins, no planet facts",log_NH3,rmse,0.8763
+cnn,"Extension 1 bins, no planet facts",log_NH3,r2,0.6330
+cnn,"Extension 1 bins, no planet facts",log_NH3,coverage68,0.6626
+cnn,"Extension 1 bins, no planet facts",log_NH3,coverage95,0.9450

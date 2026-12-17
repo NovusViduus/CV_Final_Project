@@ -1,0 +1,7 @@
+target,all aux with distance,inputs we use
+planet_temp,0.9900,0.6244
+log_H2O,-0.0016,-0.0014
+log_CO2,-0.0012,-0.0025
+log_CO,-0.0006,-0.0013
+log_CH4,-0.0007,-0.0012
+log_NH3,-0.0004,-0.0006
