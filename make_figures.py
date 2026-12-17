@@ -216,7 +216,7 @@ def fig_snr():
         xlabel="Feature SNR of the noisy spectrum",
         ylabel="Error over the spread of the gas",
         ylim=(0, 1.12),
-        title="Weak spectra are hard: error against signal strength",
+        title="Bigger features are not easier: one strong gas hides the others",
     )
     ax.legend(loc="lower left", ncol=2)
     fig.tight_layout()
@@ -312,23 +312,30 @@ def show_image(fig, ax, im, wl, name, paired=True):
     fig.colorbar(h, ax=ax, fraction=0.046)
 
 
+IMAGE_NAMES = dict(
+    gasf="Gramian summation",
+    gadf="Gramian difference",
+    mtf="Markov transition",
+    recurrence="Recurrence plot",
+    scalogram="Wavelet scalogram",
+    lineplot="Line plot",
+)
+
+
 def fig_images():
     from ext2_composition.images import IMAGES, PAIRED, spectrum_to_image
 
-    names = dict(
-        gasf="Gramian summation",
-        gadf="Gramian difference",
-        mtf="Markov transition",
-        recurrence="Recurrence plot",
-        scalogram="Wavelet scalogram",
-        lineplot="Line plot",
-    )
     planet, depth = example_planet()
     x = as_input(depth)
     fig, axes = plt.subplots(2, 3, figsize=(11, 7.4))
     for ax, k in zip(axes.flat, IMAGES):
         show_image(
-            fig, ax, spectrum_to_image(x, (k,))[0, 0].numpy(), planet.wl, names[k], k in PAIRED
+            fig,
+            ax,
+            spectrum_to_image(x, (k,))[0, 0].numpy(),
+            planet.wl,
+            IMAGE_NAMES[k],
+            k in PAIRED,
         )
     title(fig, "One planet in six image versions")
     save(fig, "fig_ext2_images")
@@ -406,7 +413,7 @@ def fig_detectability():
                 ax,
                 x=level["measured_above"],
                 at=1.0,
-                side="left",
+                side="right" if level["measured_above"] < lims[0] + 2.5 else "left",
                 text=f"measured above {level['measured_above']:g}",
             )
         ax.set(title=NAMES[gas], xlabel="True log10 amount", ylabel="Mean prediction", xlim=lims)
@@ -422,7 +429,7 @@ def fig_bins():
     bins = [f"bin_{j}" for j in range(52)]
     fig, (a, b) = plt.subplots(2, 1, figsize=(9, 6.6), sharex=True)
     a.plot(s.wl, s.median_signal_over_noise, marker="o", ms=4, mec="white", color=SLOTS[0])
-    _ref_line(a, y=1.0, text="signal equals noise")
+    _ref_line(a, y=1.0, text="signal equals noise", at=0.35)
     a.set(
         ylabel="Feature size over noise (median)",
         title="(a) How clear is each bin in the simulated data?",
@@ -653,6 +660,12 @@ def fig_waiting(number):
     save(fig, f"fig_ext{number}_results")
 
 
+def nice(version):
+    """Readable name of an input version."""
+    text = " + ".join(IMAGE_NAMES.get(k, k) for k in version.split(" + "))
+    return text[0].upper() + text[1:]
+
+
 def fig_screens():
     """Val loss of every input version that was tried. Lower is better."""
     f, g = (pd.read_csv(DEEP / f"screen_{k}.csv") for k in ("features", "images"))
@@ -668,7 +681,7 @@ def fig_screens():
             ax.plot(v, [i] * len(v), "o", ms=8, color=col, mec="white")
         at = t.loc[t.version == base, "val_nll_gases"].mean()
         ax.axvline(at, color=SLOTS[1], lw=1.2, ls=(0, (5, 3)), zorder=0)
-        ax.set_yticks(range(len(order)), [v[0].upper() + v[1:] for v in order])
+        ax.set_yticks(range(len(order)), [nice(v) for v in order])
         ax.set(xlabel="Val loss on the five gases (lower is better)", title=name)
     title(fig, "Which inputs help? Orange marks the version we started with")
     save(fig, "fig_ext2_screens")
