@@ -1,0 +1,7 @@
+model,target,metric,value
+Raw,ABC,Top-1 match (%),44.86607015132904
+Raw,JWST archive,Top-1 match (%),75.75757575757575
+Encoder,ABC,Top-1 match (%),62.64880895614624
+Encoder,JWST archive,Top-1 match (%),60.60606060606061
+Combined,ABC,Top-1 match (%),62.20238208770752
+Combined,JWST archive,Top-1 match (%),66.66666666666666

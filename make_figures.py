@@ -518,33 +518,29 @@ def fig_flow():
     fig, ax = plt.subplots(figsize=(12.5, 5.4))
     ax.set(xlim=(0, 12.5), ylim=(0, 5.2))
     ax.axis("off")
-    have1 = Path("results/ext1/metrics.csv").exists()
+    have1 = any(Path(f"results/{d}/metrics.csv").exists() for d in ("ext1", "ariel_simulation"))
     have3 = Path("results/ext3/metrics.csv").exists()
     items = [
-        (0.1, 3.4, "Stage 1: detection", "Is the signal a planet?\nStacking ensemble", INK2, False),
-        (3.3, 3.4, "Matching", "Kepler and TESS numbers\nto real spectra", INK2, False),
-        (0.1, 0.5, "Extension 1", "Raw Ariel frames\nto a spectrum", SLOTS[3], not have1),
-        (3.3, 0.5, "Real spectra", "NASA archive,\n52 wavelength bins", INK2, False),
-        (6.5, 0.5, "Extension 3", "Make simulated and\nreal spectra alike", SLOTS[2], not have3),
-        (9.7, 3.4, "Extension 2", "Temperature and five\ngases with error bars", SLOTS[0], False),
-        (9.7, 0.5, "Extension 4", "Oddball hunter:\nis it unusual?", SLOTS[1], False),
+        (0.1, 3.4, "Transit detection", "Kepler and TESS scores\nmatched by ID and period", INK2, False),
+        (3.3, 3.4, "Archive spectra", "NASA observations on\n52 wavelength bins", INK2, False),
+        (0.1, 0.5, "Simulated detectors", "Calibrate frames and\nfit 283 transit depths", SLOTS[3], not have1),
+        (3.3, 0.5, "Extracted spectra", "34 of 52 bins\nNo JWST correction", SLOTS[3], not have1),
+        (6.5, 3.4, "Domain adaptation", "Correct observed bins\nwithin their uncertainty", SLOTS[2], not have3),
+        (9.7, 3.4, "Composition", "One CNN for both sources\nOmit CO and CO₂ for Ariel", SLOTS[0], False),
+        (9.7, 0.5, "Anomaly detection", "Original spectrum only", SLOTS[1], False),
     ]
     for x, y, head, body, col, dashed in items:
         box(ax, x, y, 2.6, 1.35, head, body, col, dashed)
     arrow = dict(arrowstyle="-|>", color=INK2, lw=1.4, shrinkA=0, shrinkB=0)
     for a, b in (
-        ((2.75, 4.08), (3.25, 4.08)),
-        ((4.6, 3.36), (4.6, 1.9)),
-        ((2.75, 1.18), (3.25, 1.18)),
-        ((5.95, 1.18), (6.45, 1.18)),
-        ((9.15, 1.5), (10.2, 3.36)),
-        ((9.15, 1.0), (9.65, 1.0)),
-        ((5.95, 1.6), (9.65, 3.9)),
+        ((2.75, 4.08), (3.25, 4.08)), ((2.75, 1.18), (3.25, 1.18)),
+        ((5.95, 4.08), (6.45, 4.08)), ((9.15, 4.08), (9.65, 4.08)),
+        ((5.95, 3.50), (7.8, 2.6)), ((5.95, 1.78), (7.8, 2.6)),
+        ((7.8, 2.6), (9.65, 3.50)), ((7.8, 2.6), (9.65, 1.78)),
     ):
         ax.annotate("", b, a, arrowprops=arrow)
-    if not (have1 and have3):
-        ax.text(0.1, 0.1, "Dashed boxes are not in the repo yet", fontsize=8, color=INK2)
-    ax.set_title("How the parts of the project connect", fontsize=11)
+    ax.text(7.8, 2.28, "Original inputs", fontsize=8, color=INK2, ha="center", va="top")
+    ax.set_title("Archive observations and simulated detector frames", fontsize=11)
     save(fig, "fig_pipeline_flow")
 
 
@@ -632,7 +628,18 @@ def fig_cards():
 def fig_waiting(number):
     """Scores of Extension 1 or 3 if they exist, else a grey panel that says we are waiting."""
     path = Path(f"results/ext{number}/metrics.csv")
-    if not path.exists():
+    demo = Path("results/ariel_simulation/metrics.csv")
+    if number == 1 and not path.exists() and demo.exists():
+        m = pd.read_csv(demo).query("metric == 'median_abs_error_ppm'")
+        fig, axes = plt.subplots(1, 2, figsize=(9, 4))
+        for ax, band in zip(axes, ("FGS1", "AIRS-CH0")):
+            rows = m[m.target == band].iloc[::-1]
+            bars = ax.barh(rows.model, rows.value, color=SLOTS[0])
+            ax.bar_label(bars, fmt="%.1f", padding=3)
+            ax.set(xlim=(0, rows.value.max() * 1.24), xlabel="Median absolute error (ppm)", title=band)
+            ax.grid(axis="y", visible=False)
+        title(fig, "Local detector simulation, six test planets (separate from Kaggle)")
+    elif not path.exists():
         fig, ax = plt.subplots(figsize=(7, 4))
         ax.set_facecolor("#eeeeee")
         ax.set(xticks=[], yticks=[])
@@ -647,6 +654,20 @@ def fig_waiting(number):
             color=INK2,
             transform=ax.transAxes,
         )
+    elif number == 3:
+        # The candidate pools differ, so compare methods within each group.
+        table = pd.read_csv(path).pivot(index="target", columns="model", values="value")
+        fig, ax = plt.subplots(figsize=(7, 4.2))
+        x = np.arange(2)
+        for j, method in enumerate(("Raw", "Encoder", "Combined")):
+            values = table.loc[["ABC", "JWST archive"], method]
+            bars = ax.bar(x + (j - 1) * .24, values, .215, color=SLOTS[j], label=method)
+            ax.bar_label(bars, fmt="%.1f%%", padding=3)
+        ax.set_xticks(x, ["ABC simulations\n1,344 queries", "JWST archive\n33 queries"])
+        ax.set(ylim=(0, 100), ylabel="Correct first match (%)")
+        ax.legend(loc="upper center", ncol=3)
+        ax.grid(axis="x", visible=False)
+        title(fig, "Matching spectra by shape and learned features")
     else:
         m = pd.read_csv(path)
         names = list(m.metric.unique())

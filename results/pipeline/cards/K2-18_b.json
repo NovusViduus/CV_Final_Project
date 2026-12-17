@@ -58,6 +58,33 @@
     "flag": false
   },
   "extension_3": {
-    "status": "Extension 3 (simulation to reality) is not available yet: no function adapt in ext3_domain"
+    "status": "ok",
+    "note": "after domain adaptation",
+    "values": {
+      "planet_temp": {
+        "mean": 1504.079,
+        "sigma": 138.821
+      },
+      "log_H2O": {
+        "mean": -6.56,
+        "sigma": 0.51
+      },
+      "log_CO2": {
+        "mean": -7.851,
+        "sigma": 0.615
+      },
+      "log_CO": {
+        "mean": -5.447,
+        "sigma": 0.391
+      },
+      "log_CH4": {
+        "mean": -8.12,
+        "sigma": 0.618
+      },
+      "log_NH3": {
+        "mean": -7.682,
+        "sigma": 0.731
+      }
+    }
   }
 }

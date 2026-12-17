@@ -1,6 +1,6 @@
 # How the extensions plug in
 
-This page lists the shapes we agreed on. The code that checks them is in `pipeline/extensions.py`. It is on the branch `shreya/ext2-composition` until that is merged.
+This page lists the shapes we agreed on. The code that checks them is in `pipeline/extensions.py`.
 
 ## Watch out: the bins run from long to short wavelength
 
@@ -14,7 +14,7 @@ The 52 shared bins start at 7.28 micron (bin 0) and end at 0.55 micron (bin 51).
 
 ## Extension 1: spectrum from raw frames (Jayasimha)
 
-Save one file per planet as `results/ext1/spectra/<planet>.npz`. Write the planet name with underscores, for example `WASP-39_b.npz`.
+Save one file per simulated planet as `results/ext1/spectra/<planet_id>.npz`. Use the numeric ID on the command line. For the local simulation, run `python -m ext1_ariel.demo --cards-only` once its spectra are available.
 
 | Array | Shape | What it is |
 |---|---|---|
@@ -23,7 +23,7 @@ Save one file per planet as `results/ext1/spectra/<planet>.npz`. Write the plane
 | `depth` | (283,) | transit depth |
 | `err` | (283,) | 1 sigma error |
 
-The order of the wavelengths does not matter. The pipeline rebins the spectrum to the 52 bins with `spectra_loader.bin_spectrum` before Extensions 2 and 4 see it. Bins that the Ariel frames do not cover stay empty.
+The order of the wavelengths does not matter. The pipeline rebins the spectrum to the 52 bins with `spectra_loader.bin_spectrum` and passes the observed depths, errors and mask to the composition and anomaly models. With fewer than 26 observed bins, those stages stop. The JWST correction is skipped. Where an archive record exists it takes priority and the extra file is only summarized. Bins that the Ariel frames do not cover stay empty.
 
 The width is needed. The single point near 0.7 micron stands alone, so a guessed width would spread it over several bins.
 
@@ -38,7 +38,7 @@ Please also save your scores in `results/ext1/metrics.csv` with the columns `mod
 
 ## Extension 3: simulation to reality (Graeme)
 
-Make a module `ext3_domain` at the repo root with this function:
+The root module `ext3_domain` implements this function:
 
 ```python
 def adapt(depth, err, mask):
@@ -55,8 +55,8 @@ out = m.predict(adapted_depth, err, mask)
 out["mean"], out["sigma"]
 ```
 
-Please save your scores in `results/ext3/metrics.csv` with the same four columns.
+Run `python -m sim2real.team` to write `results/ext3/metrics.csv` and the paired predictions.
 
 ## When something is missing
 
-The pipeline does not crash. It writes "not available yet" on the card and goes on.
+The card reports missing inputs. A named archive example can run without a detector file, and numeric Ariel IDs can run without a matching archive row.

@@ -1,6 +1,5 @@
-"""
-Adapters for Extensions 1 and 3. They are not in the repo yet, so every function says so clearly
-instead of crashing. The agreed shapes are written down in pipeline/INTERFACES.md.
+"""Read optional frame extractions and adapt archive spectra.
+See pipeline/INTERFACES.md for units and dimensions.
 """
 
 import importlib

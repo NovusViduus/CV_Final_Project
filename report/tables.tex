@@ -1,0 +1,36 @@
+% Inputs: results/checks/gas_r2.csv and results/ext2/metrics.csv.
+\newcommand{\gasdata}{%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Gas & MLP & ViT & 1D CNN & CNN RMSE \\
+\midrule
+Water & 0.868 & 0.870 & \textbf{0.879} & 0.604 \\
+Carbon dioxide & 0.934 & 0.932 & \textbf{0.942} & 0.347 \\
+Carbon monoxide & 0.600 & 0.550 & \textbf{0.635} & 0.523 \\
+Methane & 0.929 & 0.928 & \textbf{0.935} & 0.442 \\
+Ammonia & 0.794 & 0.793 & \textbf{0.820} & 0.608 \\
+\bottomrule
+\end{tabular*}}
+% Inputs: sim2real/reference/metrics-5330.json through metrics-5332.json.
+\newcommand{\matchdata}{%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Test and method & 5330 & 5331 & 5332 \\
+\midrule
+ABC, raw shape & 44.9\% & 42.5\% & 45.3\% \\
+ABC, encoder & 62.6\% & 65.6\% & 63.3\% \\
+JWST, raw shape & 25/33 & 25/33 & 25/33 \\
+JWST, encoder & 20/33 & 21/33 & 24/33 \\
+\bottomrule
+\end{tabular*}}
+% Inputs: python -m sim2real.calibrate and results/checks/temperatures.csv.
+\newcommand{\transferdata}{%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Check & Before & After \\
+\midrule
+Simulated depth, mean absolute error & 97.65 ppm & 85.39 ppm \\
+Catalog temperature, median absolute error & 386.6 K & 391.5 K \\
+Catalog temperature within $1\sigma$ & 2/27 & 2/27 \\
+\bottomrule
+\end{tabular*}}

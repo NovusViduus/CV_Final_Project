@@ -131,7 +131,7 @@ def test_ext1_single_short_point_lands_in_one_bin():
 def test_ext3_missing_then_present_then_wrong(monkeypatch):
     x = np.ones((2, 52))
     with pytest.raises(NotAvailable, match="not available yet"):
-        ext3_adapt(x, x, x > 0)
+        ext3_adapt(x, x, x > 0, module="missing_extension_for_test")
     fake = types.ModuleType("ext3_domain")
     monkeypatch.setitem(sys.modules, "ext3_domain", fake)
     fake.adapt = lambda depth, err, mask: depth * 2
@@ -186,7 +186,11 @@ def test_pipeline_end_to_end(pipe, tmp_path):
         assert set(c["composition"]["values"]) == set(TARGETS)
         assert all(v["sigma"] > 0 for v in c["composition"]["values"].values())
         assert "not available yet" in c["extension_1"]["status"]
-        assert "not available yet" in c["extension_3"]["status"]
+        adapted = c["extension_3"]
+        assert adapted["status"] == "ok"
+        assert set(adapted["values"]) == set(TARGETS)
+        for v in adapted["values"].values():
+            assert np.isfinite(v["mean"]) and np.isfinite(v["sigma"]) and v["sigma"] > 0
     assert cards[2]["spectrum"]["status"] != "ok" and cards[2]["composition"]["status"] != "ok"
     d = cards[0]["detection"]
     assert 0 <= d["probability_detection_only"] <= 1 and 0 <= d["probability"] <= 1
@@ -279,3 +283,54 @@ def test_training_range_matches_the_data():
     t = load_abc(ROOT / "data" / "shared").subset("train").targets["planet_temp"]
     assert TEMP_RANGE[0] <= t.min() + 1 and TEMP_RANGE[1] >= t.max() - 1
     assert abs(np.percentile(t, 5) - TEMP_LOW) < 2
+
+
+@needs_data
+def test_case_study_shows_both_passes_and_keeps_archive_score(tmp_path):
+    """Compare the real card to a second direct prediction with the shipped weights."""
+    pipe = Pipeline()
+    card, = run(["WASP-39 b"], pipe, tmp_path)
+    i, _ = pipe.best_spectrum(card["planet"])
+    depth, err, mask = (x[i:i+1] for x in (pipe.real.depth, pipe.real.err, pipe.real.mask))
+    adjusted = ext3_adapt(depth, err, mask)
+    before = pipe.compose(card["planet"], depth, err, mask)
+    after = pipe.compose(card["planet"], adjusted, err, mask)
+    assert before != after
+    assert card["composition"]["values"] == before
+    assert card["extension_3"]["values"] == after
+    assert card["oddness"]["score"] == round(float(pipe.hunter.score(depth, err, mask)["combined"][0]), 2)
+    text = (tmp_path / "cards" / "WASP-39_b.txt").read_text()
+    for values in (before, after):
+        for estimate in values.values():
+            assert f"{estimate['mean']:.2f} +/- {estimate['sigma']:.2f}" in text
+    assert "after domain adaptation" in text
+
+
+@needs_data
+def test_numbered_ariel_planet_runs_without_a_nasa_match(tmp_path, monkeypatch):
+    from ext1_ariel.ext1 import export
+
+    monkeypatch.chdir(tmp_path)
+    folder = tmp_path / "results/ext1/spectra"
+    tables = {"wl": ARIEL_WL, "width": ARIEL_WIDTH}
+    d = .02 + .0004 * np.sin(8 * ARIEL_WL)
+    export(folder, 123456, tables, d, np.full_like(d, .0001))
+    pipe = Pipeline()
+    card, = run(["123456"], pipe, tmp_path)
+    assert card["extension_1"]["bins"] == 34
+    assert card["spectrum"]["status"] == "ok"
+    assert card["spectrum"]["file"] == "123456.npz"
+    depth, err, mask = ext1_spectrum("123456", pipe.real.wl, pipe.real.width)
+    args = [a[None, :] for a in (depth, err, mask)]
+    expected = pipe.compose("123456", *args)
+    for gas in ("log_CO", "log_CO2"):
+        expected.pop(gas)
+    assert card["composition"]["values"] == expected
+    assert card["oddness"]["score"] == round(float(pipe.hunter.score(*args)["combined"][0]), 2)
+    assert "Ariel" in card["extension_3"]["status"] and "values" not in card["extension_3"]
+    assert "Ariel" in show(card) and "carbon monoxide" not in show(card)
+
+    # The mask cannot borrow wavelengths from an unrelated archive spectrum.
+    export(folder, 123457, {"wl": ARIEL_WL[:3], "width": ARIEL_WIDTH[:3]}, d[:3], np.full(3, .001))
+    sparse = pipe.card("123457")
+    assert sparse["composition"]["status"] != "ok" and sparse["oddness"]["status"] != "ok"

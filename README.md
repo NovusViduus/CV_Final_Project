@@ -1,108 +1,57 @@
-# CS 5330 final project: shared spectra data (+ Extension 4 oddball hunter)
+# Reading Exoplanet Atmospheres from Transit Spectra
 
-Owner: Wenqi Hao
+**CS 5330 · Northeastern University**
 
-| File / folder | What it is |
-|---|---|
-| `data/shared/` | The data, ready to load (contents below) |
-| `spectra_loader.py` | Loads the data; can also rebuild it from the raw downloads |
-| `requirements.txt` | Python packages |
-| `oddball_hunter.py` + `model/` (optional) | Extension 4: the trained oddball hunter, to score any spectrum |
-| `figures/` | Extension 4 result figures |
+Graeme Huntley, Shreya Sundaram, Jayasimha Shivanna and Wenqi Hao
 
-## Quick start
+Our earlier project used Kepler and TESS data to ask whether a dip in starlight came from a planet. This time we wanted to see what we could learn about the planet’s atmosphere. We extracted spectra from simulated detector frames. We compared a model that reads a transit spectrum in wavelength order with one that reads it as an image. We also tested whether a correction learned on simulations helps with real telescope observations and whether we can flag unusual spectra.
 
-**Download the data first.** The data files are not in this repo (too large for GitHub).
-Download `shared_data_v1.zip` from Google Drive: (https://drive.google.com/file/d/10g34rHGeyVKhKCJ4zbzGENvj1QTLTzPC/view?usp=sharing)
-Unzip it in the repo root so that the files end up in `data/shared/`.
-1. Install the packages (Python 3.10 or newer):
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Put `spectra_loader.py` and the `data/shared` folder next to your code.
-3. Load:
-   ```python
-   from spectra_loader import load_abc, load_real, normalize_spectra, torch_dataset
+## Run the four examples
 
-   abc = load_abc("data/shared")                    # simulated ABC spectra
-   train, val, test = abc.subset("train"), abc.subset("val"), abc.subset("test")
-   X, sigma = train.spectra, train.noise            # (N, 52) transit depth (Rp/Rs)^2 and 1-sigma noise
-   y = train.targets[["planet_temp", "log_H2O", "log_CO2", "log_CO", "log_CH4", "log_NH3"]]
-   abc.wl, abc.width                                # 52 bin centres / widths in micron
-
-   z, mean, scale, noise_z = normalize_spectra(X, sigma)   # per-spectrum standardisation
-   ds = torch_dataset(train, noise_augment=True)    # PyTorch Dataset -> (noisy spectrum, 6 targets)
-
-   real = load_real("data/shared")                  # real spectra on the SAME 52 bins
-   real.depth, real.err, real.mask                  # (M, 52); mask is False where there is no data
-   real.meta                                        # pl_name, facility, instrument, coverage, ...
-   real.raw(real.meta.spec_id[0])                   # the original, unbinned points
-   ```
-
-## What is in `data/shared` (built 2026-12-14)
-
-| | |
-|---|---|
-| `abc_train.npz` | 91,392 ABC spectra x 52 bins, 0.55-7.28 µm (Zenodo record 6770103, Level 2 package) |
-| Planets / star systems | 5,530 / 4,837 |
-| Split (by star system) | train 64,481 · val 13,769 · test 13,142 |
-| Labels (`targets`) | planet_temp, log_H2O, log_CO2, log_CH4, log_CO, log_NH3 |
-| Aux columns (`aux`) | star_distance, star_mass_kg, star_radius_m, star_temperature, planet_mass_kg, planet_orbital_period, planet_distance, planet_radius_m, planet_surface_gravity |
-| ABC spectra with feature SNR >= 3 | 50.7% |
-| `nasa_transmission_*` | 1,006 real transmission spectra from the NASA Exoplanet Archive (accessed 2026-12-14): 273 JWST, 272 HST, 135 Spitzer, 45 Kepler, rest ground-based |
-| Real spectra covering >= 50% of the 52 bins | 54 (median coverage 8%: most published spectra span a narrow wavelength range) |
-
-The `.npz` files are NumPy archives for code, not for opening by hand;
-`python spectra_loader.py inspect data/shared/abc_train.npz` lists what is inside.
-The two `.csv` files can be opened directly.
-
-## Things to know
-
-- **Noise**: the ABC spectra are noise-free model spectra; `noise` is the 1-sigma Ariel
-  uncertainty of each bin. To simulate a real observation add `np.random.normal(0, noise)`,
-  or use `torch_dataset(train, noise_augment=True)`, which draws fresh noise every time a
-  spectrum is read. `python spectra_loader.py check` prints a noise check that confirms
-  this (neighbouring bins differ far less than the noise).
-- **Split**: by star system (never by spectrum), 70/15/15, from a hash, so it is identical
-  on every machine. Please all use `abc.subset("test")` as the test set.
-- **Real spectra** are binned with an inverse-variance weighted mean; a bin is kept when the
-  data cover at least half of it. `real.coverage` is the fraction of the 52 bins filled.
-
-## Extension 4: using the trained oddball hunter (optional)
-
-Needs `oddball_hunter.py` and the `model/` folder next to your code.
-
-```python
-from oddball_hunter import OddballHunter
-hunter = OddballHunter.load("model")
-s = hunter.score(depth, noise, mask)   # (N, 52) arrays; mask optional, NaN bins are skipped
-s["combined"]                          # oddness score (0 = typical planet)
-s["flag"]                              # True above the 1%-false-alarm threshold
-s["ae_resid"]                          # per-bin residual in sigma: where the spectrum is odd
-```
-
-Each spectrum needs data in at least 5 bins (in practice use `real.coverage >= 0.5`).
-To reproduce the Extension 4 results and figures:
-`python oddball_hunter.py --data data/shared --out results/oddball --real --add-noise yes`.
-
-## How `data/shared` was made (only needed to rebuild it)
+Use Python 3.11 or newer. We ran the combined project on a Mac using Python 3.14.7 and CPU inference. Run these commands from the project folder.
 
 ```bash
-python spectra_loader.py download-abc --dest data/abc
-python spectra_loader.py download-nasa --dest data/nasa
-python spectra_loader.py download-nasa --dest data/nasa --wget-script data/nasa/wget_spectra.bat
-python spectra_loader.py build --abc data/abc --nasa data/nasa --out data/shared
-python spectra_loader.py check --data data/shared
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python fetch_data.py
+python -m pipeline.run
 ```
 
-- `download-abc` downloads `Level2Data.zip` (3.2 GB, resumable, md5-checked) and unzips it,
-  skipping the large posterior file `Tracedata.hdf5`.
-- The NASA archive hands out spectrum files through a download script: open
-  <https://exoplanetarchive.ipac.caltech.edu/cgi-bin/atmospheres/nph-firefly?atmospheres>,
-  filter *Type of Spectrum* = Transmission, tick select-all, click
-  **Download All Checked Spectra**, and save the text as `data/nasa/wget_spectra.bat`.
+A GitHub clone already has the inputs. In the code ZIP, `fetch_data.py` downloads just the four files for the demo from the [team’s saved version](https://github.com/NovusViduus/CV_Final_Project/tree/cbb6cdce7d06620d1688f778e0a1f3b2fe662576). It checks each file against `inputs.sha256`. On Windows use `.venv\Scripts\activate` to activate the environment.
 
-## Data credits
+To run one planet, use `python -m pipeline.run --planet "WASP-39 b"`. Open the text or JSON files in [results/pipeline/cards](results/pipeline/cards). The cards use saved catalog scores and trained models. You don’t need to train anything to see the results.
 
-- ABC database: Changeat & Yip 2023, RAS Techniques and Instruments 2, 45; Zenodo record 6770103 (CC BY 4.0).
-- NASA Exoplanet Archive, Atmospheric Spectroscopy Table, doi:10.26133/NEA36 (accessed 2026-12-14).
+For WASP-39 b the model estimates 705 K before correction and 716 K after it. The catalog gives 1,166 K. We can check temperature against the catalog, but the archive doesn’t give us the true gas abundances. Treat those predictions as examples.
+
+## Run the detector experiment
+
+Run `python -m ext1_ariel.demo` to make 40 simulated planets locally. This takes a few minutes on a CPU. The program generates the detector frames one planet at a time, fits transit depths at 283 wavelengths and saves six test spectra. Each one fills 34 of the 52 bins that the composition model and the anomaly detector read. The files go in `results/ariel_simulation/`.
+
+In a GitHub clone you can skip the simulation and run `python -m ext1_ariel.demo --cards-only` to see the six saved examples. The Gradescope ZIP leaves out the spectra, so run the full demo there first. The synthetic frames have known depths but no gas labels. The estimates on those cards only check that the models can read the spectra.
+
+Jayasimha’s [Kaggle notebook and instructions](ext1_ariel/README.md) use the separate [Ariel Data Challenge 2025](https://www.kaggle.com/competitions/ariel-data-challenge-2025) data. We haven’t scored that dataset. If you have an exported file such as `results/ext1/spectra/123456.npz`, run `python -m pipeline.run --planet 123456` with its actual ID.
+
+## Reproduce the results
+
+Run `python fetch_data.py --all` first if you started with the ZIP. It adds the catalogs, simulation data and saved predictions used in the checks.
+
+| What to run | What it does |
+|---|---|
+| `python -m detection.example` | Scores a known planet and a false positive. Trains the Kepler model on the first run. |
+| `python -m pipeline.check_results` | Checks the five gas scores against the saved test predictions, compares temperatures on 27 planets and repeats the anomaly experiment. |
+| `python -m sim2real.team` | Runs the same CNN before and after correction on 17 held-out JWST observations. |
+| `python -m sim2real --checkpoint sim2real/reference/transfer.pt --out results/replay` | Repeats the spectrum matching experiment with saved weights. |
+| `python -m sim2real.calibrate` | Refits the correction and measures the error on simulations reserved for validation. |
+| `python make_figures.py` | Rebuilds the project figures from saved results. |
+| `python -m presentation.poster_figures` | Makes the two poster plots in `results/poster`. |
+| `python -m pytest -q` | Runs the combined tests, including the slower checks with real inputs. |
+
+See [the results](results/SUMMARY.md), [detection](detection/README.md), [atmospheric composition](ext2_composition/README.md), [simulation and transfer](sim2real/README.md) and [the data and anomaly detector](DATA.md) for details. The composition model was chosen on validation data. Its one test run is recorded in `results/ext2/test_run.json`.
+
+## Data and demo
+
+- [Prepared spectra on GitHub](https://github.com/NovusViduus/CV_Final_Project/tree/cbb6cdce7d06620d1688f778e0a1f3b2fe662576/data/shared) and [Google Drive copy](https://drive.google.com/file/d/10g34rHGeyVKhKCJ4zbzGENvj1QTLTzPC/view?usp=sharing)
+- [Kepler and TESS catalogs](https://github.com/NovusViduus/CV_Final_Project/tree/cbb6cdce7d06620d1688f778e0a1f3b2fe662576/detection/data)
+- [ABC Level 2](https://zenodo.org/records/6770103), Changeat and Yip, CC BY 4.0, and the [NASA Exoplanet Archive Atmospheric Spectroscopy Table](https://doi.org/10.26133/NEA36)
+- [Demo examples](https://github.com/NovusViduus/CV_Final_Project/tree/main/presentation/samples) and [project code](https://github.com/NovusViduus/CV_Final_Project)

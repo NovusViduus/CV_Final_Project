@@ -1,0 +1,39 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath}
+\input{tables}
+\newcommand{\topic}[1]{\par\vspace{9pt}\noindent{\bfseries\large #1}\par\vspace{4pt}}
+\newcommand{\detail}[1]{\par\noindent{\small #1\par}}
+\title{Exoplanet Transit Spectra}
+\author{\IEEEauthorblockN{Graeme Huntley, Shreya Sundaram, Jayasimha Shivanna, and Wenqi Hao}
+\IEEEauthorblockA{Experiment results \quad CS 5330 \quad Northeastern University}}
+\begin{document}
+\maketitle
+\raggedbottom
+\noindent\includegraphics[width=\linewidth]{figures/spectrum.pdf}
+\detail{WASP-39 b, JWST NIRSpec. The two images pair the same wavelength bins ($\mu$m). Gray indicates missing observations.}
+\topic{Gas estimates on the ABC test set}
+\detail{The first three scores are $R^2$ for log abundance. The last column gives the CNN root mean square error in dex. The test set has 13,142 simulated spectra.}
+\medskip
+\noindent{\footnotesize\renewcommand{\arraystretch}{1.13}\gasdata}
+\topic{Wavelength coverage}
+\detail{On the validation set, keeping 34 of 52 bins reduced carbon monoxide $R^2$ from 0.651 to 0.169. Methane went from 0.933 to 0.928. This check used masked simulations.}
+\topic{Anomaly detection}
+\detail{Among 7,695 test spectra with signal-to-noise of at least 3, 3,848 contained an injected anomaly. At a score threshold of 5.92, recall was 34.2\% and the false alarm rate was 0.83\%. ROC AUC was 0.968.}
+\topic{Transit detection}
+\detail{The Kepler ensemble scored 0.9770 ROC AUC in five folds. The TESS score went from 0.9938 to 0.9455 when we removed follow-up information and used 47 features.}
+\newpage
+\noindent\includegraphics[width=\linewidth]{figures/temperatures.pdf}
+\detail{Four archive examples. Error bars show $\pm1$ predicted standard deviation. The catalog provides equilibrium temperatures. The gas amounts have no independent labels in these data.}
+\topic{Effect of the correction}
+\noindent{\footnotesize\renewcommand{\arraystretch}{1.13}\transferdata}
+\smallskip
+\detail{Depth errors use 13,757 validation simulations. The archive check uses 27 planets, including training hosts. It keeps the first spectrum on coverage ties. The four examples above break ties by the smaller median uncertainty.}
+\topic{Matching spectra across three training seeds}
+\noindent{\footnotesize\renewcommand{\arraystretch}{1.13}\matchdata}
+\smallskip
+\detail{Each ABC query had 32 candidates. The JWST search had 17 to 39 candidates per query. All correct archive matches came from the same publication as the query.}
+\topic{Simulated detector frames}
+\detail{We generated 40 planets locally and split them 28/6/6. On the six test planets, median absolute AIRS depth error was 1,501 ppm for the plain fit, 86 ppm after PCA and 88 ppm with the CNN correction. All six spectra filled 34 bins. The Kaggle data remain untested.}
+\topic{Held-out JWST observations}
+\detail{The final CNN ran twice on 17 spectra of seven planets. Fifteen spectra came from TRAPPIST-1. The median absolute change in estimated temperature was 7.66 K.}
+\end{document}

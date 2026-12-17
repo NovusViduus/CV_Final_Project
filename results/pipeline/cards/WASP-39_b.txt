@@ -3,15 +3,15 @@ Detection    TOI 5675.01, held out scores
                original score       0.977
                detection only       0.843  (without follow up columns)
 Spectrum     Near Infrared Spectrograph (NIRSpec), 90% of the bins
-Composition  (before domain adaptation, gases are log10 of the amount)
-               temperature (K)      705.06 +/- 126.11
-               water                 -4.17 +/- 0.25
-               carbon dioxide        -5.00 +/- 0.29
-               carbon monoxide       -4.07 +/- 0.56
-               methane               -8.75 +/- 0.82
-               ammonia               -8.63 +/- 0.62
+Composition  Model estimates only. Gas abundances are in log10 units.
+                                    before domain adaptation    after domain adaptation
+               temperature (K)             705.06 +/- 126.11          715.64 +/- 125.00
+               water                          -4.17 +/- 0.25             -4.13 +/- 0.25
+               carbon dioxide                 -5.00 +/- 0.29             -4.99 +/- 0.29
+               carbon monoxide                -4.07 +/- 0.56             -4.04 +/- 0.56
+               methane                        -8.75 +/- 0.82             -8.75 +/- 0.82
+               ammonia                        -8.63 +/- 0.62             -8.60 +/- 0.63
                known temperature      1166        (NASA table, a check on the model)
                inside training range
 Oddness      8.26 (flag above 5.92): ODD
-Extension 1  Extension 1 (spectrum from raw frames) is not available yet for WASP-39 b: no file results/ext1/spectra/WASP-39_b.npz
-Extension 3  Extension 3 (simulation to reality) is not available yet: no function adapt in ext3_domain
+Source       NASA Exoplanet Archive

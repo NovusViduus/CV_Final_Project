@@ -17,7 +17,7 @@ from ext2_composition.predict import CompositionModel
 from oddball_hunter import OddballHunter
 from spectra_loader import load_real
 
-from .extensions import NotAvailable, ext1_spectrum, ext3_adapt, slug
+from .extensions import EXT1_FOLDER, NotAvailable, ext1_spectrum, ext3_adapt, slug
 from .match import MATCH_CSV, MIN_COVERAGE, PLANETS_CSV, match
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,7 +64,8 @@ def temperature_note(known):
 class Pipeline:
     """Loads every stage once, then makes cards."""
 
-    def __init__(self, composition=None, root=ROOT):
+    def __init__(self, composition=None, root=ROOT, ariel_dir=EXT1_FOLDER):
+        self.ariel_dir = Path(ariel_dir)
         self.real = load_real(root / "data/shared")
         self.planets = pd.read_csv(PLANETS_CSV)
         if (root / MATCH_CSV).exists():
@@ -134,25 +135,38 @@ class Pipeline:
                 "n_spectra": n,
             }
         try:
-            d, _, k = ext1_spectrum(name, self.real.wl, self.real.width)
+            d, e, k = ext1_spectrum(name, self.real.wl, self.real.width, self.ariel_dir)
             card["extension_1"] = {
                 "status": "ok",
                 "bins": int(k.sum()),
-                "median_depth": float(np.nanmedian(d)),
+                "median_depth": float(np.median(d[k])) if k.any() else None,
             }
         except NotAvailable as e:
             card["extension_1"] = {"status": str(e)}
 
-        if i is None or self.real.coverage[i] < MIN_COVERAGE:
+        # Ariel IDs represent simulated planets. Never attach a real planet's
+        # metadata or apply the JWST correction to the simulated detector data.
+        ariel = i is None and card["extension_1"]["status"] == "ok"
+        if ariel:
+            card["spectrum"] = {
+                "status": "ok",
+                "instrument": "Ariel simulation (FGS1 and AIRS-CH0)",
+                "file": f"{slug(name)}.npz",
+                "coverage": round(float(k.mean()), 3),
+                "n_spectra": 1,
+            }
+            depth, err, mask = d[None, :], e[None, :], k[None, :]
+        elif i is not None:
+            depth, err, mask = (a[i:i+1] for a in (self.real.depth, self.real.err, self.real.mask))
+        if card["spectrum"].get("coverage", 0) < MIN_COVERAGE:
             reason = "needs a spectrum with at least half of the 52 bins"
             for stage in ("composition", "oddness", "extension_3"):
                 card[stage] = {"status": reason}
             return card
-        depth, err, mask = (a[i : i + 1] for a in (self.real.depth, self.real.err, self.real.mask))
         card["composition"] = {
             "status": "ok",
-            "note": "before domain adaptation",
-            "values": self.compose(name, depth, err, mask),
+            "note": "Ariel simulation" if ariel else "before domain adaptation",
+            "values": self.compose(None if ariel else name, depth, err, mask),
         }
         s = self.hunter.score(depth, err, mask)
         card["oddness"] = {
@@ -161,6 +175,13 @@ class Pipeline:
             "threshold": round(float(self.hunter.calib["threshold"]), 2),
             "flag": bool(s["flag"][0]),
         }
+        if ariel:
+            # These wavelengths miss the main CO and CO2 absorption bands.
+            for target in ("log_CO", "log_CO2"):
+                del card["composition"]["values"][target]
+            card["composition"]["limits"] = "CO and CO2 omitted because of wavelength coverage."
+            card["extension_3"] = {"status": "JWST correction does not apply to Ariel simulations."}
+            return card
         try:
             adapted = ext3_adapt(depth, err, mask)
             card["extension_3"] = {
@@ -193,11 +214,21 @@ def show(card):
     )
     c, o = card["composition"], card["oddness"]
     if c["status"] == "ok":
-        lines.append(f"Composition  ({c['note']}, gases are log10 of the amount)")
-        lines += [
-            f"               {LABELS[t]:18s} {v['mean']:8.2f} +/- {v['sigma']:.2f}"
-            for t, v in c["values"].items()
-        ]
+        lines.append("Composition  Model estimates only. Gas abundances are in log10 units.")
+        # Use the same order in both columns even if a saved card was sorted by key.
+        adapted = card["extension_3"]
+        passes = [c, adapted] if adapted["status"] == "ok" else [c]
+        lines.append(" " * 33 + "".join(f"{p['note']:>27}" for p in passes))
+        for t in TARGETS:
+            if t not in c["values"]:
+                continue
+            estimates = []
+            for p in passes:
+                v = p["values"][t]
+                estimates.append(f"{v['mean']:.2f} +/- {v['sigma']:.2f}")
+            lines.append(f"               {LABELS[t]:18s}" + "".join(f"{v:>27}" for v in estimates))
+        if "limits" in c:
+            lines.append("               " + c["limits"])
         if card["known_temperature_K"]:
             lines.append(
                 f"               known temperature {card['known_temperature_K']:9.0f}"
@@ -210,10 +241,13 @@ def show(card):
         )
     else:
         lines.append(f"Composition  {c['status']}")
-    lines += [
-        f"Extension 1  {card['extension_1']['status']}",
-        f"Extension 3  {card['extension_3']['status']}",
-    ]
+    extraction = card["extension_1"]
+    if extraction["status"] == "ok":
+        lines.append(f"Raw frames   {extraction['bins']} of 52 bins covered")
+    elif s["status"] == "ok":
+        lines.append("Source       NASA Exoplanet Archive")
+    if c["status"] == "ok" and card["extension_3"]["status"] != "ok":
+        lines.append(f"Adaptation   {card['extension_3']['status']}")
     return "\n".join(lines)
 
 
@@ -239,9 +273,11 @@ def run(names, pipeline=None, out=OUT):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Run the full pipeline on real planets")
+    ap = argparse.ArgumentParser(description="Analyze NASA spectra or numbered Ariel extractions")
     ap.add_argument("--planet", nargs="+", default=CASES, help="default: the four case studies")
-    run(ap.parse_args().planet)
+    ap.add_argument("--ariel-dir", type=Path, default=EXT1_FOLDER, help="folder of extracted spectra")
+    args = ap.parse_args()
+    run(args.planet, Pipeline(ariel_dir=args.ariel_dir))
 
 
 if __name__ == "__main__":

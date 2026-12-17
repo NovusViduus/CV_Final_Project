@@ -26,7 +26,7 @@
     "note": "before domain adaptation",
     "values": {
       "planet_temp": {
-        "mean": 705.057,
+        "mean": 705.056,
         "sigma": 126.108
       },
       "log_H2O": {
@@ -58,6 +58,33 @@
     "flag": true
   },
   "extension_3": {
-    "status": "Extension 3 (simulation to reality) is not available yet: no function adapt in ext3_domain"
+    "status": "ok",
+    "note": "after domain adaptation",
+    "values": {
+      "planet_temp": {
+        "mean": 715.636,
+        "sigma": 125.004
+      },
+      "log_H2O": {
+        "mean": -4.131,
+        "sigma": 0.248
+      },
+      "log_CO2": {
+        "mean": -4.985,
+        "sigma": 0.288
+      },
+      "log_CO": {
+        "mean": -4.044,
+        "sigma": 0.557
+      },
+      "log_CH4": {
+        "mean": -8.753,
+        "sigma": 0.819
+      },
+      "log_NH3": {
+        "mean": -8.599,
+        "sigma": 0.633
+      }
+    }
   }
 }

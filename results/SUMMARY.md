@@ -1,6 +1,6 @@
 # Results in one place
 
-Every number here comes from a file in `results/`. The commands that make them are in `ext2_composition/README.md`.
+See [the run commands](../README.md) and [the composition training guide](../ext2_composition/README.md).
 
 ## Extension 2: five gases from a spectrum
 
@@ -25,7 +25,7 @@ Typical error (RMSE) of the final CNN in log10 units, where 1 means a factor of 
 | Truth inside the 68 percent bar | 70% | 71% | 68% | 71% | 70% |
 | Truth inside the 95 percent bar | 97% | 97% | 97% | 97% | 97% |
 
-So the error bars of the gases are honest on simulated planets.
+The nominal 68% intervals covered 68% to 71% of simulated gas values.
 
 ### Temperature
 
@@ -87,7 +87,7 @@ These 18 columns stay in the 47 features, although later data may have improved 
 
 ## Case studies
 
-These are examples and not a measure of accuracy. Nobody knows the true gas amounts of these planets. The known temperature is a check, and the model fails it.
+The four cards below show the original predictions. The archive provides a temperature check. It has no reference abundances for the five gases.
 
 | Planet | Planet score | Detection only | Predicted temperature | Known temperature | Oddness (flag above 5.92) |
 |---|---|---|---|---|---|
@@ -96,8 +96,33 @@ These are examples and not a measure of accuracy. Nobody knows the true gas amou
 | HD 189733 b | 0.949 | 0.939 | 596 ± 259 K | 1209 K | 4.20, normal |
 | HD 209458 b | 0.973 | 0.864 | 556 ± 280 K | 1459 K | 3.95, normal |
 
-Over all 27 real planets with enough data the middle temperature error is 387 K, and only 2 are inside their 68 percent bar. On simulated planets the same model is right most of the time. This gap between simulated and real spectra is what Extension 3 is for. Please do not use the gas numbers of real planets as measurements yet.
+The same four estimates after correction were 716 K, 1,504 K, 614 K and 563 K, respectively. The anomaly detector always sees the original spectrum.
 
-## Extensions 1 and 3
+## What changed after correction?
 
-Not in the repo yet. The cards and figures say so. `pipeline/INTERFACES.md` lists the files we need.
+We used the same spectrum and planet information on both passes. [The temperature check](checks/temperatures.csv) includes 27 planets with catalog temperatures and at least half the bins observed. It includes training hosts. The median absolute error went from 386.6 K to 391.5 K. Thirteen estimates got closer and fourteen got worse. Only 2 of 27 catalog values fell within one predicted standard deviation on either pass.
+
+The temperature check keeps the first record when two spectra cover the same number of bins, following the original analysis. Cards break ties using the smaller median uncertainty. This explains why the two tables can give different values for the same planet.
+
+[The held-out JWST comparison](ext3/jwst_comparison.csv) uses 17 spectra of seven planets. Fifteen are from TRAPPIST-1. The median absolute change in predicted temperature was 7.66 K. This comparison measures how much the predictions moved. It cannot establish gas accuracy.
+
+On 13,757 validation simulations the correction reduced mean absolute reconstruction error from 97.65 to 85.39 parts per million. In the default [matching experiment](../sim2real/README.md), the learned encoder improved first-choice matches on simulated spectra from 44.9% to 62.6%. Raw shapes did better on the JWST archive, matching 25 of 33 queries compared with 20 of 33 for the encoder. All correct matches came from the same publication as the query.
+
+## Unusual spectra
+
+We added one of four changes to 3,848 of 7,695 test spectra with feature signal-to-noise of at least 3. [The saved detector](checks/injections.csv) had ROC AUC 0.968. At the validation threshold of 5.92 it caught 34.2% of the changes and flagged 0.83% of unchanged spectra. A flag on an archive spectrum tells us which observation to inspect.
+
+## Raw detector frames
+
+We ran the full extraction code on 40 locally generated planets with the same file structure as the Ariel challenge. We used 28 for training, six for validation and six for testing. The [scores](ariel_simulation/metrics.csv) measure recovery of the known synthetic depths. They do not measure accuracy on the Kaggle dataset.
+
+| Fit | Median absolute error, AIRS (ppm) | Median absolute error, FGS1 (ppm) |
+|---|---:|---:|
+| Plain transit fit | 1500.7 | 497.3 |
+| Fit with jitter correction | 1651.6 | 465.0 |
+| PCA on the plain fit | 86.1 | 177.7 |
+| PCA with CNN correction | 87.8 | 176.5 |
+
+Validation selected the plain fit as the input for three principal components and the CNN as the final estimator. PCA alone had slightly lower AIRS error on the test set. The nominal 68% interval of the CNN covered only 45.7% of the test AIRS depths. The simulation uses the same transit function as the fit, so this is a controlled check of the implementation. No gas abundance labels were simulated.
+
+The six exported spectra all filled 34 bins. The composition and anomaly models ran on each. The main bands of CO and CO2 fall outside this wavelength range, so the cards omit those estimates. The JWST correction is only for archive spectra.

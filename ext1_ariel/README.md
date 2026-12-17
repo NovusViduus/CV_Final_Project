@@ -2,7 +2,11 @@
 
 Turns the raw detector frames of the [Ariel Data Challenge 2025](https://www.kaggle.com/competitions/ariel-data-challenge-2025) into a transit depth and an error at 283 wavelengths.
 
-**Status: the code is ready, but it has not been run on the real data yet.** It has only been tested on simulated files with the same layout. There are no results to report until the steps below are done.
+## Run locally
+
+We ran `python -m ext1_ariel.demo` on locally generated frames. See [the results](../results/SUMMARY.md#raw-detector-frames). The competition dataset has not been evaluated. Keep the two runs separate.
+
+The local demo uses the team’s shared wavelength grid. Follow the [root setup](../README.md) first. Each of 40 planets has one simulated visit with 187 AIRS read pairs, 12 times as many FGS1 pairs and synthetic noise. The generator uses seeds 5330 through 5369. The planet split uses seed 0, with 28 training planets and six each for validation and testing. The local CNN uses one seed and 40 epochs. All tuning and scaling use training or validation rows. The six test exports go through the same pipeline as the Kaggle exports.
 
 ## Run it on Kaggle
 

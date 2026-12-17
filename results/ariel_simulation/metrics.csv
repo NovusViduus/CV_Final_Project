@@ -1,0 +1,33 @@
+model,target,metric,value
+Baseline,FGS1,rmse_ppm,488.17647
+Baseline,FGS1,median_abs_error_ppm,497.32000
+Baseline,FGS1,r2,0.99222
+Baseline,FGS1,coverage68,0.16667
+Baseline,AIRS-CH0,rmse_ppm,2329.51969
+Baseline,AIRS-CH0,median_abs_error_ppm,1500.70086
+Baseline,AIRS-CH0,r2,0.80844
+Baseline,AIRS-CH0,coverage68,0.66253
++ jitter,FGS1,rmse_ppm,537.47058
++ jitter,FGS1,median_abs_error_ppm,464.95224
++ jitter,FGS1,r2,0.99056
++ jitter,FGS1,coverage68,0.33333
++ jitter,AIRS-CH0,rmse_ppm,2553.71730
++ jitter,AIRS-CH0,median_abs_error_ppm,1651.60011
++ jitter,AIRS-CH0,r2,0.76979
++ jitter,AIRS-CH0,coverage68,0.66903
++ PCA,FGS1,rmse_ppm,280.20364
++ PCA,FGS1,median_abs_error_ppm,177.68988
++ PCA,FGS1,r2,0.99744
++ PCA,FGS1,coverage68,0.50000
++ PCA,AIRS-CH0,rmse_ppm,137.77824
++ PCA,AIRS-CH0,median_abs_error_ppm,86.13496
++ PCA,AIRS-CH0,r2,0.99933
++ PCA,AIRS-CH0,coverage68,0.46690
++ CNN,FGS1,rmse_ppm,280.81200
++ CNN,FGS1,median_abs_error_ppm,176.46624
++ CNN,FGS1,r2,0.99742
++ CNN,FGS1,coverage68,0.50000
++ CNN,AIRS-CH0,rmse_ppm,138.36434
++ CNN,AIRS-CH0,median_abs_error_ppm,87.78650
++ CNN,AIRS-CH0,r2,0.99932
++ CNN,AIRS-CH0,coverage68,0.45745
