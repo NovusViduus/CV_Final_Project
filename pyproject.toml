@@ -1,0 +1,13 @@
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]
+markers = ["slow: needs the real data or a long run"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 110
+
+[tool.ruff.lint]
+extend-ignore = ["C408"]        # dict(a=1) is easier to read in our tables
