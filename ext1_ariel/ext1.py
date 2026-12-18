@@ -214,7 +214,16 @@ def fit_shape(hours, flux, star, A):
         left = 1 - blocked_light(hours, star, *p)
         return flux - A @ np.linalg.lstsq(A * left[:, None], flux, rcond=None)[0] * left
 
-    starts = [(t0, 0.1, 0.2) for t0 in np.linspace(*np.quantile(hours, [0.15, 0.85]), 40)]
+    # A grazing orbit can miss the star entirely at the default radius.
+    # In that case the objective is flat and the depth cannot be fitted.
+    # Use only the orbit to get an overlapping start. Keep the original bounds.
+    impact = star["sma"] * abs(np.cos(np.radians(star["i"])))
+    radius = 0.1
+    if impact >= 1 + radius - 0.5 / 400:
+        if impact >= 1.4 - 0.5 / 400:
+            raise ValueError("No overlap is possible within the fitted radius range.")
+        radius = min(0.4, impact - 1 + 0.05)
+    starts = [(t0, radius, 0.2) for t0 in np.linspace(*np.quantile(hours, [0.15, 0.85]), 40)]
     start = min(starts, key=lambda p: np.sum(residual(p) ** 2))
     bounds = ([hours[0], 0.005, 0.0], [hours[-1], 0.4, 1.0])
     return least_squares(residual, start, bounds=bounds, x_scale=[0.1, 0.01, 0.1]).x

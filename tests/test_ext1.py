@@ -150,3 +150,37 @@ def test_failed_fits_cannot_leave_too_few_training_planets(tmp_path):
         np.savez(path, **data)
     with pytest.raises(ValueError, match="usable training"):
         ext1.learn(tmp_path / "curves", tables, tmp_path / "ext1", seeds=1, epochs=1)
+
+
+def test_grazing_planet_has_an_identifiable_transit():
+    """Ariel 3062170297. At radius 0.10, the planet never intersects the star."""
+    star = dict(P=7.532734136637172, sma=16.829360408679374, i=86.16961755832372)
+    hours = np.linspace(0, 7.8, 187)
+    design = ext1.design(hours, None)
+    assert not ext1.blocked_light(hours, star, 3.9, .10, .2).any()
+    # Test a known synthetic radius, without using the challenge spectrum as an input.
+    dip = ext1.blocked_light(hours, star, 3.9, .16, .3)
+    flux = 1 - dip + np.random.default_rng(0).normal(0, 1e-6, len(hours))
+    shape = ext1.fit_shape(hours, flux, star, design)
+    depth, err = ext1.fit_depths(hours, flux[:, None], star, shape, design)
+    assert depth[0] == pytest.approx(.16**2, abs=5e-4)
+    assert np.isfinite(err[0]) and err[0] > 0
+
+
+def test_no_possible_transit_is_explicit():
+    hours = np.linspace(0, 7.8, 187)
+    star = dict(P=7.5, sma=17., i=80.)
+    with pytest.raises(ValueError, match="overlap"):
+        ext1.fit_shape(hours, np.ones_like(hours), star, ext1.design(hours, None))
+
+
+def test_full_notebook_uses_the_same_detector():
+    """Logging callbacks are the only instrumentation in the 1,100-planet run."""
+    import json
+    import re
+
+    root = Path(ext1.__file__).parent
+    book = json.loads((root / "ext1_full.ipynb").read_text())
+    embedded = "".join(book["cells"][1]["source"]).split("\n", 1)[1]
+    detector = re.sub(r"(?ms)^ *# Begin progress\n.*?^ *# End progress\n", "", embedded)
+    assert detector == (root / "ext1.py").read_text()
