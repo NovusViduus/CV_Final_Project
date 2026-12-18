@@ -54,18 +54,18 @@ for b,s,size,f in [
 
 x,w=49,621
 y=heading(x,274,"Measuring a transit")
-y=para(x,y,w,"A planet looks larger where its atmosphere absorbs light. We tracked the star in simulated Ariel images using optical flow. We fit transit depths at 283 wavelengths for 1,100 planets.")
-figs=[("infrared.pdf", x, y+17, w)]
-y=para(x,y+302,w,"On 165 test planets, the CNN cut median error by 46.6%. PCA had lower RMSE. One planet caused 88.3% of the CNN’s squared error.")
-y=heading(x,y+24,"Spectra or images?")
-y=para(x,y,w,"We split 91,392 ABC spectra by star system. A 1D CNN read each spectrum in order. A vision transformer saw wavelength pairs as pixels.")
-y=heading(x,y+24,"Missing wavelengths")
-y=para(x,y,w,"The 34 Ariel bins miss the main carbon monoxide band. With only those bins, carbon monoxide R² fell from 0.65 to 0.17 in validation. Methane stayed near 0.93.")
+figs=[("transit.pdf", x, y+12, w)]
+y=para(x,y+255,w,"Ariel training simulation. The star dimmed by 2.4% during a grazing transit.",29,36,"I")
+y=para(x,y+15,w,"We tracked the star with optical flow and fit transit depths at 283 wavelengths for 1,100 planets.",31,39)
+figs.append(("infrared.pdf", x, y+8, w))
+y=para(x,y+287,w,"On 165 test planets, the CNN cut median error by 46.6%. PCA had lower RMSE. One planet caused 88.3% of the CNN’s squared error.",31,39)
+y=heading(x,y+20,"Missing wavelengths")
+y=para(x,y,w,"The 34 Ariel bins miss the main carbon monoxide band. With just those bins, validation R² fell from 0.65 to 0.17 for carbon monoxide. Methane stayed near 0.93.",31,39)
 print("left", y)
 x,w=721,905
 y=heading(x,274,"One transit, two ways to read it")
 figs.append(("spectrum.pdf",x,347,w))
-y=para(x,978,w,"WASP-39 b observed with JWST. Each pixel below the spectrum pairs two wavelengths in µm. Gray marks missing data.",29,36,"I")
+y=para(x,978,w,"WASP-39 b observed with JWST. The CNN read the spectrum in order. Each image pixel pairs two wavelengths in µm. Gray marks gaps.",29,36,"I")
 y=heading(x,y+20,"Gas estimates on simulated planets (R²)")
 y=para(x,y,w,"The CNN scored highest for all five gases on 13,142 spectra.",30,38)
 data=[["Gas","MLP","Vision transformer","1D CNN"],

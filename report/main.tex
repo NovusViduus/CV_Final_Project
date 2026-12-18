@@ -62,11 +62,18 @@ The ABC Level 2 data~\cite{abc} gave us 91,392 spectra on a common grid of 52 bi
 We obtained 1,006 transmission spectra from the NASA Exoplanet Archive~\cite{nasa}. We combined overlapping measurements into the same 52 bins using inverse variance weights. We kept a bin when the data covered at least half its width. Only 54 spectra covered at least 26 bins, our cutoff for running the composition model on archive data. We matched catalog entries by host identifier and orbital period within 1\%.
 
 \subsection{Extracting a spectrum from detector frames}
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{figures/transit.pdf}
+\caption{A simulated grazing transit in the Ariel training set (ID 3062170297)~\cite{ariel}. Left, the mean of 20 calibrated guide images on the $32\times32$ pixel sensor. Right, the same star's brightness in 187 time bins, relative to the median of the first 20 bins. At 3.34 hours the star was 2.4\% dimmer.}
+\label{fig:transit}
+\end{figure}
+
 Each simulated visit included a visible channel from the fine guidance sensor (FGS1) and 282 infrared samples from the Ariel infrared spectrometer (AIRS-CH0). We converted digital counts using the gain and offset, masked defective pixels, applied the pixel linearity correction and subtracted the short read from the long read. We corrected for dark current and the flat field, estimated the background from the outer rows and measured the star's flux in the central 12 rows.
 
 We estimated motion relative to the mean frame using a Lucas--Kanade optical flow fit~\cite{lk}. We allowed the brightness to change so the fit could distinguish dimming from motion. We tracked both axes on FGS1 but only the vertical axis on AIRS. A horizontal displacement there would shift wavelengths. We applied a Kalman filter~\cite{kalman} and a backward smoothing pass to the tracks, then grouped each visit into 187 time bins.
 
-For each detector we fit the transit midpoint, radius ratio and limb darkening to the summed light curve. We held that shape fixed to estimate depth at each wavelength. The baseline included a quadratic drift. A second fit added motion terms. One grazing orbit exposed a problem with the initial guess. At a radius ratio of 0.10 the planet missed the star entirely, leaving no transit signal to fit. We used the orbital inclination and separation to start with an overlap for that case. The other 1,099 starting values stayed the same.
+For each detector we fit the transit midpoint, radius ratio and limb darkening to the summed light curve. We held that shape fixed to estimate depth at each wavelength. The baseline included a quadratic drift. A second fit added motion terms. The dip in \figref{fig:transit} was clear in the data, but our initial fit missed it. At the initial radius ratio of 0.10, the modeled planet never crossed the star. We used the orbital inclination and separation to start with an overlap for that case. The other 1,099 starting values stayed the same.
 
 We combined visits by inverse variance and chose the fit with the lower validation median absolute error. We excluded ten training fits whose median depth ratio to the reference fell outside the interval $(0.5,2)$. We kept every validation and test planet. Principal component analysis (PCA) on the normalized training spectra supplied a prior on spectral shape. We tried 1, 2, 3, 5, 8 and 12 components. Validation selected three components and the fit without motion terms.
 
@@ -113,7 +120,7 @@ We measured the noise-weighted reconstruction error and the mean distance to the
 
 \section{Experiments and Results}
 \subsection{Checking the original detection scores}
-Our five-model stacking ensemble gave an area under the receiver operating characteristic curve (AUC) of 0.9770 on 15,737 Kepler signals in five folds. On 2,636 TESS signals, removing follow-up information reduced AUC from 0.9938 to 0.9455. Counts of later observations can give away which candidates people had already identified as likely planets. We show both scores with each matched example.
+Our five-model ensemble reached an area under the receiver operating characteristic curve (AUC) of 0.9770 in five folds on 15,737 Kepler signals. On 2,636 TESS signals, removing follow-up information reduced AUC from 0.9938 to 0.9455. Later observation counts can reveal which candidates already looked promising.
 
 \subsection{Recovering transit depth from detector images}
 
@@ -125,7 +132,7 @@ The CNN had a higher root mean square error (RMSE) than PCA alone. We traced 88.
 
 \subsection{Do the images help?}
 \gasTable
-We compared the estimated log abundances to the known ABC values. One dex is a factor of ten. The CNN had the highest $R^2$ for every gas (\tabref{tab:gas}). Averaged over the five gases, $R^2$ was 0.843 for the CNN, 0.825 for the MLP and 0.815 for the ViT. For carbon dioxide the gap between the CNN and ViT was only 0.010. For carbon monoxide it was 0.086. The simpler MLP also outperformed the ViT on carbon monoxide.
+The CNN had the highest $R^2$ for all five ABC gas abundances (\tabref{tab:gas}). One dex represents a factor of ten. Mean $R^2$ was 0.843 for the CNN, 0.825 for the MLP and 0.815 for the ViT. The CNN led the ViT by 0.010 for carbon dioxide and 0.086 for carbon monoxide.
 
 We tested how much the CNN depended on the wavelength range. All 165 extracted Ariel spectra filled 34 of our 52 bins. We hid the other 18 bins in the ABC validation set, keeping the same planet information and noise draw. Carbon monoxide $R^2$ fell from 0.651 to 0.169, while methane changed from 0.933 to 0.928 (\figref{fig:mask}). The most important bin for carbon monoxide in our permutation test was $4.60\um$. The corresponding bin for carbon dioxide was $4.31\um$. Both lie beyond the AIRS range, which ends near $3.90\um$. Methane still has a band near $3.3\um$.
 
@@ -167,20 +174,20 @@ We compared predicted equilibrium temperatures with NASA catalog values~\cite{ps
 
 For K2-18~b (\figref{fig:temp}), the estimate fell from 1,522 to 1,504~K. It moved 18~K closer and still missed the catalog value of 284~K by 1,220~K. Fewer than 5\% of our ABC training spectra came from planets cooler than 393~K.
 
-We separately checked the 17 held-out \jw{} spectra that met the composition model's coverage cutoff. The median absolute change in temperature prediction was 7.66~K. Fifteen of these records came from the TRAPPIST-1 system. Without gas labels we can measure how far the estimates moved, but not whether they improved.
+On the 17 held-out \jw{} spectra with enough coverage, the median absolute change in predicted temperature was 7.66~K. Fifteen records came from TRAPPIST-1. The archive lacks the gas labels needed to check accuracy.
 
 \subsection{Detecting injected anomalies}
 \oddTable
-We randomly selected 3,848 of the 7,695 test spectra and added one change to each before drawing instrument noise for every row. We added an absorption feature, increased the short-wavelength slope to simulate haze, flattened features below a cloud level or shifted an entire instrument channel. We used equal numbers of all four changes.
+We randomly modified 3,848 of 7,695 test spectra, then added instrument noise to every row. Equal groups received an extra absorption band, a haze slope, cloud flattening or an offset across one instrument channel.
 
 The combined score reached an AUC of 0.968. At the validation cutoff, it flagged 1,317 of the 3,848 modified spectra and 32 of the 3,847 unchanged spectra, a false alarm rate of 0.83\%. It caught most haze cases but missed nine out of ten cloud cases (\tabref{tab:odd}). The nearest-neighbor score alone caught 40.3\% of changes at its own cutoff, despite its lower AUC of 0.851.
 
-Roman et al.~\cite{roman2026} reported AUCs of 0.884 on spectra and 0.954 on autoencoder features for $k$-means at 50~ppm noise. We also saw a benefit from the learned representation. The same nearest-neighbor rule gave an AUC of 0.764 on PCA features and 0.851 on autoencoder features. The two studies used different anomalies, noise and scoring rules, so the absolute scores are not directly comparable.
+At 50~ppm noise, Roman et al.~\cite{roman2026} reported $k$-means AUCs of 0.884 on spectra and 0.954 on autoencoder features. Our nearest-neighbor AUC rose from 0.764 on PCA features to 0.851 on autoencoder features. Different anomalies and noise models prevent a direct comparison.
 
 \section{Discussion and Summary}
-We expected the image representation to help with widely separated absorption bands. The 1D CNN did better, though we also changed the architecture and training schedule. The coverage experiment gives a cleaner answer. Hiding the strongest carbon monoxide band cost far more than switching networks.
+The 1D CNN beat the transformer, though training schedules and architectures also differed. Holding the model fixed gave a clearer result. Hiding the strongest carbon monoxide band cost far more than switching networks.
 
-On two tasks we got a better answer on simulations and lost that advantage on real data. The encoder matched more ABC spectra but fewer \jw{} records. Reversing the generator's changes helped simulated depth recovery and barely moved the temperature estimates. A better test would pair independent observations of the same planet across instruments. Even an accurate temperature would only indirectly support the gas predictions.
+The encoder matched more ABC spectra but fewer \jw{} records. The correction reduced simulated depth error but barely changed our temperature predictions on real data. We would next compare independent observations of the same planet across instruments. Even an accurate temperature would only indirectly support the gas predictions.
 
 \noindent\textit{Reproducibility.} Code, split rules and result tables are at \url{https://github.com/NovusViduus/CV_Final_Project}.
 
