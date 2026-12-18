@@ -34,8 +34,12 @@
 \section{Experiments and Results}
 % Refer to tables and figures with \ref. Remove unused figures before submission.
 \subsection{Spectrum Extraction}
-% Report the 40-planet local simulation separately from the masked ABC check.
-% The local table in results/ariel_simulation/metrics.csv has no Kaggle scores.
+% Discuss the grazing transit, training-only filter and uncertainty coverage here.
+\begin{table}[!ht]
+\caption{Ariel Data Challenge 2025. Median absolute depth errors for FGS1 and AIRS and AIRS RMSE in ppm on 165 held-out planets. Coverage is the fraction of AIRS depths within one predicted standard deviation.}
+\label{tab:ariel}
+\centering\footnotesize\arieldata
+\end{table}
 \subsection{Atmospheric Composition}
 % Compare models on the 13,142 held-out spectra and discuss the 34-bin validation check.
 \begin{table}[!ht]

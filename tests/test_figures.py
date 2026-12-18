@@ -71,3 +71,28 @@ def test_image_data_is_flipped_with_its_labels(wl):
     drawn = ax.images[0]
     assert drawn.get_array()[51, 51] == 1 and drawn.origin == "lower"
     plt.close(fig)
+
+
+def test_ariel_figure_prefers_the_challenge_metrics(tmp_path, monkeypatch):
+    """Ariel challenge error bars must never silently show local simulation scores."""
+    import pandas as pd
+
+    monkeypatch.chdir(tmp_path)
+    for folder, shift in (("ext1", 0), ("ariel_simulation", 100)):
+        dest = tmp_path / "results" / folder
+        dest.mkdir(parents=True)
+        pd.DataFrame(
+            [(name, band, "median_abs_error_ppm", val + shift)
+             for name, val in [("Baseline", 92), ("+ jitter", 93), ("+ PCA", 21), ("+ CNN", 22)]
+             for band in ["AIRS-CH0", "FGS1"]],
+            columns=["model", "target", "metric", "value"]
+        ).to_csv(dest / "metrics.csv", index=False)
+    figures = []
+    monkeypatch.setattr(M, "save", lambda fig, name: figures.append(fig))
+    M.fig_waiting(1)
+    fig, = figures
+    assert len(fig.axes) == 2
+    assert "Ariel Data Challenge" in fig._suptitle.get_text()
+    for ax in fig.axes:
+        assert sorted(bar.get_width() for bar in ax.patches) == [21, 22, 92, 93]
+    plt.close(fig)

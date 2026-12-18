@@ -112,7 +112,26 @@ On 13,757 validation simulations the correction reduced mean absolute reconstruc
 
 We added one of four changes to 3,848 of 7,695 test spectra with feature signal-to-noise of at least 3. [The saved detector](checks/injections.csv) had ROC AUC 0.968. At the validation threshold of 5.92 it caught 34.2% of the changes and flagged 0.83% of unchanged spectra. A flag on an archive spectrum tells us which observation to inspect.
 
-## Raw detector frames
+## Ariel Data Challenge 2025
+
+We processed all 1,100 labeled simulations. The fixed split held out 165 planets for validation and 165 for testing. Of the 770 assigned to training, 760 passed the preset fit filter. The ten excluded training fits include the grazing transit. No validation or test planet was removed.
+
+The first pass saved 1,099 spectra. We recovered the remaining one by starting the transit fit with a planet radius large enough for the orbit to cross the edge of the star. We verified that the other 1,099 initial values were unchanged. The reference spectrum was never used to choose that radius.
+
+Validation selected the plain transit fit as input to three principal components. We trained five CNNs. The selected method was **PCA and CNN**. The table shows results from the private Kaggle GPU run on our held-out split of the labeled data. There was no leaderboard submission.
+
+| Method | FGS1 median absolute error (ppm) | AIRS median absolute error (ppm) | AIRS RMSE (ppm) | AIRS coverage within one predicted standard deviation |
+|---|---:|---:|---:|---:|
+| Plain fit | 389.0 | 508.6 | 2723.4 | 87.6% |
+| Jitter correction | 478.4 | 632.4 | 3255.5 | 87.0% |
+| PCA | 340.3 | 382.7 | 2497.4 | 84.8% |
+| PCA and CNN | 293.4 | 271.6 | 2633.5 | 65.6% |
+
+The CNN reduced median absolute AIRS error by 46.6% relative to the plain fit. Its RMSE was higher than PCA alone. One planet accounted for 88.3% of the CNN’s total squared infrared error. We kept it in the test set. See `ext1_ariel/verify_results.py` for the calculation.
+
+All 165 test spectra passed through the composition and anomaly models. This checks the connection between stages. The Ariel labels are transit depths and cannot verify predicted gas abundances.
+
+## Local detector simulation
 
 We ran the full extraction code on 40 locally generated planets with the same file structure as the Ariel challenge. We used 28 for training, six for validation and six for testing. The [scores](ariel_simulation/metrics.csv) measure recovery of the known synthetic depths. They do not measure accuracy on the Kaggle dataset.
 

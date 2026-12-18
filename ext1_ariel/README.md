@@ -16,6 +16,8 @@ One orbit in the training set grazes the star. For that geometry, the default st
 
 The original split is 770 training, 165 validation and 165 test planets. The quality filter excludes poor training fits only. Keep every validation and test case. To reproduce the end-to-end run, train on the full labeled set with the five default seeds and read the resulting metrics and split from the output ZIP.
 
+The [full results](../results/SUMMARY.md#ariel-data-challenge-2025) use the labeled competition data. The saved detector scores are in `results/ext1/metrics.csv`. To check them after unzipping the full run, use `python -m ext1_ariel.verify_results results/ext1 PATH_TO_ARIEL`. The second argument points to the folder with `train.csv` and `wavelengths.csv`.
+
 ## Run a smaller sample on Kaggle
 
 The full data set is about 250 GB, so do not download it. The notebook runs where the data already is.
