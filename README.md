@@ -6,6 +6,17 @@ Graeme Huntley, Shreya Sundaram, Jayasimha Shivanna and Wenqi Hao
 
 Our earlier project used Kepler and TESS data to ask whether a dip in starlight came from a planet. This time we wanted to see what we could learn about the planet’s atmosphere. We extracted spectra from simulated detector frames. We compared a model that reads a transit spectrum in wavelength order with one that reads it as an image. We also tested whether a correction learned on simulations helps with real telescope observations and whether we can flag unusual spectra.
 
+## Report, poster and results
+
+| Material | View | Download or edit |
+|---|---|---|
+| IEEE paper, team review draft | [Five-page PDF](deliverables/CS5330-Report-Review.pdf) | [Overleaf ZIP](deliverables/CS5330-IEEE-Source.zip) · [LaTeX source](report/) |
+| Showcase poster | [36 × 24 inch PDF](deliverables/CS5330-Poster.pdf) | [Poster source ZIP](deliverables/CS5330-Poster-Source.zip) · [Editable files](presentation/poster/) |
+| Results | [One-page PDF](deliverables/CS5330-Results.pdf) | [Team results](results/SUMMARY.md) · [Graeme’s JWST and ABC experiments](results/ext3/README.md) |
+| Project code | [Run instructions](#run-the-four-examples) | [Code and README ZIP](deliverables/CS5330-Code.zip) |
+
+The paper is an AI-assisted review draft. See the [report notes](report/README.md) for the sources behind each result. The code ZIP excludes datasets and videos.
+
 ## Run the four examples
 
 Use Python 3.11 or newer. We ran the combined project on a Mac using Python 3.14.7 and CPU inference. Run these commands from the project folder.

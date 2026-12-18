@@ -1,49 +1,71 @@
-% Inputs: results/checks/gas_r2.csv and results/ext2/metrics.csv.
-\newcommand{\gasdata}{%
+% Derived from results/ext1/metrics.csv. Depth errors in parts per million.
+\newcommand{\detectorTable}{%
+\begin{table}[!t]
+\caption{Transit depth errors on 165 held-out Ariel planets. The first two columns of values are median absolute errors. All errors are in parts per million (ppm).}
+\label{tab:depth}
+\centering\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Method & FGS1 & AIRS & AIRS RMSE \\
+\midrule
+Plain transit fit & 389.0 & 508.6 & 2,723.4 \\
+Fit with motion terms & 478.4 & 632.4 & 3,255.5 \\
+PCA on the plain fit & 340.3 & 382.7 & \textbf{2,497.4} \\
+PCA with CNN correction & \textbf{293.4} & \textbf{271.6} & 2,633.5 \\
+\bottomrule
+\end{tabular*}
+\end{table}}
+% Source: results/ext2/test_predictions.npz. The networks share the same noise draw.
+\newcommand{\gasTable}{%
+\begin{table}[!t]
+\caption{Gas abundance estimates for 13,142 ABC test spectra. The first three scores are $R^2$. The CNN error is in dex.}
+\label{tab:gas}
+\centering\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
 Gas & MLP & ViT & 1D CNN & CNN RMSE \\
 \midrule
-Water & 0.868 & 0.870 & \textbf{0.879} & 0.604 \\
-Carbon dioxide & 0.934 & 0.932 & \textbf{0.942} & 0.347 \\
-Carbon monoxide & 0.600 & 0.550 & \textbf{0.635} & 0.523 \\
-Methane & 0.929 & 0.928 & \textbf{0.935} & 0.442 \\
-Ammonia & 0.794 & 0.793 & \textbf{0.820} & 0.608 \\
+Water & 0.868 & 0.870 & \textbf{0.879} & 0.60 \\
+Carbon dioxide & 0.934 & 0.932 & \textbf{0.942} & 0.35 \\
+Carbon monoxide & 0.600 & 0.550 & \textbf{0.635} & 0.52 \\
+Methane & 0.929 & 0.928 & \textbf{0.935} & 0.44 \\
+Ammonia & 0.794 & 0.793 & \textbf{0.820} & 0.61 \\
 \bottomrule
-\end{tabular*}}
-% Inputs: sim2real/reference/metrics-5330.json through metrics-5332.json.
-\newcommand{\matchdata}{%
+\end{tabular*}
+\end{table}}
+% Source: sim2real/reference/metrics-533[012].json, test only.
+\newcommand{\matchTable}{%
+\begin{table}[!t]
+\caption{Correct first matches across training seeds. Each simulated query has 32 candidates. The archive search has 17 to 39 candidates per query.}
+\label{tab:matches}
+\centering\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
 \toprule
-Test and method & 5330 & 5331 & 5332 \\
+Data and representation & 5330 & 5331 & 5332 \\
 \midrule
-ABC, raw shape & 44.9\% & 42.5\% & 45.3\% \\
-ABC, encoder & 62.6\% & 65.6\% & 63.3\% \\
-JWST, raw shape & 25/33 & 25/33 & 25/33 \\
-JWST, encoder & 20/33 & 21/33 & 24/33 \\
+ABC, raw spectrum & 44.9\% & 42.5\% & 45.3\% \\
+ABC, learned features & 62.6\% & 65.6\% & 63.3\% \\
+JWST, raw spectrum & 25/33 & 25/33 & 25/33 \\
+JWST, learned features & 20/33 & 21/33 & 24/33 \\
 \bottomrule
-\end{tabular*}}
-% Inputs: python -m sim2real.calibrate and results/checks/temperatures.csv.
-\newcommand{\transferdata}{%
+\end{tabular*}
+\end{table}}
+% Source: results/checks/injections.csv. Validation cutoff, not matched test FPR.
+\newcommand{\oddTable}{%
+\begin{table}[!t]
+\caption{Injected changes detected at the fixed validation threshold of 5.92. Each group contained 962 spectra.}
+\label{tab:odd}
+\centering\small\renewcommand{\arraystretch}{1.1}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Check & Before & After \\
+Change & Flagged & Recall \\
 \midrule
-Simulated depth, mean absolute error & 97.65 ppm & 85.39 ppm \\
-Catalog temperature, median absolute error & 386.6 K & 391.5 K \\
-Catalog temperature within $1\sigma$ & 2/27 & 2/27 \\
-\bottomrule
-\end{tabular*}}
-
-% Source: results/ext1/metrics.csv, Kaggle simulation. All depth errors in ppm.
-\newcommand{\arieldata}{%
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
-\toprule
-Method & FGS1 & AIRS & AIRS RMSE & Coverage \\
+Haze slope & 601 & 62.5\% \\
+Channel offset & 472 & 49.1\% \\
+Additional absorption & 155 & 16.1\% \\
+Cloud flattening & 89 & 9.3\% \\
 \midrule
-Plain fit & 389.0 & 508.6 & 2723.4 & 87.6\% \\
-Jitter correction & 478.4 & 632.4 & 3255.5 & 87.0\% \\
-PCA & 340.3 & 382.7 & 2497.4 & 84.8\% \\
-PCA and CNN & 293.4 & 271.6 & 2633.5 & 65.6\% \\
+All four types & 1,317 & 34.2\% \\
 \bottomrule
-\end{tabular*}}
+\end{tabular*}
+\end{table}}

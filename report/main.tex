@@ -1,73 +1,189 @@
-% The team writes each section here. See README.md for sources and build commands.
-\documentclass[conference]{IEEEtran}
-\usepackage{amsmath,graphicx,cite,booktabs}
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite,microtype,etoolbox}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Reading Exoplanet Atmospheres from Transit Spectra},pdfauthor={Graeme Huntley, Shreya Sundaram, Jayasimha Shivanna, Wenqi Hao}}
+\patchcmd{\abstract}{---}{\enspace}{}{}
+\newcommand{\um}{\ensuremath{\,\mu\mathrm{m}}}
+\newcommand{\jw}{\textit{JWST}}
+\newcommand{\figref}[1]{Fig.~\ref{#1}}
+\newcommand{\tabref}[1]{Table~\ref{#1}}
+\newcommand{\sig}{\ensuremath{\pm1\sigma}}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
 \input{tables}
+\makeatletter
+\def\ps@review{\def\@oddhead{}\def\@evenhead{}\def\@oddfoot{\hfil\footnotesize\textit{CS 5330 \enspace $\cdot$ \enspace Team review draft}\hfil\llap{\footnotesize\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{review}
 \title{Reading Exoplanet Atmospheres\\from Transit Spectra}
 \author{\IEEEauthorblockN{Graeme Huntley, Shreya Sundaram, Jayasimha Shivanna, and Wenqi Hao}
-\IEEEauthorblockA{Northeastern University}}
+\IEEEauthorblockA{Northeastern University\\CS 5330, Pattern Recognition and Computer Vision}}
 \begin{document}
-\maketitle
-
+\maketitle\thispagestyle{review}
 \begin{abstract}
-% Write this last. Limit the abstract to 200 words.
+We tested whether turning a transit spectrum into an image helps a model estimate the gases in an exoplanet's atmosphere. A one-dimensional convolutional network achieved higher $R^2$ than a vision transformer on all five gases across 13,142 simulated test spectra. For carbon monoxide, wavelength coverage mattered more than the choice of model. When we restricted the input to the 34 bins covered by the simulated Ariel detectors, carbon monoxide $R^2$ fell from 0.65 to 0.17 on validation data. Methane stayed near 0.93. We also extracted spectra from detector images for 1,100 simulated planets. On 165 held-out planets, a learned correction reduced median absolute infrared depth error by 46.6\%, from 509 to 272 parts per million. On 27 observed planets, a separate correction trained on simulations increased median absolute temperature error from 387 to 391~K. We could check the predicted temperatures against catalog values, but the archive lacked reference gas abundances.
 \end{abstract}
 
 \section{Introduction}
-% What did the Kepler and TESS detection project leave unanswered?
-% Which quantities are known on the ABC simulations and on the archive data?
+In our last project we used the Kepler and TESS catalogs to decide whether a planet caused a dip in a star's brightness. This time we asked what the same dip looks like at different wavelengths.
+
+The fraction of light a planet blocks is roughly the squared ratio of its apparent radius to the star's radius. Where the atmosphere absorbs more light the planet looks slightly larger. Plotting this transit depth against wavelength gives a transmission spectrum.
+
+For WASP-39~b the dip is deeper near $2.8\um$ than near $2.1\um$ (\figref{fig:input}). A one-dimensional convolutional network can read the change along the wavelength axis. We also made images in which each pixel compares two wavelengths and trained a vision transformer on them.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/spectrum.pdf}
+\caption{One NIRSpec observation of WASP-39~b from the James Webb Space Telescope (\jw)~\cite{nasa}. The top plot shows measured depths and their uncertainties. Both axes of each image below give wavelength in micrometers. Color encodes the angular relationship between two samples. Gray marks missing observations.}
+\label{fig:input}
+\end{figure}
+
+Motion on the detector can change the light we measure. A telescope may also miss the wavelength where a gas absorbs most strongly. We tested both effects, then checked how well the models handled real observations.
 
 \section{Related Work}
-% Discuss at least three papers. Use \cite{abc}, \cite{yip2021}, \cite{simgan},
-% \cite{simclr} or \cite{roman2026} where relevant. Check the papers first.
+Changeat and Yip~\cite{abc} provide simulated spectra, atmospheric parameters and bin uncertainties in the Atmospheric Big Challenge (ABC) database. Their data let us hide wavelengths while holding the simulated atmosphere fixed.
+
+Wang and Oates~\cite{gramian} turned time series into images by combining the angles of pairs of samples. We used wavelength order in place of time. We divided those images into patches following Dosovitskiy et al.~\cite{vit}. Yip et al.~\cite{yip2021} tested whether atmospheric retrieval models rely on physically relevant parts of a spectrum. We followed up on that question by shuffling one wavelength bin at a time and then masking whole regions.
+
+Shrivastava et al.~\cite{simgan} trained a network to make synthetic images resemble real ones while penalizing changes to the input. We adapted that approach to spectra. Chen et al.~\cite{simclr} trained an encoder to associate two augmented views of one image. Our two views came from adding instrument noise and applying the learned correction to the same simulation.
+
+Roman et al.~\cite{roman2026} used autoencoder features to find atmospheres rich in carbon dioxide. We used an autoencoder to look for several kinds of changes, including an offset in one instrument channel. An instrument problem can produce an unusual spectrum even when the atmosphere is ordinary.
 
 \section{Methods}
-% State the 52-bin grid, noise model, masks, star splits and target units.
-\subsection{Spectrum Extraction}
-% Jayasimha. Describe calibration, optical flow, Kalman smoothing, transit fitting, PCA and CNN.
-\subsection{Atmospheric Composition}
-% Shreya. Inputs to the CNN and ViT, MLP baseline and validation selection rule.
-\subsection{Simulation to Reality}
-% Graeme. Distinguish the forward GAN, contrastive encoder and reverse ridge fit.
-\subsection{Oddball Detection}
-% Wenqi. State the signal cut, injected changes and validation threshold.
+\subsection{Data and evaluation splits}
+The Ariel Data Challenge 2025~\cite{ariel} provided simulated detector frames and reference depths at 283 wavelengths. We shuffled the 1,100 labeled planets with seed 0, keeping visits together. We used 770 planets for training, 165 for validation and 165 for testing. These are our own splits of the labeled data.
+
+The ABC Level 2 data~\cite{abc} gave us 91,392 spectra on a common grid of 52 bins spanning $0.55$ to $7.28\um$. Several spectra can belong to one planet. We split by host system to keep related examples together. The training, validation and test sets contained 64,481, 13,769 and 13,142 spectra, respectively. The test set represented 780 planets in 686 systems.
+
+We obtained 1,006 transmission spectra from the NASA Exoplanet Archive~\cite{nasa}. We combined overlapping measurements into the same 52 bins using inverse variance weights. We kept a bin when the data covered at least half its width. Only 54 spectra covered at least 26 bins, our cutoff for running the composition model on archive data. We matched catalog entries by host identifier and orbital period within 1\%.
+
+\subsection{Extracting a spectrum from detector frames}
+Each simulated visit included a visible channel from the fine guidance sensor (FGS1) and 282 infrared samples from the Ariel infrared spectrometer (AIRS-CH0). We converted digital counts using the gain and offset, masked defective pixels, applied the pixel linearity correction and subtracted the short read from the long read. We corrected for dark current and the flat field, estimated the background from the outer rows and measured the star's flux in the central 12 rows.
+
+We estimated motion relative to the mean frame using a Lucas--Kanade optical flow fit~\cite{lk}. We allowed the brightness to change so the fit could distinguish dimming from motion. We tracked both axes on FGS1 but only the vertical axis on AIRS. A horizontal displacement there would shift wavelengths. We applied a Kalman filter~\cite{kalman} and a backward smoothing pass to the tracks, then grouped each visit into 187 time bins.
+
+For each detector we fit the transit midpoint, radius ratio and limb darkening to the summed light curve. We held that shape fixed to estimate depth at each wavelength. The baseline included a quadratic drift. A second fit added motion terms. One grazing orbit exposed a problem with the initial guess. At a radius ratio of 0.10 the planet missed the star entirely, leaving no transit signal to fit. We used the orbital inclination and separation to start with an overlap for that case. The other 1,099 starting values stayed the same.
+
+We combined visits by inverse variance and chose the fit with the lower validation median absolute error. We excluded ten training fits whose median depth ratio to the reference fell outside the interval $(0.5,2)$. We kept every validation and test planet. Principal component analysis (PCA) on the normalized training spectra supplied a prior on spectral shape. We tried 1, 2, 3, 5, 8 and 12 components. Validation selected three components and the fit without motion terms.
+
+A separate 1D convolutional neural network (CNN) learned a residual relative to the PCA estimate. It took the original fit, error, PCA prediction and a channel marking FGS1. Four convolutional blocks used 32 channels, kernels of width seven and dilations of 1, 2, 4 and 8. We trained five initializations with AdamW, a learning rate of 0.001 and batches of 16. We kept the best validation weights for each run, averaged their predictions and scaled uncertainties by instrument on the validation set.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/ariel.pdf}
+\caption{Reference (black) and recovered (red) infrared transit depths. We ranked the 165 test planets by their median absolute error. Panel A shows the middle planet, with a median error of 274~ppm. Panel B shows the largest contribution to squared error. The model puts the whole spectrum near 5.4\% when the reference is near 2.25\%. The vertical scales differ.}
+\label{fig:failure}
+\end{figure*}
+
+\subsection{Estimating atmospheric composition}
+We predicted equilibrium temperature and the base-10 log abundances of water, carbon dioxide, carbon monoxide, methane and ammonia. We standardized each spectrum over its observed bins. We also supplied statistics of depth and noise, the mass and radius of both bodies, stellar temperature, planetary surface gravity and flags for missing values. During training we added Gaussian noise at the quoted uncertainty and randomly hid blocks of wavelengths and some of the properties.
+
+The multilayer perceptron (MLP) read the flattened spectrum and mask. The CNN read both arrays plus a channel containing the centered depth divided by its uncertainty, compressed with an inverse hyperbolic sine. We used five 64-channel residual blocks with width-five kernels. We pooled after the second and fourth blocks.
+
+For the vision transformer (ViT), we rescaled the observed samples to $c_i\in[-1,1]$ and set $\phi_i=\arccos c_i$. The two image channels in \figref{fig:input} were
+\begin{equation}
+ G^{+}_{ij}=\cos(\phi_i+\phi_j),\qquad
+ G^{-}_{ij}=\sin(\phi_i-\phi_j).
+\end{equation}
+We added a mask for valid pairs and repeated the noise-scaled channel across rows. Symmetry or a sign change determines the other half of each angular field. We kept the 91 patches on and above the diagonal of the $13\times13$ patch grid. Each patch measured $4\times4$ pixels. Four transformer blocks used four attention heads each and a feature width of 128.
+
+The final CNN and ViT saw the Ariel coverage mask on 20\% of training examples. Each network predicted a mean $\mu$ and log variance $s$ per standardized target $y$. Our loss averaged the Gaussian negative log likelihood for each target, up to a constant,
+\begin{equation}
+ \mathcal{L}=\tfrac{1}{2}\left[s+(y-\mu)^2\exp(-s)\right].
+\end{equation}
+We trained with AdamW and batches of 256. The CNN ran for 80 epochs at 0.001, the ViT for 18 at 0.0005 and the MLP for up to 60 at 0.001. We weighted full and partial validation spectra equally when choosing checkpoints. We selected the final model on validation loss for the five gases and evaluated the saved models with one fixed test noise draw (seed 2024).
+
+\subsection{Transferring simulated spectra to telescope data}
+We used 217 \jw{} records with at least eight valid bins. Splitting by host gave 147 training, 28 validation and 42 test spectra. We excluded 76 ABC spectra with invalid physical values.
+
+At each of 1,000 training steps we sampled one observation from each of 32 different hosts and 32 unrelated ABC spectra. We gave each simulated spectrum the same mask as its corresponding observation. This prevented the discriminator from distinguishing the two sources by looking for gaps. A convolutional generator took the standardized spectrum, mask and Gaussian noise and added a residual. We penalized the mean absolute change in observed bins with weight 0.25 in addition to the adversarial loss.
+
+We trained a 32-dimensional encoder to pair each generated view with an independently noisy view of the same simulation. All candidates in a batch shared one mask. For real observations, we made two views by adding independent noise at half the reported uncertainty. We summed the symmetric contrastive losses for both sources at temperature 0.1. Adam used learning rates of 0.0005 for the generator and 0.001 for the discriminator and encoder.
+
+To reverse the generator's changes, we fit one ridge regression per wavelength on pairs of clean and generated training spectra. The regression used the generated shape, coverage mask and frozen encoder features with penalty 10. We centered each predicted correction to preserve the mean and scaled it so no observed bin moved by more than one quoted uncertainty. We then passed both versions through the same composition CNN with the same metadata.
+
+\subsection{Detecting unusual spectra}
+We kept ABC spectra whose standard deviation across wavelengths was at least three times their median uncertainty. This left 38,163 training, 8,167 validation and 7,695 test spectra. We trained a denoising autoencoder with hidden widths 128, 64 and 32, an eight-dimensional bottleneck and a mirrored decoder. It learned to reconstruct clean spectra from noisy inputs.
+
+We measured the noise-weighted reconstruction error and the mean distance to the ten closest training examples in the encoded space. For each log score we subtracted the validation median and divided by 1.4826 times the median absolute deviation. We averaged these standardized scores and chose the 99th percentile on unmodified validation spectra as our cutoff. Training used Adam at 0.001 with batches of 256 and stopped after 20 epochs without improvement.
 
 \section{Experiments and Results}
-% Refer to tables and figures with \ref. Remove unused figures before submission.
-\subsection{Spectrum Extraction}
-% Discuss the grazing transit, training-only filter and uncertainty coverage here.
-\begin{table}[!ht]
-\caption{Ariel Data Challenge 2025. Median absolute depth errors for FGS1 and AIRS and AIRS RMSE in ppm on 165 held-out planets. Coverage is the fraction of AIRS depths within one predicted standard deviation.}
-\label{tab:ariel}
-\centering\footnotesize\arieldata
-\end{table}
-\subsection{Atmospheric Composition}
-% Compare models on the 13,142 held-out spectra and discuss the 34-bin validation check.
-\begin{table}[!ht]
-\caption{Test $R^2$ for log abundance on 13,142 simulations and CNN root mean square error in dex.}
-\label{tab:gases}
-\centering\footnotesize\gasdata
-\end{table}
-\subsection{Simulation to Reality}
-% Separate reconstruction, matching, and the archive temperature check.
+\subsection{Checking the original detection scores}
+Our five-model stacking ensemble gave an area under the receiver operating characteristic curve (AUC) of 0.9770 on 15,737 Kepler signals in five folds. On 2,636 TESS signals, removing follow-up information reduced AUC from 0.9938 to 0.9455. Counts of later observations can give away which candidates people had already identified as likely planets. We show both scores with each matched example.
+
+\subsection{Recovering transit depth from detector images}
+
+
+\detectorTable
+We pooled absolute depth errors across all wavelengths and 165 test planets separately for each instrument. Including motion terms made the median error worse for both detectors (\tabref{tab:depth}). On AIRS, applying PCA to the plain fit reduced it from 508.6 to 382.7~ppm. The CNN correction brought it down to 271.6~ppm, a 46.6\% reduction from the plain fit.
+
+The CNN had a higher root mean square error (RMSE) than PCA alone. We traced 88.3\% of the CNN's total squared infrared error to one test planet. In \figref{fig:failure}B the main problem is the level of the entire spectrum. We kept the planet in every comparison. The CNN's one-standard-deviation intervals covered 65.6\% of AIRS values and 78.2\% of FGS1 values.
+
+\subsection{Do the images help?}
+\gasTable
+We compared the estimated log abundances to the known ABC values. One dex is a factor of ten. The CNN had the highest $R^2$ for every gas (\tabref{tab:gas}). Averaged over the five gases, $R^2$ was 0.843 for the CNN, 0.825 for the MLP and 0.815 for the ViT. For carbon dioxide the gap between the CNN and ViT was only 0.010. For carbon monoxide it was 0.086. The simpler MLP also outperformed the ViT on carbon monoxide.
+
+We tested how much the CNN depended on the wavelength range. All 165 extracted Ariel spectra filled 34 of our 52 bins. We hid the other 18 bins in the ABC validation set, keeping the same planet information and noise draw. Carbon monoxide $R^2$ fell from 0.651 to 0.169, while methane changed from 0.933 to 0.928 (\figref{fig:mask}). The most important bin for carbon monoxide in our permutation test was $4.60\um$. The corresponding bin for carbon dioxide was $4.31\um$. Both lie beyond the AIRS range, which ends near $3.90\um$. Methane still has a band near $3.3\um$.
+
 \begin{figure}[!ht]
 \centering
-\includegraphics[width=\linewidth]{figures/diagnostics.pdf}
-\caption{Spectral roughness and first-choice matches for seed 5330. The two matching tasks have different candidate pools.}
-\label{fig:matches}
+\includegraphics[width=\linewidth]{figures/mask.pdf}
+\caption{The same CNN on the same ABC validation planets with full or restricted wavelength coverage. The two methane scores nearly coincide. This experiment isolates the missing bins from any error in fitting detector frames.}
+\label{fig:mask}
 \end{figure}
-\begin{table}[!ht]
-\caption{Correction on 13,757 validation simulations and a separate catalog check on 27 planets.}
-\label{tab:transfer}
-\centering\footnotesize\transferdata
-\end{table}
-\subsection{Oddball Detection}
-% Report AUC and recall at the same validation threshold. Explain false alarms.
+
+We ran both downstream models on all 165 recovered spectra and omitted both carbon oxides from those estimates. Only ABC supplied reference gas abundances.
+
+\subsection{Matching a spectrum to a second view}
+\matchTable
+For each of 42 held-out \jw{} masks, we selected 32 ABC spectra. Given a noisy simulation, we ranked the 32 generated spectra by cosine similarity. We repeated this for every member of each group, giving 1,344 queries per run. Random choice would match 3.125\%. With the first seed, learned features raised the fraction of correct first matches from 44.9\% to 62.6\%. The learned features won in all three runs (\tabref{tab:matches}).
+
+The real-data task asked whether the closest other spectrum belonged to the same planet. We standardized each pair on at least eight common bins and required a possible match and a distractor. Only 33 queries from nine planets qualified. Raw spectra gave 25 correct matches. The encoder matched between 20 and 24. Every correct match came from the same publication as the query, and only three queries had an eligible match from another paper.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=.95\linewidth]{figures/before_after.pdf}
+\caption{The generator changes one ABC spectrum (top). The observation of TRAPPIST-1~e below supplied its wavelength mask. The panels show different planets. We standardized each spectrum separately.}
+\label{fig:gan}
+\end{figure}
+
+We also compared roughness, the root mean square change between adjacent observed bins, skipping gaps. We measured the 1-Wasserstein distance between the simulated and \jw{} roughness distributions. The clean simulations gave 0.314 and adding ordinary Ariel noise gave 0.113. The generator (\figref{fig:gan}) gave 0.072, 0.118 and 0.222. Only the first run improved on ordinary noise.
+
+\subsection{Checking the correction on real planets}
+We could undo some of the generator's effect on the 13,757 ABC validation spectra that passed the physical checks. Mean absolute depth error fell from 97.65 to 85.39~ppm over the measured bins. The harder question was whether the same correction would help on real spectra.
+
+We compared predicted equilibrium temperatures with NASA catalog values~\cite{ps}. For each of 27 planets with a catalog temperature and enough wavelength coverage, we used the spectrum with the most bins and kept the first record on ties. The median absolute error went from 386.6 to 391.5~K. Thirteen estimates got closer and fourteen got worse. Only two catalog values fell within \sig{} of the prediction in either pass. This check includes hosts seen during transfer training.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/temperatures.pdf}
+\caption{Four archive examples with predicted \sig{} intervals. These examples use the smaller median uncertainty to break coverage ties. That choice can select a different observation than the 27-planet comparison.}
+\label{fig:temp}
+\end{figure}
+
+For K2-18~b (\figref{fig:temp}), the estimate fell from 1,522 to 1,504~K. It moved 18~K closer and still missed the catalog value of 284~K by 1,220~K. Fewer than 5\% of our ABC training spectra came from planets cooler than 393~K.
+
+We separately checked the 17 held-out \jw{} spectra that met the composition model's coverage cutoff. The median absolute change in temperature prediction was 7.66~K. Fifteen of these records came from the TRAPPIST-1 system. Without gas labels we can measure how far the estimates moved, but not whether they improved.
+
+\subsection{Detecting injected anomalies}
+\oddTable
+We randomly selected 3,848 of the 7,695 test spectra and added one change to each before drawing instrument noise for every row. We added an absorption feature, increased the short-wavelength slope to simulate haze, flattened features below a cloud level or shifted an entire instrument channel. We used equal numbers of all four changes.
+
+The combined score reached an AUC of 0.968. At the validation cutoff, it flagged 1,317 of the 3,848 modified spectra and 32 of the 3,847 unchanged spectra, a false alarm rate of 0.83\%. It caught most haze cases but missed nine out of ten cloud cases (\tabref{tab:odd}). The nearest-neighbor score alone caught 40.3\% of changes at its own cutoff, despite its lower AUC of 0.851.
+
+Roman et al.~\cite{roman2026} reported AUCs of 0.884 on spectra and 0.954 on autoencoder features for $k$-means at 50~ppm noise. We also saw a benefit from the learned representation. The same nearest-neighbor rule gave an AUC of 0.764 on PCA features and 0.851 on autoencoder features. The two studies used different anomalies, noise and scoring rules, so the absolute scores are not directly comparable.
 
 \section{Discussion and Summary}
-% Which conclusions depend on simulated labels? What evidence would test the real gas estimates?
+We expected the image representation to help with widely separated absorption bands. The 1D CNN did better, though we also changed the architecture and training schedule. The coverage experiment gives a cleaner answer. Hiding the strongest carbon monoxide band cost far more than switching networks.
 
-% Remove this preview line after adding your own in-text citations.
-\nocite{abc,yip2021,simgan,simclr,roman2026}
+On two tasks we got a better answer on simulations and lost that advantage on real data. The encoder matched more ABC spectra but fewer \jw{} records. Reversing the generator's changes helped simulated depth recovery and barely moved the temperature estimates. A better test would pair independent observations of the same planet across instruments. Even an accurate temperature would only indirectly support the gas predictions.
+
+\noindent\textit{Reproducibility.} Code, split rules and result tables are at \url{https://github.com/NovusViduus/CV_Final_Project}.
+
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}
