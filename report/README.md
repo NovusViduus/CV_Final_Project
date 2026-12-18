@@ -13,7 +13,7 @@ latexmk -pdf -halt-on-error -outdir=build results.tex
 
 - Keep the abstract within 200 words and the whole paper within eight pages, including figures and references.
 - Introduce the transit task and explain how spectra become images. Each person writes the methods and results for their part. Describe the split by star system only once.
-- Give the data source, units, masks and comparison groups for each experiment. The local detector experiment used 40 simulated planets and six test cases. The 34-bin ABC experiment only tests what happens when we hide wavelengths. Neither experiment supplies a Kaggle score.
+- Give the data source, units, masks and comparison groups for each experiment. Use the 1,100 labeled Ariel simulations for the extraction results. Our test set contains 165 planets. The distinct 40-planet local simulation is only a code check. The 34-bin ABC experiment tests wavelength coverage. None of these is a competition leaderboard score.
 - Explain what the results support and what remains uncertain. The four planet examples use the smallest median error to break coverage ties. The 27-planet temperature comparison uses the first observation in archive order. The 17 held-out JWST observations are a third group.
 - Check every caption, number and name. Use your own prose throughout. Replace the preview command `\nocite` with citations to papers you actually discuss.
 
@@ -33,7 +33,7 @@ Cite and discuss at least three peer-reviewed papers. The numerical results in t
 
 | Item | Source in the project |
 |---|---|
-| Detector extraction | `results/ariel_simulation/metrics.csv` and `python -m ext1_ariel.demo` |
+| Detector extraction | `results/ext1/metrics.csv` and `ext1_ariel/ext1_full.ipynb` |
 | Gas estimates | `results/checks/gas_r2.csv` and `results/ext2/metrics.csv` |
 | Simulated coverage | `results/ext2/analysis/ariel_mask_cnn_v2.csv` |
 | Matching | `sim2real/reference/metrics-5330.json` through `metrics-5332.json` |

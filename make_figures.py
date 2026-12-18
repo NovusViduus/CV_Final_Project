@@ -629,8 +629,8 @@ def fig_waiting(number):
     """Scores of Extension 1 or 3 if they exist, else a grey panel that says we are waiting."""
     path = Path(f"results/ext{number}/metrics.csv")
     demo = Path("results/ariel_simulation/metrics.csv")
-    if number == 1 and not path.exists() and demo.exists():
-        m = pd.read_csv(demo).query("metric == 'median_abs_error_ppm'")
+    if number == 1 and (path.exists() or demo.exists()):
+        m = pd.read_csv(path if path.exists() else demo).query("metric == 'median_abs_error_ppm'")
         fig, axes = plt.subplots(1, 2, figsize=(9, 4))
         for ax, band in zip(axes, ("FGS1", "AIRS-CH0")):
             rows = m[m.target == band].iloc[::-1]
@@ -638,7 +638,8 @@ def fig_waiting(number):
             ax.bar_label(bars, fmt="%.1f", padding=3)
             ax.set(xlim=(0, rows.value.max() * 1.24), xlabel="Median absolute error (ppm)", title=band)
             ax.grid(axis="y", visible=False)
-        title(fig, "Local detector simulation, six test planets (separate from Kaggle)")
+        title(fig, "Ariel Data Challenge 2025, held-out transit depth errors"
+              if path.exists() else "Local detector simulation, six test planets (separate from Kaggle)")
     elif not path.exists():
         fig, ax = plt.subplots(figsize=(7, 4))
         ax.set_facecolor("#eeeeee")

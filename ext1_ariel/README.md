@@ -4,16 +4,26 @@ Turns the raw detector frames of the [Ariel Data Challenge 2025](https://www.kag
 
 ## Run locally
 
-We ran `python -m ext1_ariel.demo` on locally generated frames. See [the results](../results/SUMMARY.md#raw-detector-frames). The competition dataset has not been evaluated. Keep the two runs separate.
+We ran `python -m ext1_ariel.demo` on locally generated frames. See [the results](../results/SUMMARY.md#raw-detector-frames). Keep these generated frames separate from the challenge data.
 
 The local demo uses the team’s shared wavelength grid. Follow the [root setup](../README.md) first. Each of 40 planets has one simulated visit with 187 AIRS read pairs, 12 times as many FGS1 pairs and synthetic noise. The generator uses seeds 5330 through 5369. The planet split uses seed 0, with 28 training planets and six each for validation and testing. The local CNN uses one seed and 40 epochs. All tuning and scaling use training or validation rows. The six test exports go through the same pipeline as the Kaggle exports.
 
-## Run it on Kaggle
+## Run all labeled challenge planets
+
+Use [ext1_full.ipynb](ext1_full.ipynb) in a private Kaggle notebook with the [2025 competition](https://www.kaggle.com/competitions/ariel-data-challenge-2025/data) attached. This is the full version. It checks all 1,100 planet IDs before training. It prints progress and skips training if any curve is missing. The smaller notebook below is a separate 300-planet option.
+
+One orbit in the training set grazes the star. For that geometry, the default starting radius of 0.10 stellar radii blocks no light. We start the fit with an overlapping radius using the orbital separation and inclination. We leave the allowed radius range unchanged. This uses no reference spectrum. The other 1,099 starting values are unchanged.
+
+The original split is 770 training, 165 validation and 165 test planets. The quality filter excludes poor training fits only. Keep every validation and test case. To reproduce the end-to-end run, train on the full labeled set with the five default seeds and read the resulting metrics and split from the output ZIP.
+
+The [full results](../results/SUMMARY.md#ariel-data-challenge-2025) use the labeled competition data. The saved detector scores are in `results/ext1/metrics.csv`. To check them after unzipping the full run, use `python -m ext1_ariel.verify_results results/ext1 PATH_TO_ARIEL`. The second argument points to the folder with `train.csv` and `wavelengths.csv`.
+
+## Run a smaller sample on Kaggle
 
 The full data set is about 250 GB, so do not download it. The notebook runs where the data already is.
 
 1. Sign in to Kaggle. Open the competition page and accept the rules if it asks.
-2. Go to kaggle.com/code, **New Notebook**, then **File > Import Notebook**, and upload `ext1_kaggle.ipynb`. It is the only file you need.
+2. Go to kaggle.com/code, **New Notebook**, then **File > Import Notebook**, and upload `ext1_kaggle.ipynb`. Each notebook includes its own copy of the detector code.
 3. **Add Input > Competitions > Ariel Data Challenge 2025**.
 4. Optional: turn on a GPU under **Settings > Accelerator**. Only the CNN uses it.
 5. Run the cells down to **Check one planet**. The light curve should show one clear dip, and the blue points should scatter around the orange line (the true spectrum). If not, stop and look into it first.

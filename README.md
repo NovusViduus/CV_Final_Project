@@ -30,7 +30,7 @@ Run `python -m ext1_ariel.demo` to make 40 simulated planets locally. This takes
 
 In a GitHub clone you can skip the simulation and run `python -m ext1_ariel.demo --cards-only` to see the six saved examples. The Gradescope ZIP leaves out the spectra, so run the full demo there first. The synthetic frames have known depths but no gas labels. The estimates on those cards only check that the models can read the spectra.
 
-Jayasimha’s [Kaggle notebook and instructions](ext1_ariel/README.md) use the separate [Ariel Data Challenge 2025](https://www.kaggle.com/competitions/ariel-data-challenge-2025) data. We haven’t scored that dataset. If you have an exported file such as `results/ext1/spectra/123456.npz`, run `python -m pipeline.run --planet 123456` with its actual ID.
+Jayasimha’s [Kaggle notebook and instructions](ext1_ariel/README.md) use the separate [Ariel Data Challenge 2025](https://www.kaggle.com/competitions/ariel-data-challenge-2025) data. Use `ext1_ariel/ext1_full.ipynb` to process the full labeled set, including the grazing transit. We recovered 1,100 spectra and evaluated all 165 test planets. The [detector results](results/ext1/metrics.csv) come from our split of the labeled simulations. The 40-planet demo has its own separate results. If you have an exported file such as `results/ext1/spectra/123456.npz`, run `python -m pipeline.run --planet 123456` with its actual ID.
 
 ## Reproduce the results
 

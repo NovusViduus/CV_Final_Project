@@ -34,3 +34,16 @@ Catalog temperature, median absolute error & 386.6 K & 391.5 K \\
 Catalog temperature within $1\sigma$ & 2/27 & 2/27 \\
 \bottomrule
 \end{tabular*}}
+
+% Source: results/ext1/metrics.csv, Kaggle simulation. All depth errors in ppm.
+\newcommand{\arieldata}{%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & FGS1 & AIRS & AIRS RMSE & Coverage \\
+\midrule
+Plain fit & 389.0 & 508.6 & 2723.4 & 87.6\% \\
+Jitter correction & 478.4 & 632.4 & 3255.5 & 87.0\% \\
+PCA & 340.3 & 382.7 & 2497.4 & 84.8\% \\
+PCA and CNN & 293.4 & 271.6 & 2633.5 & 65.6\% \\
+\bottomrule
+\end{tabular*}}
